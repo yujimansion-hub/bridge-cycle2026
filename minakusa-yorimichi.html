@@ -950,7 +950,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
           <source media="(max-width:860px)" srcset="images/minakusa/yorimichi/hero-sp-v2.jpg">
           <img src="images/minakusa/yorimichi/hero-wide-v2.jpg" alt="夕方の南草津駅前に小さなお店が並び、帰り道の人が立ち寄る完成イメージ" width="1305" height="941" fetchpriority="high">
         </picture>
-        <div class="festival-art-type" aria-hidden="true"><p>YORIMICHI<br>WEEKS<span>’26</span></p><div><span>食べる。選ぶ。誘う。</span><span>3 WEEKS / OUR STATION</span></div></div>
+        <div class="festival-art-type" aria-hidden="true"><p>YORIMICHI<br>WEEKS<span>’26</span></p><div><span>食べる。選ぶ。誘う。</span><span>2 WEEKS / OUR STATION</span></div></div>
       </div>
       <p class="cover-cap">完成イメージ（合成）｜区画・店数は調整中</p>
     </div>
@@ -1020,7 +1020,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   <div class="wrap">
     <div class="tour-head">
       <p class="tour-eyebrow">LIMITED · 2026 WINTER</p>
-      <h2 class="tour-title" id="tourTitle"><span>21</span> DAYS<br>ONLY</h2>
+      <h2 class="tour-title" id="tourTitle"><span>6</span> DAYS<br>ONLY</h2>
       <div class="tour-meta">
         <p>この駅前に、お店が並ぶのは<b>6日間だけ</b>。<br>終わったら、いつもの駅前に戻ります。</p>
         <p class="tour-left" id="tourLeft" aria-live="polite"></p>
@@ -1142,7 +1142,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
 
     <form id="voteForm" class="vote-box" novalidate>
       <div id="snsInvite" class="sns-invite" hidden><strong></strong><p>同じものでも、違うものでも。あなたの食べたいものを3つまで教えてください。名前・メールは不要です。</p></div>
-      <p class="vote-update-notice" id="voteUpdateNotice">次のお知らせは10月26日（月）の予定です（投票の途中経過・開催準備の進み具合）。開催日ではありません。</p>
+      <p class="vote-update-notice" id="voteUpdateNotice">次のお知らせは、決まりしだいご案内します。</p>
       <fieldset>
         <legend>買いたいもの<small>3つまで</small></legend>
         <div class="chips" id="foodChips"></div>
@@ -1442,7 +1442,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   // 出店したい方は、来場者の3枚とは分けて、カードの下のリンクから出店者向けページへ案内する
 
   // 次のお知らせ日（例：'11月9日（月）'）と、投票の途中経過（30票以上で表示）。毎週ここを書き換える。
-  var NEXT_UPDATE = '10月26日（月）';
+  var NEXT_UPDATE = '';
   // 投票の途中経過。数え方：form_ver が v2 以降の回答だけを使う／total は有効回答の件数（商品が選ばれた延べ回数ではない）／
   // 時間・出口が「（未回答）」の回答は、その設問の分母から外す。有効回答30件以上で表示（それ未満でも更新日には進み具合を書く）。
   var RESULTS = null;   // 例：{asof:'10/26', total:34, top:[['夕ごはんのおかず・惣菜',15],['パン・サンドイッチ',11],['お弁当',9]], used:'結果は出店をお願いするお店に伝えています'}
