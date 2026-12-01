@@ -222,7 +222,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
       <h1>その機械、補助金を<br>「使うべきか」から一緒に考えます。</h1>
       <p class="lead">デポジッター・充填機などの<strong>標準機</strong>から、現場に合わせて設計する<strong>完全オーダーのロボット・自動化ライン</strong>まで。導入に使える補助金を、国と全国の自治体から整理しました。<strong>大企業・中堅企業</strong>でも使える制度や、省エネ・輸出・工場新設などと組み合わせて使える制度も載せています。質問に答えると、<strong>申請できるか／補助額／自己負担／申請・購入・入金の日程</strong>がその場でわかります。補助金を使わないほうがよい場合も、そうお伝えします。</p>
       <div class="pills" style="margin-bottom:22px">
-        <span class="pill">入力は約1分</span><span class="pill">情報は送信されません</span><span class="pill">2026年12月1日時点の情報</span>
+        <span class="pill">入力は約1分</span><span class="pill">情報は送信されません</span><span class="pill" id="asOfPill">補助金情報は毎週更新</span>
       </div>
       <a class="btn" href="#check">補助金チェックを始める</a>
       <a class="btn ghost" href="#list" style="margin-left:8px">補助金の一覧を見る</a>
@@ -669,7 +669,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 <footer>
   <div class="wrap">
     <div>BRIDGE CYCLE株式会社（認定経営革新等支援機関）　滋賀県大津市におの浜2-1-28　｜　<a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener">https://www.bridgecycleco.com/</a></div>
-    <div style="margin-top:6px">掲載情報は2026年12月1日時点で公的機関の公表資料をもとに整理したものです。制度は予告なく変わることがあります。本ページはBRIDGE CYCLE株式会社が作成・運営しています。機械の仕様・価格はユニフィラージャパン株式会社にお問い合わせください。UNIFILLERはUnifiller Systems Inc.の、Baker-BotはApex Motion Control, Inc.の製品です。</div>
+    <div style="margin-top:6px">掲載情報は公的機関の公表資料をもとに整理し、毎週更新しています（最終更新：2026年12月1日）。制度は予告なく変わることがあります。本ページはBRIDGE CYCLE株式会社が作成・運営しています。機械の仕様・価格はユニフィラージャパン株式会社にお問い合わせください。UNIFILLERはUnifiller Systems Inc.の、Baker-BotはApex Motion Control, Inc.の製品です。</div>
   </div>
 </footer>
 
@@ -679,8 +679,14 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 /* ===== 設定：運用に合わせてここだけ書き換え ===== */
 const CONFIG = {
   pageUrl: "https://www.bridgecycleco.com/unifiller.html",
-  asOf: "2026年12月1日",
-  today: new Date("2026-12-01T09:00:00+09:00"),
+  asOf: "2026年12月1日",          // 最終更新日（毎週の更新で書き換える）
+  today: new Date(),               // 締切までの日数・締切済みの判定に使う
+  // 締切（過ぎたら自動で「締切済み」に切り替わる）。毎週の更新で見直す
+  deadlines: {
+    ippan:  "2026-12-24T17:00:00+09:00",
+    mono:   "2026-12-25T15:00:00+09:00",
+    jizoku: "2026-12-04T23:59:00+09:00"   // 様式4の発行締切
+  },
   // UNIFILLER製品が省力化投資補助金の「製品カタログ」に登録されたら true にする
   catalogRegistered: false,
   contactMail: "info@bridgecycleco.com",
@@ -792,6 +798,7 @@ const daysTo = d => Math.ceil((d - CONFIG.today)/86400000);
     : `<span class="st b-warn">⏳ UNIFILLER製品の登録待ち</span>`;
   renderLocalTable("");
   renderSetTable();
+  $("#asOfPill").textContent = `補助金情報は毎週更新（最終更新：${CONFIG.asOf}）`;
   $("#copyUrl").onclick = ()=>copy(CONFIG.pageUrl,"リンクをコピーしました");
 })();
 
@@ -957,6 +964,7 @@ function run(){
     jizoku:{size:"small", time:"soon", timeText:"様式4の発行締切が12/4。間に合わなければ次回", needs:["販路開拓の取組（機械とあわせて）","商工会・商工会議所の事業支援計画書（様式4）","経営計画"]},
     gyomu:{size:"sme", time:"closed", timeText:"令和8年度は終了。次年度の公募（例年秋）を待つ", needs:["事業場内最低賃金を50円以上引き上げ","雇用保険に入っている従業員"]}
   };
+  Object.entries(CONFIG.deadlines).forEach(([k,d])=>{ if (AX[k] && CONFIG.today > new Date(d)){ AX[k].time="closed"; AX[k].timeText="今回の募集は締め切りました。次回の公募をお待ちください（最新情報は毎週更新）"; } });
   results.forEach(r=>{ const a=AX[r.key]; r.ax=a; r.sz=evalSize(a.size,C); if(r.key!=="gyomu"&&a.size==="sme"&&emp===0&&(r.key==="ippan")) r.sz={cls:"ng",head:"✕ そもそも対象外",text:"従業員がいないと賃上げ要件を満たせません"}; });
 
   /* --- 発注済みなら全制度NG --- */
@@ -1013,7 +1021,7 @@ function run(){
   };
   const whenOf = r => (r.ax.time==="now"||r.ax.time==="soon") ? r.deadline : r.ax.timeText;
   const natRows = sorted.map(r=>{ const c=canOf(r), fe=feeOf(r); const amt=(r.status==="ng"||r.amount==null)?null:r.amount; return {name:r.name.replace(/（革新的新製品・サービス枠）/,""), can:c, when:whenOf(r), amt, fee:fe, self: (amt!=null&&fe.num)? priceTax-amt+fe.total : (amt!=null? priceTax-amt : null), r}; });
-  const setRows = SETS.filter(s=>evalSize(s.size,C).cls!=="ng" && s.name!=="小規模事業者持続化補助金").map(s=>{ const tm=s.time; const c = (tm==="now"||tm==="rolling")?["yes","はい"]:tm==="soon"?["yes","はい（締切間近）"]:tm==="check"?["later","公募状況を確認"]:["later","次の募集で"]; let cc=c; if (s.calc==="maff"){ if(age==="old") cc=["no","この機種では難しい"]; else if(age==="unknown") cc=[c[0], c[1]+"（機種の確認が必要）"]; } if (s.size==="mid" && C.midUnknown && cc[0]!=="no") cc=[cc[0], cc[1]+"（社員2,000人以下なら）"]; const k=setCalc(s,C,price); const isJosei=/人材開発/.test(s.name); let fee; if (isJosei) fee={num:false,text:"社会保険労務士をご紹介"}; else if (k.amt!=null){ const F=CONFIG.fees.big; fee={num:true,start:F.start,total:(F.start+k.amt*F.rate)*(1+CONFIG.taxRate),startTax:F.start*(1+CONFIG.taxRate),label:F.label}; } else fee={num:false,text:"個別にお見積り"}; if (cc[0]==="no") fee={num:false,text:"新型機・特注機ならご案内"}; return {name:s.name, can:cc, when:s.timeText, amt:(cc[0]==="no"?null:k.amt), capText: k.amt==null?(k.note||s.cap):null, calcNote:k.note, fee, self: (k.amt!=null&&cc[0]!=="no")? priceTax-k.amt+fee.total : null}; });
+  const setRows = SETS.filter(s=>evalSize(s.size,C).cls!=="ng" && s.name!=="小規模事業者持続化補助金").map(s=>{ const tm=(s.calc==="shinjigyo" && CONFIG.today>new Date(CONFIG.deadlines.mono))?"wait":s.time; const c = (tm==="now"||tm==="rolling")?["yes","はい"]:tm==="soon"?["yes","はい（締切間近）"]:tm==="check"?["later","公募状況を確認"]:["later","次の募集で"]; let cc=c; if (s.calc==="maff"){ if(age==="old") cc=["no","この機種では難しい"]; else if(age==="unknown") cc=[c[0], c[1]+"（機種の確認が必要）"]; } if (s.size==="mid" && C.midUnknown && cc[0]!=="no") cc=[cc[0], cc[1]+"（社員2,000人以下なら）"]; const k=setCalc(s,C,price); const isJosei=/人材開発/.test(s.name); let fee; if (isJosei) fee={num:false,text:"社会保険労務士をご紹介"}; else if (k.amt!=null){ const F=CONFIG.fees.big; fee={num:true,start:F.start,total:(F.start+k.amt*F.rate)*(1+CONFIG.taxRate),startTax:F.start*(1+CONFIG.taxRate),label:F.label}; } else fee={num:false,text:"個別にお見積り"}; if (cc[0]==="no") fee={num:false,text:"新型機・特注機ならご案内"}; return {name:s.name, can:cc, when:s.timeText, amt:(cc[0]==="no"?null:k.amt), capText: k.amt==null?(k.note||s.cap):null, calcNote:k.note, fee, self: (k.amt!=null&&cc[0]!=="no")? priceTax-k.amt+fee.total : null}; });
 
   const top = natRows.find(x=>x.can[0]==="yes") || null;
   const topSet = setRows.find(x=>x.can[0]==="yes") || null;
