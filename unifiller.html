@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIFILLER導入のための補助金チェック｜BRIDGE CYCLE</title>
+<meta name="description" content="UNIFILLERのデポジッター・充填機の導入を検討中の事業者さま向け。使える補助金・補助額・自己負担・申請から入金までの日程を、その場で確認できます。">
+<meta name="theme-color" content="#142237">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light;
+  --navy:#142237; --navy2:#22385a; --ink:#1d2430; --sub:#5a6472; --line:#dfe3e8;
+  --cream:#faf6ef; --wheat:#e9b35f; --wheat2:#c98a2c; --paper:#ffffff;
+  --ok:#1f7a4d; --okbg:#e7f4ec; --warn:#9a6200; --warnbg:#fdf3e0; --ng:#a8322d; --ngbg:#fbe9e8; --info:#2a5c94; --infobg:#e8f0fa;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--info)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:15px}
+.brand small{display:block;font-weight:400;letter-spacing:.04em;opacity:.75;font-size:11px}
+.toplinks a{color:#fff;opacity:.9;font-size:13px;text-decoration:none;margin-left:14px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:44px 0 56px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(233,179,95,.35),rgba(233,179,95,0) 70%)}
+.hero .tag{display:inline-block;background:var(--wheat);color:var(--navy);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
+.hero h1{font-size:clamp(24px,4.2vw,38px);line-height:1.4;margin:14px 0 12px;font-weight:800}
+.hero p.lead{max-width:640px;opacity:.92;margin:0 0 22px}
+.hero .grid{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center;position:relative;z-index:1}
+.qrbox{background:#fff;color:var(--ink);border-radius:var(--radius);padding:14px;text-align:center}
+.qrbox .qr{width:150px;height:150px;margin:0 auto 6px}
+.qrbox .url{font-size:11px;word-break:break-all;color:var(--sub)}
+.qrbox .btns{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:13px}
+.btn{display:inline-block;background:var(--wheat);color:var(--navy);font-weight:800;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#f1c27a}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn.navy{background:var(--navy);color:#fff}
+section{padding:48px 0}
+h2{font-size:clamp(20px,3vw,26px);margin:0 0 8px;color:var(--navy)}
+h2 .num{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:middle}
+.sec-lead{color:var(--sub);margin:0 0 22px}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:0 1px 0 rgba(20,34,55,.05),0 6px 24px rgba(20,34,55,.06);padding:22px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.principles .card h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.principles .card p{margin:0;font-size:14px;color:var(--sub)}
+.principles .ic{font-size:22px}
+/* form */
+form .row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
+.field label.q{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--sub);margin-top:4px}
+select,input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:1px solid #c9cfd7;border-radius:10px;background:#fff;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:1px solid #c9cfd7;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.seg input:checked+label{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg input:focus-visible+label{outline:3px solid var(--wheat)}
+.full{grid-column:1/-1}
+.unit{display:flex;align-items:center;gap:8px}
+.unit span{white-space:nowrap;color:var(--sub);font-size:14px}
+/* results */
+#result{scroll-margin-top:12px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--line)}
+.stat .k{font-size:12px;color:var(--sub)}
+.stat .v{font-size:22px;font-weight:800;color:var(--navy);line-height:1.3}
+.stat .s{font-size:12px;color:var(--sub)}
+.verdict{border-left:6px solid var(--navy);background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.verdict h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.verdict p{margin:0}
+.sub-grid{display:grid;gap:14px}
+.sub{background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+.sub .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 18px 10px}
+.sub .name{font-weight:800;font-size:17px;color:var(--navy);line-height:1.45}
+.sub .name small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.badge{flex:none;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)} .b-ng{background:var(--ngbg);color:var(--ng)} .b-info{background:var(--infobg);color:var(--info)}
+.sub .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub .nums>div{padding:10px 12px;border-right:1px solid var(--line)}
+.sub .nums>div:last-child{border-right:none}
+.sub .nums .k{font-size:11px;color:var(--sub)}
+.sub .nums .v{font-weight:800;font-size:16px}
+.sub .body{padding:12px 18px 16px;font-size:14px}
+.sub .body ul{margin:6px 0 0;padding-left:0;list-style:none}
+.sub .body li{margin:2px 0}
+.why-ok{color:var(--ok)} .why-ng{color:var(--ng)} .why-warn{color:var(--warn)}
+.tl{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;counter-reset:s}
+.tl li{position:relative;background:var(--cream);border-radius:10px;padding:8px 8px 8px 10px;font-size:12px;line-height:1.5}
+.tl li b{display:block;font-size:12px;color:var(--navy)}
+.tl li .d{font-weight:800;font-size:13px}
+.tl li.pay{background:#fff4e2}
+.tl li.money{background:var(--okbg)}
+.src{font-size:12px;color:var(--sub);margin-top:8px}
+.sub.dim{opacity:.72}
+.nouse{background:#fff;border:2px solid var(--wheat);border-radius:var(--radius);padding:16px 18px;margin-top:14px}
+.nouse h3{margin:0 0 6px;color:var(--wheat2);font-size:17px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--navy);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.tbl tr.hit td{background:#fff8ea}
+.st{font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:f}
+.flow div{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--line);font-size:13px;position:relative}
+.flow div:before{counter-increment:f;content:counter(f);display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;text-align:center;line-height:22px;margin-bottom:4px}
+.flow b{display:block;color:var(--navy)}
+.flow div.stop{border:2px solid var(--ng)}
+.note{font-size:13px;color:var(--sub)}
+.callout{background:var(--ngbg);color:var(--ng);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;margin-top:12px}
+.reps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reps ul{margin:6px 0 0;padding-left:1.2em;font-size:14px}
+.cta{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.cta h2{color:#fff}
+.cta p{margin:0;opacity:.9}
+.cta .tel{font-size:22px;font-weight:800;letter-spacing:.03em}
+footer{background:#0e1828;color:#c8ced8;font-size:12px;padding:26px 0}
+footer a{color:#e9d3ab}
+ .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.legend div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.legend b{display:block;font-size:14px}
+.axes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:12px 18px 0}
+.ax{border-radius:10px;padding:8px 10px;font-size:13px;border:1px solid var(--line);background:#fff}
+.ax .t{font-size:11px;color:var(--sub);display:block}
+.ax b{display:block;font-size:14px;line-height:1.4}
+.ax small{display:block;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
+.ax ul{margin:2px 0 0;padding-left:1.1em;font-size:12.5px;line-height:1.55}
+.ax.ok{background:var(--okbg);border-color:#bfe3cd}.ax.ok b{color:var(--ok)}
+.ax.ng{background:var(--ngbg);border-color:#f0c9c6}.ax.ng b{color:var(--ng)}
+.ax.wait{background:var(--warnbg);border-color:#f0dcb0}.ax.wait b{color:var(--warn)}
+.ax.q{background:var(--infobg);border-color:#c9dbf0}.ax.q b{color:var(--info)}
+.ax.off{opacity:.5}
+.kind{margin:10px 18px 0;padding:6px 12px;border-radius:8px;font-weight:800;font-size:14px}
+.kind.k-ng{background:var(--ngbg);color:var(--ng)}.kind.k-wait{background:var(--warnbg);color:var(--warn)}.kind.k-q{background:var(--infobg);color:var(--info)}.kind.k-ok{background:var(--okbg);color:var(--ok)}
+.tbl ul{margin:0;padding-left:1.1em}
+.capline{margin:10px 18px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.capline .cap{font-size:18px;font-weight:800;color:var(--navy)}
+.capline .k{font-size:12px;color:var(--sub)}
+.docs{margin:8px 18px 0;border:1px dashed #c9cfd7;border-radius:10px;padding:8px 12px;font-size:13px;background:#fcfcfd}
+.docs b{color:var(--navy);font-size:13px}
+.docs ol{margin:4px 0 0;padding-left:1.4em;line-height:1.6}
+details.docs summary{cursor:pointer}
+ .answer{background:#fff;border-radius:var(--radius);border:2px solid var(--navy);padding:20px;margin-bottom:16px}
+.answer .qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.answer .q{background:var(--cream);border-radius:12px;padding:14px 16px}
+.answer .q .l{font-size:13px;color:var(--sub);font-weight:700}
+.answer .q .a{font-size:24px;font-weight:800;line-height:1.35;color:var(--navy)}
+.answer .q .a.yes{color:var(--ok)}.answer .q .a.no{color:var(--ng)}.answer .q .a.later{color:var(--warn)}
+.answer .q .s{font-size:13px;color:var(--sub);margin-top:2px}
+.money{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.money>div{padding:12px 14px;border-right:1px solid var(--line);background:#fff}
+.money>div:last-child{border-right:none;background:var(--navy);color:#fff}
+.money .l{font-size:12px;color:var(--sub)} .money>div:last-child .l{color:#c9d3e3}
+.money .v{font-size:22px;font-weight:800}
+.money .s{font-size:11.5px;color:var(--sub);line-height:1.5} .money>div:last-child .s{color:#c9d3e3}
+.money .minus{color:var(--ok)} .money .plus{color:var(--warn)}
+.cmp{min-width:860px}.cmp td:first-child{min-width:170px}.cmp td:nth-child(3){min-width:140px}.cmp td:nth-child(5){min-width:150px}
+.cmp td.n,.cmp th.n{text-align:right}.cmp td.n b{white-space:nowrap}.cmp td.n .note{display:inline-block;min-width:130px;max-width:180px;text-align:left}.cmp th{white-space:nowrap}
+.yes{color:var(--ok);font-weight:800}.later{color:var(--warn);font-weight:800}.no{color:var(--ng);font-weight:800}
+.merits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.merits div{background:var(--cream);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.65}
+.merits b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:2px}
+@media (max-width:860px){.merits{grid-template-columns:1fr}}
+.txt{width:100%;font-size:16px;padding:10px 12px;border:1px solid #c9cfd7;border-radius:10px;background:#fff}
+@media (max-width:860px){#sendBox .row{grid-template-columns:1fr!important}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.hide{display:none!important}
+details{background:#fff;border-radius:12px;padding:12px 16px;border:1px solid var(--line);margin-top:10px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+@media (max-width:860px){
+  .hero .grid{grid-template-columns:1fr}
+  .qrbox{max-width:260px}
+  .principles{grid-template-columns:1fr}
+  form .row{grid-template-columns:1fr}
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .sub .nums{grid-template-columns:repeat(2,1fr)}
+  .sub .nums>div{border-bottom:1px solid var(--line)}
+  .tl ol{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .axes,.legend,.answer .qa{grid-template-columns:1fr}
+  .money{grid-template-columns:1fr 1fr}
+  .money>div{border-bottom:1px solid var(--line)}
+  .reps{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .toplinks{display:none}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  header.top,.hero .btn,.qrbox .btns,#formSec .btn,.cta .btn,.noprint{display:none!important}
+  .hero{background:#fff;color:var(--ink);padding:10px 0}
+  .hero .pill{border-color:#999;color:#333}
+  section{padding:14px 0}
+  .card,.sub{box-shadow:none;break-inside:avoid}
+  .cta{background:#fff;color:var(--ink);border:1px solid #999}
+  .cta h2{color:var(--navy)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">BRIDGE CYCLE<small>認定経営革新等支援機関 ｜ 戻れるから、踏み出せる。</small></div>
+    <nav class="toplinks"><a href="#check">補助金チェック</a><a href="#products">製品別</a><a href="#list">補助金一覧</a><a href="#sets">大企業・組み合わせ</a><a href="#flow">申請から入金まで</a><a href="#contact">相談する</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">UNIFILLER 導入をご検討中の事業者さまへ</span>
+      <h1>その機械、補助金を<br>「使うべきか」から一緒に考えます。</h1>
+      <p class="lead">デポジッター・充填機などの<strong>標準機</strong>から、現場に合わせて設計する<strong>完全オーダーのロボット・自動化ライン</strong>まで。導入に使える補助金を、国と全国の自治体から整理しました。<strong>大企業・中堅企業</strong>でも使える制度や、省エネ・輸出・工場新設などと組み合わせて使える制度も載せています。質問に答えると、<strong>申請できるか／補助額／自己負担／申請・購入・入金の日程</strong>がその場でわかります。補助金を使わないほうがよい場合も、そうお伝えします。</p>
+      <div class="pills" style="margin-bottom:22px">
+        <span class="pill">入力は約1分</span><span class="pill">情報は送信されません</span><span class="pill">2026年12月1日時点の情報</span>
+      </div>
+      <a class="btn" href="#check">補助金チェックを始める</a>
+      <a class="btn ghost" href="#list" style="margin-left:8px">補助金の一覧を見る</a>
+    </div>
+    <div class="qrbox">
+      <div class="qr"><svg width="100%" height="100%" role="img" aria-label="このページのQRコード" version="1.1" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM14,2H15V3H14zM15,2H16V3H15zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM25,2H26V3H25zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM26,3H27V4H26zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM14,4H15V5H14zM15,4H16V5H15zM17,4H18V5H17zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM16,5H17V6H16zM18,5H19V6H18zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM22,7H23V8H22zM26,7H27V8H26zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM16,9H17V10H16zM17,9H18V10H17zM20,9H21V10H20zM23,9H24V10H23zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM9,11H10V12H9zM11,11H12V12H11zM14,11H15V12H14zM16,11H17V12H16zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM25,11H26V12H25zM28,11H29V12H28zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM34,11H35V12H34zM2,12H3V13H2zM3,12H4V13H3zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM13,12H14V13H13zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM22,12H23V13H22zM23,12H24V13H23zM26,12H27V13H26zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM2,13H3V14H2zM3,13H4V14H3zM5,13H6V14H5zM7,13H8V14H7zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM16,13H17V14H16zM18,13H19V14H18zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM28,13H29V14H28zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM2,14H3V15H2zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM25,14H26V15H25zM26,14H27V15H26zM30,14H31V15H30zM31,14H32V15H31zM34,14H35V15H34zM4,15H5V16H4zM7,15H8V16H7zM11,15H12V16H11zM13,15H14V16H13zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM22,15H23V16H22zM24,15H25V16H24zM25,15H26V16H25zM28,15H29V16H28zM31,15H32V16H31zM32,15H33V16H32zM33,15H34V16H33zM34,15H35V16H34zM4,16H5V17H4zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM16,16H17V17H16zM21,16H22V17H21zM23,16H24V17H23zM27,16H28V17H27zM28,16H29V17H28zM33,16H34V17H33zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM10,17H11V18H10zM13,17H14V18H13zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM27,17H28V18H27zM28,17H29V18H28zM31,17H32V18H31zM32,17H33V18H32zM2,18H3V19H2zM6,18H7V19H6zM8,18H9V19H8zM13,18H14V19H13zM15,18H16V19H15zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM12,19H13V20H12zM14,19H15V20H14zM15,19H16V20H15zM18,19H19V20H18zM19,19H20V20H19zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM25,19H26V20H25zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM12,20H13V21H12zM14,20H15V21H14zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM33,20H34V21H33zM3,21H4V22H3zM4,21H5V22H4zM7,21H8V22H7zM11,21H12V22H11zM16,21H17V22H16zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM25,21H26V22H25zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM34,21H35V22H34zM3,22H4V23H3zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM12,22H13V23H12zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM18,22H19V23H18zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM34,22H35V23H34zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM9,23H10V24H9zM13,23H14V24H13zM16,23H17V24H16zM17,23H18V24H17zM20,23H21V24H20zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM34,23H35V24H34zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM14,24H15V25H14zM15,24H16V25H15zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM5,25H6V26H5zM7,25H8V26H7zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM15,25H16V26H15zM16,25H17V26H16zM17,25H18V26H17zM23,25H24V26H23zM27,25H28V26H27zM28,25H29V26H28zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM33,26H34V27H33zM34,26H35V27H34zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM18,27H19V28H18zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM10,29H11V30H10zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM20,30H21V31H20zM23,30H24V31H23zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM10,31H11V32H10zM11,31H12V32H11zM12,31H13V32H12zM15,31H16V32H15zM16,31H17V32H16zM17,31H18V32H17zM18,31H19V32H18zM19,31H20V32H19zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM27,31H28V32H27zM30,31H31V32H30zM31,31H32V32H31zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29zM32,32H33V33H32zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM18,33H19V34H18zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM28,33H29V34H28zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM13,34H14V35H13zM15,34H16V35H15zM19,34H20V35H19zM20,34H21V35H20zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM29,34H30V35H29zM33,34H34V35H33z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+      <div style="font-weight:700;font-size:13px">このページを開く</div>
+      <div class="url"><a href="https://www.bridgecycleco.com/unifiller.html" id="pageUrl">https://www.bridgecycleco.com/unifiller.html</a></div>
+      <div class="btns">
+        <button class="chip" type="button" id="copyUrl">リンクをコピー</button>
+        <a class="chip" id="lineShare" href="https://line.me/R/share?text=https%3A%2F%2Fwww.bridgecycleco.com%2Funifiller.html" target="_blank" rel="noopener">LINEで送る</a>
+        <a class="chip" href="mailto:?subject=UNIFILLER%E5%B0%8E%E5%85%A5%E3%81%AE%E8%A3%9C%E5%8A%A9%E9%87%91%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF&body=https%3A%2F%2Fwww.bridgecycleco.com%2Funifiller.html">メールで送る</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>このページの考え方</h2>
+    <p class="sec-lead">補助金は「もらえるお金」ではなく「条件つきで後から戻るお金」です。条件を先に確認します。</p>
+    <div class="principles">
+      <div class="card"><div class="ic">⚖️</div><h3>無理に勧めません</h3><p>賃上げの約束が難しい、すぐに機械が必要、金額が小さい——そんなときは補助金を使わない判断のほうが合理的です。その場合もはっきりお伝えします。</p></div>
+      <div class="card"><div class="ic">🗓️</div><h3>日程を先に決めます</h3><p>補助金は「交付決定の前に発注すると対象外」です。導入したい時期から逆算して、間に合う制度だけを示します。</p></div>
+      <div class="card"><div class="ic">💴</div><h3>立替額まで示します</h3><p>補助金は後払い（精算払い）です。一度全額を支払う資金と、最終的な実質負担の両方を示します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="check" style="background:#fff">
+  <div class="wrap" id="formSec">
+    <h2><span class="num">1</span>補助金チェック</h2>
+    <p class="sec-lead">わからない項目は「わからない」を選んでください。入力内容はこの画面の中だけで計算し、どこにも送信されません。</p>
+    <form id="f" onsubmit="return false">
+      <div class="row">
+        <div class="field">
+          <label class="q" for="pref">① 本店（事業所）の都道府県</label>
+          <select id="pref"></select>
+          <div class="hint">自治体の補助金・上乗せ補助の確認に使います。</div>
+        </div>
+        <div class="field">
+          <label class="q">② 業種</label>
+          <div class="seg" id="ind">
+            <input type="radio" name="ind" id="ind1" value="mfg" checked><label for="ind1">食品製造（工場）</label>
+            <input type="radio" name="ind" id="ind2" value="mfgretail"><label for="ind2">製造小売（パン・菓子店）</label>
+            <input type="radio" name="ind" id="ind3" value="food"><label for="ind3">飲食店</label>
+            <input type="radio" name="ind" id="ind4" value="trade"><label for="ind4">小売・卸</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label class="q">③ 会社の規模の入れ方</label>
+          <div class="seg">
+            <input type="radio" name="scale" id="sc1" value="manual" checked><label for="sc1">人数と資本金を選ぶ</label>
+            <input type="radio" name="scale" id="sc2" value="listed"><label for="sc2">上場企業なので会社名で入れる</label>
+          </div>
+        </div>
+        <div class="field full hide" id="listedField">
+          <label class="q" for="coname">③-1 会社名</label>
+          <input type="text" id="coname" placeholder="例：○○製菓株式会社" style="width:100%;font-size:16px;padding:10px 12px;border:1px solid #c9cfd7;border-radius:10px">
+          <div class="hint">上場企業は資本金・人数とも中小企業の基準を超えることがほとんどなので、人数と資本金の入力は不要です。大企業として、使える制度だけを表示します。</div>
+          <label class="q" style="margin-top:12px">③-2 その会社（単体）の社員は2,000人以下ですか？　<span style="font-weight:400;color:var(--sub)">わからなければそのままで大丈夫です</span></label>
+          <div class="seg">
+            <input type="radio" name="mid" id="md0" value="unknown" checked><label for="md0">わからない</label>
+            <input type="radio" name="mid" id="md1" value="yes"><label for="md1">2,000人以下</label>
+            <input type="radio" name="mid" id="md2" value="no"><label for="md2">2,000人超</label>
+          </div>
+        </div>
+        <div class="field manualField">
+          <label class="q" for="emp">③-1 ふだん働いている人の数</label>
+          <select id="emp">
+            <option value="0">0人（社長・役員だけ）</option>
+            <option value="5">1〜5人</option>
+            <option value="20" selected>6〜20人</option>
+            <option value="50">21〜50人</option>
+            <option value="100">51〜100人</option>
+            <option value="300">101〜300人</option>
+            <option value="2000">301〜2,000人</option>
+            <option value="3000">2,001人以上</option>
+          </select>
+          <div class="hint"><b>数え方：</b>毎月給料を払っている人の数から、社長・役員と家族の手伝いを除いた数です。パート・アルバイトも、ずっと働いている人は数えます。日雇いや2か月以内の短期の人は数えません。だいたいで大丈夫です。</div>
+        </div>
+        <div class="field manualField">
+          <label class="q" for="cap">③-2 資本金</label>
+          <select id="cap">
+            <option value="0">わからない</option>
+            <option value="1" selected>5,000万円以下（個人事業を含む）</option>
+            <option value="2">5,000万円超〜1億円以下</option>
+            <option value="3">1億円超〜3億円以下</option>
+            <option value="4">3億円超</option>
+          </select>
+          <div class="hint">登記簿や決算書の「資本金」です。わからなければ「わからない」で、人数だけで判定します。</div>
+        </div>
+        <div class="field full">
+          <label class="q" for="product">④ 購入予定のUNIFILLER製品</label>
+          <select id="product">
+            <optgroup label="デポジッター（充填機）">
+              <option value="elf400" data-type="std">ELF400（卓上・小型）</option>
+              <option value="compact" data-type="std">コンパクトシリーズ（テーブルトップ／モバイル／パワーリフト）</option>
+              <option value="fspro" data-type="std">フードサービス PRO シリーズ</option>
+              <option value="u1000" data-type="std" selected>Universal 1000i FS</option>
+              <option value="p1000" data-type="std">PRO 1000i Food Service</option>
+              <option value="ws1000" data-type="std">Workstation 1000i</option>
+              <option value="u2000" data-type="std">Universal 2000i FS</option>
+              <option value="p2000ll" data-type="std">PRO 2000i LowLevel</option>
+              <option value="kettle" data-type="std">PRO 2000i FS Kettle（ケトル直結）</option>
+              <option value="dual" data-type="std">Dual Depositors（デュアル）</option>
+            </optgroup>
+            <optgroup label="多連・自動ライン">
+              <option value="multidep" data-type="std">Multi Depositor（多連）</option>
+              <option value="multistation" data-type="std">MultiStation（M600／M800）</option>
+            </optgroup>
+            <optgroup label="移送ポンプ">
+              <option value="hopper" data-type="std">Hopper Topper 移送ポンプ</option>
+            </optgroup>
+            <optgroup label="ロボット">
+              <option value="bakerbot" data-type="robot">Baker-Bot（協働ロボット）</option>
+            </optgroup>
+            <optgroup label="オーダー・組み合わせ">
+              <option value="custom" data-type="custom">完全オーダーのロボット・自動化ライン</option>
+              <option value="line" data-type="custom">複数の機種を組み合わせたライン一式</option>
+            </optgroup>
+          </select>
+          <div class="hint">機種によって合う補助金が変わります。カタログ注文型は登録された既製品だけが対象で、ロボットやオーダー品は一般型などで申請します。</div>
+          <div class="seg hide">
+            <input type="radio" name="mtype" id="mt1" value="std" checked><label for="mt1">標準機（既製品のデポジッター・充填機など）</label>
+            <input type="radio" name="mtype" id="mt2" value="custom"><label for="mt2">完全オーダーのロボット・自動化ライン</label>
+          </div>
+                  </div>
+        <div class="field" id="ageField">
+          <label class="q" for="age">④-1 その機種の新しさ</label>
+          <select id="age">
+            <option value="new">新型（発売・改良から4年以内）</option>
+            <option value="old">定番機（発売・改良から4年超）</option>
+            <option value="unknown" selected>わからない（営業担当が確認）</option>
+          </select>
+          <div class="hint">農林水産省の省力化技術導入支援事業は「発売・改良から4年以内の機種」か「特注機」が対象です。</div>
+        </div>
+        <div class="field" id="leadField">
+          <label class="q" for="lead">④-2 設計・製作・据付にかかる期間（納期）</label>
+          <select id="lead">
+            <option value="3">3か月以内</option>
+            <option value="6" selected>4〜6か月</option>
+            <option value="9">7〜9か月</option>
+            <option value="12">10〜12か月</option>
+            <option value="15">12か月を超える</option>
+          </select>
+          <div class="hint">補助金には「交付決定から○か月以内に納品・支払いまで終える」期限があります。</div>
+        </div>
+        <div class="field">
+          <label class="q" for="price">④-3 導入予定の機械の価格（税抜・設計／据付費込み）</label>
+          <div class="unit"><input type="number" id="price" min="10" max="50000" step="10" value="600" inputmode="numeric"><span>万円</span></div>
+          <div class="hint">見積の金額を入れてください。補助額は税抜で計算します。</div>
+        </div>
+        <div class="field">
+          <label class="q">⑤ 機械を使い始めたい時期</label>
+          <div class="seg">
+            <input type="radio" name="when" id="w1" value="3"><label for="w1">3か月以内</label>
+            <input type="radio" name="when" id="w2" value="6"><label for="w2">半年以内</label>
+            <input type="radio" name="when" id="w3" value="12" checked><label for="w3">1年以内</label>
+            <input type="radio" name="when" id="w4" value="99"><label for="w4">急がない</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="q">⑥ 今後3〜5年、1人あたり給与を年3.5%以上上げる計画を立てられますか</label>
+          <div class="seg">
+            <input type="radio" name="wage" id="wg1" value="yes" checked><label for="wg1">立てられる</label>
+            <input type="radio" name="wage" id="wg2" value="unsure"><label for="wg2">わからない</label>
+            <input type="radio" name="wage" id="wg3" value="no"><label for="wg3">難しい</label>
+          </div>
+          <div class="hint">一般型・新事業進出・ものづくり補助金の必須条件です。未達だと返還を求められることがあります。</div>
+        </div>
+        <div class="field">
+          <label class="q">⑦ 新しい商品をつくるための導入ですか</label>
+          <div class="seg">
+            <input type="radio" name="purpose" id="p1" value="labor" checked><label for="p1">今の商品の省人化・増産</label>
+            <input type="radio" name="purpose" id="p2" value="new"><label for="p2">新商品・新事業のため</label>
+          </div>
+        </div>
+      </div>
+
+      <details style="margin-top:18px" open>
+        <summary>追加の確認（申請できるかどうかに直結します）</summary>
+        <div class="row" style="margin-top:12px">
+          <div class="field">
+            <label class="q">⑧ この機械をすでに発注・契約しましたか</label>
+            <div class="seg">
+              <input type="radio" name="ordered" id="o1" value="no" checked><label for="o1">まだ</label>
+              <input type="radio" name="ordered" id="o2" value="yes"><label for="o2">発注・契約済み</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="q">⑨ 機械代金を一度全額支払う資金（自己資金・融資）</label>
+            <div class="seg">
+              <input type="radio" name="cash" id="c1" value="yes" checked><label for="c1">用意できる</label>
+              <input type="radio" name="cash" id="c2" value="loan"><label for="c2">融資を相談したい</label>
+              <input type="radio" name="cash" id="c3" value="no"><label for="c3">難しい</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="q">⑩ GビズIDプライム（国の電子申請のID）</label>
+            <div class="seg">
+              <input type="radio" name="gbiz" id="g1" value="yes"><label for="g1">持っている</label>
+              <input type="radio" name="gbiz" id="g2" value="no" checked><label for="g2">持っていない・不明</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="q">⑪ 省力化投資補助金（一般型）第8回に申請中ですか</label>
+            <div class="seg">
+              <input type="radio" name="r8" id="r1" value="no" checked><label for="r1">いいえ</label>
+              <input type="radio" name="r8" id="r2" value="yes"><label for="r2">申請中</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label class="q">⑫ 大幅な賃上げ（給与総額 年6%以上・事業場内最低賃金 地域別最低賃金＋50円以上）で上限を引き上げますか</label>
+            <div class="seg">
+              <input type="radio" name="big" id="bg1" value="no" checked><label for="bg1">通常の上限で考える</label>
+              <input type="radio" name="big" id="bg2" value="yes"><label for="bg2">引き上げも試算する</label>
+            </div>
+            <div class="hint">引き上げた上限を使って賃上げが未達だと、上乗せ分の返還が必要になります。</div>
+          </div>
+        </div>
+      </details>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn navy" type="button" id="run">結果を見る</button>
+        <button class="chip" type="button" id="reset" style="padding:10px 16px">入力をリセット</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="result" class="hide">
+  <div class="wrap">
+    <h2><span class="num">2</span>チェック結果</h2>
+    <p class="sec-lead" id="resLead"></p>
+    <div id="answer"></div>
+    <div id="compare" style="margin-bottom:22px"></div>
+    <div class="summary hide" id="summary"></div>
+    <div class="verdict hide" id="verdict"></div>
+    <h3 style="color:var(--navy);margin:26px 0 8px">制度ごとの詳しい条件</h3>
+    <div class="legend">
+      <div><b style="color:var(--ok)">① 会社の規模</b>対象になる会社の大きさです。チェック結果には、御社の規模で申請できる制度だけを表示します。</div>
+      <div><b style="color:var(--warn)">② いま申請できる？</b>⏳なら<b style="display:inline;font-size:13px">時期の問題</b>。次の募集・登録があれば申請できます。</div>
+      <div><b style="color:var(--info)">③ セットで必要なもの</b>機械のほかに、そろえる条件・計画・書類です。</div>
+    </div>
+    <div class="sub-grid" id="subs"></div>
+    <div id="nouse"></div>
+    <div id="setRes" style="margin-top:22px"></div>
+    <div id="localRes" style="margin-top:22px"></div>
+    <div class="card noprint" id="sendBox" style="margin-top:22px;border:2px solid var(--wheat)">
+      <h3 style="margin:0 0 4px;color:var(--navy)">この診断結果を送る</h3>
+      <div class="merits">
+        <div><b>① スムーズに進む</b>機種・会社の規模・導入時期・試算が一度に届くので、同じ説明を何度もしなくて済みます。当社から、締切から逆算した進め方をお返しします。</div>
+        <div><b>② 窓口がひとつで済む</b>機械のこと（ユニフィラージャパン）と補助金のこと（BRIDGE CYCLE）に同時に届きます。見積・仕様と申請の日程をそろえて進めるので、「交付決定の前に発注してしまった」といった食い違いを防げます。</div>
+        <div><b>③ 法令を守って進める</b>2026年1月の行政書士法改正で、資格のない人が名目を問わず報酬を得て申請書類を作ることが禁止されました。当社は経営計画づくりと助言を担当し、申請書類の作成・提出は提携する行政書士かお客様ご本人が行います。機械の販売店が申請書類を作ることもありません。</div>
+        <div><b>④ 無理なときは正直にお伝えします</b>締切に間に合わない、要件や賃上げが合わない、サポート費用が補助のメリットを上回る――そうした場合は、補助金を使わない選択をはっきりお伝えします。</div>
+      </div>
+      <p class="note" style="margin:0 0 12px">送り先：<b>BRIDGE CYCLE（補助金の相談）</b> info@bridgecycleco.com と <b>ユニフィラージャパン（機械の相談）</b> info@unifiller.co.jp の両方に届きます。ボタンを押すとメールアプリが開き、診断結果が入った文面ができあがります。内容を確かめてから送信してください。</p>
+      <div class="row" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <div class="field"><label class="q" for="s_co">会社名</label><input type="text" id="s_co" class="txt"></div>
+        <div class="field"><label class="q" for="s_nm">ご担当者名</label><input type="text" id="s_nm" class="txt"></div>
+        <div class="field"><label class="q" for="s_tel">電話番号</label><input type="tel" id="s_tel" class="txt"></div>
+        <div class="field"><label class="q" for="s_mail">メールアドレス</label><input type="email" id="s_mail" class="txt"></div>
+        <div class="field"><label class="q" for="s_rep">UNIFILLER営業担当者名（わかれば）</label><input type="text" id="s_rep" class="txt"></div>
+        <div class="field"><label class="q" for="s_msg">ご相談したいこと（任意）</label><input type="text" id="s_msg" class="txt" placeholder="例：デモを見たい／申請を手伝ってほしい"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn navy" id="mailRes" href="#">メールで両社に送る</a>
+        <button class="btn" type="button" id="copyRes">診断結果をコピー</button>
+      </div>
+      <p class="note" style="margin:10px 0 0">メールアプリが開かない場合は「診断結果をコピー」を押し、上の2つのアドレスあてに貼り付けて送ってください。入力内容はこのページから自動で送信されることはありません。</p>
+    </div>
+    <div class="noprint" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="chip" type="button" id="printBtn" onclick="window.print()" style="padding:10px 16px">印刷・PDF保存</button>
+    </div>
+    <p class="note" style="margin-top:12px">※試算は公表資料にもとづく目安です。補助額は審査・経費の内容で変わり、採択を約束するものではありません。日程の「目安」は過去の運用からの推定です。申請前に必ず最新の公募要領をご確認ください。</p>
+  </div>
+</section>
+
+<section id="list">
+  <div class="wrap">
+    <h2><span class="num">3</span>国の補助金（全国共通）</h2>
+    <p class="sec-lead">UNIFILLERの機械導入で候補になる国の制度です。2026年12月1日時点で確認しました。この表の制度はすべて中小企業向けです。大企業・中堅企業は次の章をご覧ください。</p>
+    <div class="legend">
+      <div><b style="color:var(--ok)">① 会社の規模</b>対象になる会社の大きさです。チェック結果には、御社の規模で申請できる制度だけを表示します。</div>
+      <div><b style="color:var(--warn)">② いま申請できる？</b>⏳なら<b style="display:inline;font-size:13px">時期の問題</b>。次の募集・登録があれば申請できます。</div>
+      <div><b style="color:var(--info)">③ セットで必要なもの</b>機械のほかに、そろえる条件・計画・書類です。</div>
+    </div>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>制度</th><th>① 会社の規模</th><th>② いま申請できる？</th><th>③ セットで必要なもの</th><th>補助率・上限</th></tr></thead>
+      <tbody>
+        <tr><td><b>省力化投資補助金（一般型）第9回</b><br><a href="https://shoryokuka.smrj.go.jp/" target="_blank" rel="noopener">公式サイト</a></td><td><span class="st b-ng">中小企業のみ</span></td><td><span class="st b-ok">いま申請できる</span><br><b>12/24(木)17:00</b>まで<br><span class="note">採択発表 2027年3月下旬（調整中）</span></td><td><ul><li>賃上げ計画（1人あたり給与 年3.5%以上・事業場内最低賃金 地域別最低賃金＋30円以上）</li><li>GビズIDプライム</li><li>仕様と見積・省力化の効果の数字</li><li>代金を立て替える資金</li></ul></td><td>中小1/2・小規模2/3<br>750万〜8,000万円（賃上げ特例で最大1億円）</td></tr>
+        <tr><td><b>省力化投資補助金（カタログ注文型）</b><br><a href="https://shoryokuka.smrj.go.jp/" target="_blank" rel="noopener">公式サイト</a></td><td><span class="st b-ng">中小企業のみ</span></td><td><span id="catalogNote1"></span><br><span class="note">受付は2027年3月末頃まで随時</span></td><td><ul><li>カタログに登録された既製品（オーダーメイドは不可）</li><li>販売店と共同で申請</li><li>労働生産性 年3%向上の計画</li></ul></td><td>1/2<br>500万〜1,000万円（賃上げ時 最大1,500万円）</td></tr>
+        <tr><td><b>新事業進出・ものづくり商業サービス補助金 第2回</b><br><a href="https://shinjigyou-monodukuri.smrj.go.jp/" target="_blank" rel="noopener">公式サイト</a></td><td><span class="st b-ng">中小企業のみ</span></td><td><span class="st b-ok">いま申請できる</span><br><b>12/25(金)15:00</b>まで</td><td><ul><li>新商品・新サービスの開発、または新市場への進出の計画</li><li>付加価値額・賃上げなどの基本要件</li><li>GビズIDプライム</li><li>事業期間内（革新的枠は交付決定から10か月）に完了できる納期</li></ul></td><td>中小1/2（特例2/3）・小規模2/3<br>革新的枠 750万〜2,500万円／新事業進出枠 2,500万〜7,000万円</td></tr>
+        <tr><td><b>小規模事業者持続化補助金 第20回</b><br><a href="https://mirasapo-plus.go.jp/infomation/34154/" target="_blank" rel="noopener">案内（ミラサポplus）</a></td><td><span class="st b-ng">小規模事業者のみ</span><br><span class="note">製造業20人以下・商業サービス業5人以下</span></td><td><span class="st b-warn">締切間近</span><br>様式4の発行締切 <b>12/4(金)</b>／申請 12/15(火)<br><span class="note">間に合わなければ次回</span></td><td><ul><li>販路開拓の取組（機械とあわせて）</li><li>商工会・商工会議所の事業支援計画書（様式4）</li><li>経営計画</li></ul></td><td>2/3<br>50万円（特例で最大250万円）</td></tr>
+        <tr><td><b>業務改善助成金（厚生労働省）</b><br><a href="https://www.mhlw.go.jp/content/11200000/001693381.pdf" target="_blank" rel="noopener">令和8年度の案内(PDF)</a></td><td><span class="st b-ng">中小企業のみ</span></td><td><span class="st b-ng">⏳ 今年度は終了</span><br><span class="note">時期の問題。次年度の公募を待つ</span></td><td><ul><li>事業場内最低賃金を50円以上引き上げ</li><li>生産性向上のための設備投資</li></ul></td><td>3/4〜4/5<br>30万〜600万円</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">補助上限・補助率の出典：<a href="https://mirasapo-plus.go.jp/hint/33912/" target="_blank" rel="noopener">ミラサポplus（一般型）</a>、<a href="https://mirasapo-plus.go.jp/hint/24088/" target="_blank" rel="noopener">ミラサポplus（カタログ注文型）</a>、<a href="https://j-net21.smrj.go.jp/news/bt5puv00000113tx.html" target="_blank" rel="noopener">J-Net21（新事業進出・ものづくり第2回）</a>、<a href="https://j-net21.smrj.go.jp/snavi/articles/183798" target="_blank" rel="noopener">J-Net21（持続化第20回）</a>。2027年度は制度の組み替えが検討されているとの報道があり、来年度の条件は変わる可能性があります。</p>
+
+    <h2 style="margin-top:40px"><span class="num">4</span>自治体の補助金（全国から抽出）</h2>
+    <p class="sec-lead">国の補助金の自己負担分を減らす「上乗せ補助」と、県独自の設備補助です。チェックで選んだ都道府県は色が付きます。</p>
+    <div class="scroll">
+    <table class="tbl" id="localTbl">
+      <thead><tr><th>地域</th><th>制度</th><th>内容</th><th>状況</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">ここに無い地域でも、市区町村が独自の上乗せ補助をしていることがあります。<a href="https://j-net21.smrj.go.jp/snavi/" target="_blank" rel="noopener">J-Net21 支援情報ヘッドライン</a>で地域名と「省力化」「設備」で検索するか、ご相談時にお調べします。</p>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <h2>UNIFILLER製品ごとの補助金の目安</h2>
+    <p class="sec-lead">機種の大きさと使い方で、合いやすい補助金が変わります。最終的には会社の規模と計画で決まるので、上のチェックで確認してください。</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>製品</th><th>向いている現場</th><th>合いやすい補助金</th></tr></thead>
+      <tbody>
+        <tr><td><b>卓上・小型デポジッター</b><br><span class="note">ELF400／コンパクトシリーズ／フードサービス PRO シリーズ</span></td><td>菓子店・ベーカリー・惣菜店など少人数の現場</td><td>省力化投資補助金（一般型。小規模事業者は補助率2/3）／持続化補助金（販路開拓とセット）／業務改善助成金（次年度）／カタログ注文型（製品の登録後）</td></tr>
+        <tr><td><b>中型・大型デポジッター</b><br><span class="note">Universal 1000i・2000i／PRO 1000i・2000i／Workstation 1000i／Kettle／Dual</span></td><td>菓子・パン・惣菜の工場</td><td>省力化投資補助金（一般型）／新事業進出・ものづくり補助金（新商品のため）／農林水産省の省力化技術導入支援（発売・改良から4年以内の機種）</td></tr>
+        <tr><td><b>多連・自動ライン</b><br><span class="note">Multi Depositor／MultiStation M600・M800</span></td><td>量産ライン、複数工程の自動化</td><td>省力化投資補助金（一般型）／工場の新設・増設とあわせて中堅等大規模成長投資補助金・企業立地補助金／ライン更新とあわせて省エネ補助金／輸出向けHACCP</td></tr>
+        <tr><td><b>移送ポンプ</b><br><span class="note">Hopper Topper</span></td><td>ケトル・ミキサーからホッパーへの運搬作業</td><td>単体より、デポジッターとセットにした工程全体の省力化として一般型で</td></tr>
+        <tr><td><b>Baker-Bot（協働ロボット）</b><br><span class="note">Apex Motion Control社製。ユニフィラージャパンが日本の総輸入販売代理店</span></td><td>充填・トレー運搬・ピック＆プレース・デコレーションなど人手に頼る作業</td><td>省力化投資補助金（一般型）が中心／農林水産省の省力化技術導入支援（新技術にあたれば）／操作訓練は人材開発支援助成金</td></tr>
+        <tr><td><b>完全オーダー・ライン一式</b></td><td>現場に合わせて設計する自動化</td><td>省力化投資補助金（一般型）／新事業進出・ものづくり補助金／農林水産省の省力化技術導入支援（共同開発の特注機）</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="sets" style="background:#fff">
+  <div class="wrap">
+    <h2><span class="num">5</span>大企業・中堅企業でも使える制度／機械に「何か」を組み合わせると使える制度</h2>
+    <p class="sec-lead">中小企業向けの補助金が使えない会社や、機械だけでは要件に届かない投資でも、別の取組と組み合わせると使える制度があります。2026年12月1日時点で確認しました。</p>
+    <div class="legend">
+      <div><b style="color:var(--ok)">① 会社の規模</b>対象になる会社の大きさです。チェック結果には、御社の規模で申請できる制度だけを表示します。</div>
+      <div><b style="color:var(--warn)">② いま申請できる？</b>⏳なら<b style="display:inline;font-size:13px">時期の問題</b>。次の募集・登録があれば申請できます。</div>
+      <div><b style="color:var(--info)">③ セットで必要なもの</b>機械のほかに、そろえる条件・計画・書類です。</div>
+    </div>
+    <div id="setCards"></div>
+    <p class="note" style="margin-top:8px">どの制度も、交付決定（指定）の前に発注・着工したものは対象外です。補助率・上限は代表的な区分で、要件によって変わります。書類は主なものを公募要領・手引きから抜き出したもので、回ごとに変わることがあります。申請前に最新の要領で確認してください。</p>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <h2><span class="num">6</span>申請・購入・入金の順番</h2>
+    <p class="sec-lead">どの補助金も基本の順番は同じです。いちばん大切なのは「③より前に発注しない」ことです。</p>
+    <div class="flow">
+      <div><b>準備</b>GビズIDプライム取得・見積・決算書の用意</div>
+      <div><b>申請</b>締切までに電子申請（カタログ型は販売店と共同）</div>
+      <div class="stop"><b>採択・交付決定</b>ここまで発注・契約・支払いはしない</div>
+      <div><b>発注・納品・支払い</b>代金はいったん全額を支払う（振込）</div>
+      <div><b>実績報告</b>請求書・振込記録・写真などを提出</div>
+      <div><b>補助金の入金</b>確定検査のあと、指定口座に振込</div>
+    </div>
+    <div class="callout">交付決定の前に契約・発注・支払いをした機械は、補助の対象外になります（全制度共通）。</div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0;color:var(--navy);font-size:16px">完全オーダーのロボット・自動化ラインの場合</h3>
+      <div class="flow" style="margin-top:10px">
+        <div><b>現場の調査</b>今の作業手順・人数・時間を測る</div>
+        <div><b>仕様と見積</b>申請前に仕様を固め、省力化の効果を数字にする</div>
+        <div><b>申請</b>一般型（新商品のためなら新事業進出・ものづくりも）</div>
+        <div class="stop"><b>交付決定</b>ここで初めて正式発注</div>
+        <div><b>設計・製作・据付</b>試運転・支払いまで期限内に終える</div>
+        <div><b>実績報告・入金</b>その後も数年、効果を報告</div>
+      </div>
+      <p class="note" style="margin:10px 0 0">事業期間は一般型で交付決定から14か月以内（かつ採択発表から16か月以内）、新事業進出・ものづくりの革新的新製品・サービス枠で10か月以内です。納期の長いオーダー品は、メーカーの工程表で間に合うかを先に確認します。見積の取り方（相見積や業者の選定理由）も公募要領の定めに沿って準備します。</p>
+    </div>
+    <div class="reps" style="margin-top:22px">
+      <div class="card"><h3 style="margin:0;color:var(--navy);font-size:16px">お金の流れ（例：税抜600万円・補助率1/2）</h3>
+        <ul>
+          <li>発注・支払い時：<b>660万円（税込）を一度支払う</b></li>
+          <li>実績報告後：<b>300万円が入金</b>（税抜額×1/2）</li>
+          <li>最終的な負担：<b>360万円</b>（消費税分は補助されません）</li>
+        </ul>
+        <p class="note" style="margin:8px 0 0">支払いから入金まで数か月あくため、つなぎ融資の相談を早めにしておくと安心です。</p>
+      </div>
+      <div class="card"><h3 style="margin:0;color:var(--navy);font-size:16px">採択されたあとも続くこと</h3>
+        <ul>
+          <li>一般型・新事業進出・ものづくり：3〜5年間、毎年の事業化状況報告</li>
+          <li>賃上げ目標が未達だと、補助金の一部返還を求められることがある</li>
+          <li>補助で買った機械は、決められた期間は勝手に売却・廃棄できない</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reps" class="noprint">
+  <div class="wrap">
+    <h2>UNIFILLER営業担当の方へ</h2>
+    <p class="sec-lead">お客さまの前でこのページを一緒に操作し、結果をそのまま相談に回してください。</p>
+    <div class="reps">
+      <div class="card"><h3 style="margin:0;color:var(--ok);font-size:16px">お伝えしてよいこと</h3>
+        <ul>
+          <li>「使える可能性のある補助金」と、このページの試算額（目安として）</li>
+          <li>「交付決定の前に発注すると対象外になる」こと</li>
+          <li>申請書づくりはBRIDGE CYCLE（認定経営革新等支援機関）が支援すること</li>
+          <li>オーダー品は「仕様と見積を申請前に固め、正式発注は交付決定のあと」という順番</li>
+        </ul>
+      </div>
+      <div class="card"><h3 style="margin:0;color:var(--ng);font-size:16px">避けていただきたいこと</h3>
+        <ul>
+          <li>「必ず採択される」「半額になる」と言い切ること</li>
+          <li>補助金を前提に、交付決定前の発注書・契約書を受け取ること</li>
+          <li>お客さまに代わってGビズIDで申請操作をすること（申請はお客さまご本人が行います）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:18px">
+      <h2 style="margin-bottom:10px">サポート費用</h2>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>対象の補助金</th><th>サポート費用（税別）</th><th>不採択のとき</th></tr></thead>
+        <tbody>
+          <tr><td>省力化投資補助金（一般型）・新事業進出・ものづくり補助金</td><td><b>着手金7万円＋採択時に補助額の10%</b></td><td>着手金のみ</td></tr>
+          <tr><td>小規模事業者持続化補助金</td><td><b>着手金0円＋交付決定時に補助額の15%</b></td><td>0円</td></tr>
+          <tr><td>省力化投資補助金（カタログ注文型）</td><td>製品のカタログ登録後にご案内</td><td>—</td></tr>
+          <tr><td>省エネ・輸出・工場立地など組み合わせる制度</td><td>個別にお見積り</td><td>—</td></tr>
+          <tr><td>業務改善助成金・人材開発支援助成金</td><td>社会保険労務士をご紹介</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin:8px 0 0">無料の一次診断で、申請すべきかどうかから判断します。費用が補助のメリットを上回る場合は、申請をおすすめしません。</p>
+    </div>
+    <div class="cta">
+      <div>
+        <h2 style="margin-bottom:6px">補助金を使うかどうか、まず一緒に判断しましょう</h2>
+        <p style="margin:0 0 12px;opacity:.95"><b>機械の仕様・価格・デモのご相談</b>：ユニフィラージャパン株式会社（本社 大阪府東大阪市横枕南2-4 村井ビル1F）　☎ <a href="tel:0729433418" style="color:#fff">072-943-3418</a>　✉ <a href="mailto:info@unifiller.co.jp" style="color:#e9d3ab">info@unifiller.co.jp</a>　<a href="https://www.unifiller.jp" target="_blank" rel="noopener" style="color:#e9d3ab">www.unifiller.jp</a><br><b>補助金のご相談</b>：BRIDGE CYCLE株式会社（下記）</p>
+        <p>BRIDGE CYCLE株式会社は、経済産業大臣の認定を受けた経営革新等支援機関です。商工会で約20年、500社以上の経営支援をしてきた代表が、無料の一次診断で「申請すべきか」からお答えします。</p>
+        <p style="margin-top:10px" class="tel">☎ <a href="tel:08053099770" style="color:#fff;text-decoration:none">080-5309-9770</a> <span style="font-size:13px;font-weight:400;opacity:.8">平日10〜17時</span></p>
+        <p>✉ <a href="mailto:info@bridgecycleco.com" style="color:#e9d3ab">info@bridgecycleco.com</a>　｜　<a href="https://www.bridgecycleco.com/contact.html" style="color:#e9d3ab" target="_blank" rel="noopener">相談フォーム</a></p>
+      </div>
+      <div><a class="btn" href="#check">補助金チェックへ戻る</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>BRIDGE CYCLE株式会社（認定経営革新等支援機関）　滋賀県大津市におの浜2-1-28　｜　<a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener">https://www.bridgecycleco.com/</a></div>
+    <div style="margin-top:6px">掲載情報は2026年12月1日時点で公的機関の公表資料をもとに整理したものです。制度は予告なく変わることがあります。本ページはBRIDGE CYCLE株式会社が作成・運営しています。機械の仕様・価格はユニフィラージャパン株式会社にお問い合わせください。UNIFILLERはUnifiller Systems Inc.の、Baker-BotはApex Motion Control, Inc.の製品です。</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 設定：運用に合わせてここだけ書き換え ===== */
+const CONFIG = {
+  pageUrl: "https://www.bridgecycleco.com/unifiller.html",
+  asOf: "2026年12月1日",
+  today: new Date("2026-12-01T09:00:00+09:00"),
+  // UNIFILLER製品が省力化投資補助金の「製品カタログ」に登録されたら true にする
+  catalogRegistered: false,
+  contactMail: "info@bridgecycleco.com",
+  makerMail: "info@unifiller.co.jp",
+  // BRIDGE CYCLEのサポート費用（万円・税別）。料金を変えたらここだけ書き換える
+  fees: {
+    big:    {start:7, rate:0.10, label:"着手金7万円＋採択時に補助額の10%（不採択なら着手金のみ）"},
+    jizoku: {start:0, rate:0.15, label:"着手金0円＋交付決定時に補助額の15%"}
+  },
+  taxRate: 0.10
+};
+
+const PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+
+/* 自治体の制度（2026-12-01確認） status: open / closed */
+const LOCAL = [
+  {pref:"大分県", name:"大分県省力化・生産性向上支援補助金", type:"上乗せ", detail:"国の省力化投資補助金（カタログ注文型・一般型）の採択者に県が1/4を上乗せ（国と合わせて3/4）。県の上限750万円。", status:"open", until:"2027年1月29日まで（事前登録は1月22日まで）", url:"https://seisansei.smrj.go.jp/subsidy_info/laborsaving_subsidy.html"},
+  {pref:"熊本県", name:"熊本県中小・小規模事業者生産性・売上げ向上後押し事業補助金", type:"上乗せ", detail:"国・県の補助事業の自己負担を最大1/10まで軽減。1件最大200万円。", status:"open", until:"2027年1月29日まで", url:"https://seisansei.smrj.go.jp/subsidy_info/laborsaving_subsidy.html"},
+  {pref:"高知県", name:"高知県賃金向上環境整備事業費補助金", type:"上乗せ", detail:"県が指定する国等の補助金を使い、2%以上の賃上げをした事業者に、対象従業員1人10万円（上限1,000万円、自己負担額が上限）。", status:"open", until:"2026年12月14日まで", url:"https://seisansei.smrj.go.jp/subsidy_info/laborsaving_subsidy.html"},
+  {pref:"福島県", name:"いわき市省力化投資補助金", type:"上乗せ（市）", detail:"国の省力化投資補助金の交付決定を受けた市内事業者に、自己負担額の1/2以内（上限50万円）。", status:"open", until:"2027年3月31日まで", url:"https://www.city.iwaki.lg.jp/www/contents/1759723413579/index.html"},
+  {pref:"岩手県", name:"山田町 省力化対策支援事業費補助金", type:"上乗せ（町）", detail:"省力化投資補助金・デジタル化・AI導入補助金の採択案件に、補助対象事業費の1/5以内を上乗せ。", status:"open", until:"町にお問い合わせください", url:"https://www.town.yamada.iwate.jp/docs/10124.html"},
+  {pref:"東京都", name:"躍進的な事業推進のための設備投資支援事業", type:"都の設備補助", detail:"全業種。助成率1/2〜4/5（区分・賃上げコースで異なる）、助成額100万〜1億円（競争力強化）。都内で2年以上事業を継続していること。", status:"closed", until:"第14回は11/24で受付終了。次回募集は公社の発表を確認", url:"https://www.metro.tokyo.lg.jp/information/press/2026/09/2026090104"},
+  {pref:"埼玉県", name:"埼玉県中小企業省力化支援事業補助金【新規導入】", type:"県の設備補助", detail:"補助率2/3（賃上げで4/5）、上限1,000万円（賃上げで1,200万円）。人手不足の要件あり。国の補助金との二重受給は不可。", status:"closed", until:"令和8年度は7/17で受付終了。次年度に注目", url:"https://www.pref.saitama.lg.jp/a0805/shoryokuka/sinnkidounyu_20260525.html"},
+  {pref:"神奈川県", name:"中小企業生産性向上促進事業費補助金", type:"県の設備補助", detail:"中小1/2・小規模2/3、一般枠 上限500万円（下限25万円）。単なる更新は対象外。", status:"closed", until:"令和8年度は8/31で受付終了。次年度に注目", url:"https://r8seisansei.pref.kanagawa.jp/"},
+  {pref:"鹿児島県", name:"食品関連製造業生産工程自動化・省力化等支援事業", type:"県の設備補助（食品製造向け）", detail:"県内の食品関連製造業の自動化・省力化の機械装置。補助率2/3、上限1,000万円。", status:"closed", until:"令和8年度は5/29で受付終了。次年度に注目", url:"https://www.pref.kagoshima.jp/af03/r8syokuhinnkannrennseizougyoujidoukasyouryokukabosyuukaisi.html"}
+];
+
+/* 大企業・中堅も使える制度／組み合わせで使える制度（2026-12-01確認）
+   size: all=大企業も可 / mid=中堅まで（従業員2,000人以下） / sme=中小企業のみ
+   st: open=受付中・随時 / wait=次回待ち / check=要確認 */
+const SETS = [
+  {name:"省エネ・非化石転換補助金（工場・事業場型）", calc:"shoene", cap:"上限15億円 等（大企業は補助率1/3、要件を満たすと1/2）", docs:["交付申請書（SIIの補助事業ポータルから出力）・役員名簿", "会社情報（法人概要申告書）", "直近1年分の決算書（貸借対照表）", "商業登記簿謄本", "設備を入れる建物の登記簿謄本", "エネルギー使用量・生産量の実績がわかる資料", "省エネルギー量計算の根拠書類", "GX要件を満たすことの表明書", "3者以上の見積書と見積依頼先・発注先の選定理由書", "新設備の配置図・旧設備の撤去範囲の図面"], org:"経済産業省・SII", size:"all", set:"省エネ", time:"check", timeText:"令和7年度補正分は3年間の支援の最終年度。次の公募は補正予算と公募情報を確認", needs:["工場・事業場全体の省エネ量の計算（エネルギー使用量の実績データ）","省エネ効果のある設備更新・オーダーメイドの省エネ設備（古いラインの更新など）"], rate:"中小1/2・大企業1/3（要件で中小2/3・大企業1/2）", url:"https://www.enecho.meti.go.jp/category/saving_and_new/saving/government/data/package_r7.pdf"},
+  {name:"食品産業の輸出向けHACCP等対応施設整備事業", calc:"haccp", cap:"1社ごとの上限は公表資料で確認できず（都道府県窓口で確認）。輸出額2,000万円以上の成果目標が必要", docs:["事業実施計画書（添付書類を含む）", "輸出事業計画の認定申請書（認定済みならその計画書）", "輸出目標額の根拠資料（輸出数量・単価）", "作業安全のチェックシート", "環境負荷低減のクロスコンプライアンスチェックシート", "導入する機器・施設改修の必要性を説明する資料"], org:"農林水産省（都道府県経由）", size:"all", set:"輸出", time:"rolling", timeText:"都道府県の要望調査で随時募集（令和9年度分の要望調査を始めた県もある）", needs:["輸出先国と輸出計画（輸出事業計画の認定）","GFPへの登録","事業費の10%以上を金融機関から借入","HACCP・ハラール・コーシャ等の認定取得に必要な施設・機器であること"], rate:"1/2以内", url:"https://www.maff.go.jp/j/shokusan/export/gfp/haccp.html"},
+  {name:"省力化技術導入支援事業（食品産業省力化投資促進）", calc:"maff", cap:"上限4,000万円", plain:"購入するUNIFILLERの機種が「新しい技術」にあたるかが条件です。発売または改良から4年以内の新型機、またはお客様の工場に合わせて共同開発する特注機（完全オーダーのロボットなど）が対象です。長く販売している定番機は、改良がなければ対象外です。機種が対象かどうかは、UNIFILLERが「新技術に関する証明書」に発売時期・改良歴・生産効率を書いて示します。", docs:["課題提案書（別記様式第1号）と別添","別記様式第2号","生産効率の計算シート（様式3：製造量・人数・時間から計算）","新技術に関する証明書（様式5：UNIFILLERが発売時期・改良歴・生産効率を記入）","省力化実行計画"], org:"農林水産省", size:"mid", set:"業界モデルの省力化", time:"wait", timeText:"令和7年度補正分は公募終了（事業期間は令和8年3月31日まで）。同様の公募があるか注目", needs:["購入するUNIFILLER機種が、発売・改良から4年以内の新型か、お客様と共同開発する特注機であること（UNIFILLERが証明書を記入）","省力化実行計画と、生産効率（製造量÷（人数×時間））を前年比3%以上上げる計画","「食品企業生産性向上フォーラム」の会員になる（無料）","法人であること（従業員2,000人以下）"], rate:"1/2（税抜の事業費）", url:"https://www.maff.go.jp/j/supply/hozyo/kanbo/attach/pdf/251216_031-2-4.pdf"},
+  {name:"中堅等大規模成長投資補助金", calc:"chuken", cap:"上限50億円（投資額20億円以上が条件）", docs:["成長投資計画書", "3期分の決算書", "金融機関の確認書", "相見積もり"], org:"経済産業省", size:"mid", set:"工場の新設・大規模投資", time:"wait", timeText:"6次公募（8月締切）は終了。次回は未発表", needs:["投資額20億円以上（100億宣言企業は15億円以上）","工場の新設などの大規模投資計画と賃上げ計画","経営者が出席するプレゼン審査"], rate:"1/3以下", url:"https://www.meti.go.jp/policy/policy_management/ebpm/kensyo_shinario/260331_cyuken.pdf"},
+  {name:"自治体の企業立地補助金（例：静岡県・宮城県）", cap:"例：静岡県 最大10億円／宮城県 最大40億円（投下固定資産100億円以上・新規雇用210人以上の新設）", docs:["指定申請書（自治体の様式）", "反社会勢力ではないことの表明・確約書", "役員一覧", "※書類は自治体ごとに異なります（例：福島県）"], org:"都道府県・市町村", size:"all", set:"工場の新設・増設＋雇用", time:"check", timeText:"自治体ごとに随時。多くは着工前の指定申請が必要", needs:["工場等の新設・増設（建物と機械設備）","自治体の基準を超える投資額と新規雇用","着工前の指定申請"], rate:"例：静岡県 建物＋機械が対象／宮城県 投下固定資産額の3〜10%", url:"https://www.pref.shizuoka.jp/sangyoshigoto/kigyoshien/kigyoricchi/1003414/1028382.html"},
+  {name:"人材開発支援助成金（人材育成支援コース）", cap:"1事業所・1年度あたり1,000万円", docs:["職業訓練実施計画届（様式第1-1号）※訓練開始日の1か月前までに提出", "事業内職業能力開発計画", "会社の規模がわかる書類（登記簿謄本・会社案内など）", "訓練対象者の雇用契約書（写）", "訓練の内容・カリキュラムがわかる書類"], org:"厚生労働省", size:"all", set:"従業員の訓練", time:"rolling", timeText:"通年。訓練開始前に計画届が必要", needs:["機械の操作・保守を教える訓練計画（機械代ではなく訓練費が対象）","訓練開始前の計画届","雇用保険に入っている従業員"], rate:"訓練経費：中小60%・大企業45%", url:"https://www.mhlw.go.jp/content/11800000/001731978.pdf"},
+  {name:"人材開発支援助成金（事業展開等リスキリング支援コース）設備投資加算", cap:"設備の導入費用の50%（中小企業のみ。上限額は労働局で確認）", docs:["事業展開等実施計画", "設備投資加算に係る設備投資実施計画", "職業訓練実施計画届"], org:"厚生労働省", size:"sme", set:"新事業の訓練＋機械導入＋賃上げ", time:"rolling", timeText:"令和8年度までの期間限定コース", needs:["新事業に向けた訓練","訓練後に機器を新たに導入","対象者の賃金を5%以上アップ（または資格手当）"], rate:"訓練の助成に設備導入費の50%を加算", url:"https://www.mhlw.go.jp/content/11800000/001687557.pdf"},
+  {name:"新事業進出・ものづくり補助金（新事業進出枠）", calc:"shinjigyo", cap:"従業員1〜20人 2,500万円／21〜50人 4,000万円／51〜100人 5,500万円／101人以上 7,000万円（賃上げ特例で最大9,000万円。下限750万円）", docs:["直近3期分の決算書", "労働者名簿の写し（従業員数）", "確定申告書 別表一と法人事業概況説明書の控え", "金融機関から資金を受ける場合は金融機関の確認書", "事業計画は電子申請システムに入力", "一般事業主行動計画を締切までに公表しておく"], org:"中小企業庁", size:"sme", set:"建物・新市場", time:"now", timeText:"第2回 12/25(金)15:00締切", needs:["既存事業と異なる新市場への進出計画","建物費も含めた投資計画","付加価値・賃上げの基本要件"], rate:"中小1/2（特例2/3）", url:"https://shinjigyou-monodukuri.smrj.go.jp/"},
+  {name:"小規模事業者持続化補助金", cap:"上限50万円（特例で最大250万円）", docs:["申請書・経営計画書・補助事業計画書など（様式1・2・3・5・6は申請システムに入力）", "事業支援計画書（様式4）※商工会・商工会議所が発行"], org:"中小企業庁", size:"small", set:"販路開拓", time:"soon", timeText:"第20回は様式4が12/4締切。間に合わなければ次回", needs:["チラシ・展示会・ECなどの販路開拓の取組","商工会・商工会議所の事業支援計画書（様式4）"], rate:"2/3", url:"https://j-net21.smrj.go.jp/snavi/articles/183798"}
+];
+const SIZE_STATIC = {all:['ok','大企業も可'], mid:['wait','中堅まで（従業員2,000人以下）'], sme:['ng','中小企業のみ'], small:['ng','小規模事業者のみ'], check:['q','規模の記載なし（要確認）']};
+const TIME = {now:['ok','✓ いま申請できる'], rolling:['ok','✓ 随時申請できる'], soon:['wait','△ 締切間近'], wait:['wait','⏳ 次の募集待ち'], closed:['wait','⏳ 今年度は終了'], check:['q','？ 公募状況を確認']};
+const ST_CLS = {ok:'b-ok',ng:'b-ng',wait:'b-warn',q:'b-info'};
+function renderSetTable(){
+  $("#setCards").innerHTML = SETS.map(s=>{
+    const z=SIZE_STATIC[s.size];
+    const sz={cls:z[0], head:z[0]==="ok"?"✓ "+z[1]:z[0]==="ng"?"✕ "+z[1]:z[0]==="wait"?"△ "+z[1]:"？ "+z[1], text: z[0]==="ng"?"大企業はそもそも対象外":z[0]==="wait"?"従業員2,000人超の大企業は対象外":z[0]==="ok"?"会社の大きさは問いません":"案内に記載なし"};
+    return `<div class="sub" style="margin-bottom:12px"><div class="head"><div class="name"><a href="${s.url}" target="_blank" rel="noopener" style="color:inherit">${s.name}</a><small>${s.org}｜補助率：${s.rate}</small></div><span class="badge b-info">＋${s.set}</span></div><div class="capline"><span class="k">補助上限</span><span class="cap">${s.cap}</span></div>${s.plain?`<div class="docs" style="background:var(--infobg);border-style:solid;border-color:#c9dbf0"><b>わかりやすく言うと</b><div style="margin-top:2px">${s.plain}</div></div>`:""}${axesHTML(sz,s.time,s.timeText,s.needs).replace('規模で対象外のため関係ありません',s.timeText)}<details class="docs" style="margin-bottom:14px"><summary><b>④ 申請に必要な書類（主なもの・${s.docs.length}点）</b></summary><ol>${s.docs.map(d=>`<li>${d}</li>`).join("")}</ol></details></div>`;
+  }).join("");
+}
+/* 会社ごとの規模判定 */
+function evalSize(size, c){
+  if (size==="all") return {cls:"ok", head:"✓ 対象", text:"規模の制限なし（大企業も可）"};
+  if (size==="mid" && c.midUnknown) return {cls:"q", head:"？ 要確認", text:"会社単体の社員が2,000人以下なら対象"};
+  if (size==="mid") return c.emp<=2000 ? {cls:"ok", head:"✓ 対象", text:"従業員2,000人以下の中堅・中小が対象"} : {cls:"ng", head:"✕ そもそも対象外", text:"従業員2,000人超は対象外。時期を待っても申請できません"};
+  if (size==="sme") return c.sme ? {cls:"ok", head:"✓ 対象", text:"中小企業が対象"} : {cls:"ng", head:"✕ そもそも対象外", text:"中小企業だけの制度。時期を待っても申請できません"};
+  if (size==="small") return c.small ? {cls:"ok", head:"✓ 対象", text:`小規模事業者（従業員${c.smallLim}人以下）が対象`} : {cls:"ng", head:"✕ そもそも対象外", text:`小規模事業者（従業員${c.smallLim}人以下）だけの制度です`};
+  return {cls:"q", head:"？ 要確認", text:"案内に規模の制限の記載がありません"};
+}
+/* 組み合わせ制度の補助額試算（万円・税抜の機械代で計算） */
+function setCalc(s, c, price){
+  switch(s.calc){
+    case "maff": return {amt:Math.min(price/2, 4000), note:"補助率1/2・上限4,000万円"};
+    case "haccp": return {amt:price/2, note:"補助率1/2（1社ごとの上限は都道府県で確認）"};
+    case "shinjigyo": { const cap = c.emp<=20?2500: c.emp<=50?4000: c.emp<=100?5500:7000; if (price/2 < 750) return {amt:null, note:"補助額750万円（機械代1,500万円）以上が条件"}; return {amt:Math.min(price/2,cap), note:`補助率1/2・上限${man(cap)}`}; }
+    case "chuken": return price>=150000 ? {amt:Math.min(price/3,500000), note:"補助率1/3・上限50億円"} : {amt:null, note:"投資額20億円以上（100億宣言企業は15億円以上）が条件"};
+    case "shoene": return {amt:null, note:"省エネになる設備部分にだけ補助。省エネ量の計算後に試算"};
+    default: return {amt:null, note:""};
+  }
+}
+function axesHTML(sz, timeKey, timeText, needs){
+  const tm=TIME[timeKey], off = sz.cls==="ng";
+  const tcls = tm[0]==="ok"?"ok":tm[0]==="q"?"q":"wait";
+  return `<div class="axes">
+    <div class="ax ${sz.cls}"><span class="t">① 会社の規模</span><b>${sz.head}</b><small>${sz.text}</small></div>
+    <div class="ax ${tcls} ${off?"off":""}"><span class="t">② いま申請できる？</span><b>${tm[1]}</b><small>${off?"規模で対象外のため関係ありません":timeText}</small></div>
+    <div class="ax q ${off?"off":""}"><span class="t">③ セットで必要なもの</span><ul>${needs.map(n=>`<li>${n}</li>`).join("")}</ul></div>
+  </div>`;
+}
+function kindHTML(sz, timeKey){
+  if (sz.cls==="ng") return `<div class="kind k-ng">✕ そもそも対象外（会社の規模）</div>`;
+  if (timeKey==="wait"||timeKey==="closed") return `<div class="kind k-wait">⏳ いまは申請できない（時期の問題）— 規模は対象。②の時期が来れば申請できます</div>`;
+  if (timeKey==="check") return `<div class="kind k-q">？ 公募状況の確認が必要</div>`;
+  if (timeKey==="soon") return `<div class="kind k-wait">△ 締切が迫っています — 間に合わなければ次回</div>`;
+  return `<div class="kind k-ok">＋ 条件（③）をそろえれば申請できる</div>`;
+}
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+const man = x => {
+  if (x>=10000){ const o=Math.floor(x/10000), r=Math.round(x%10000); return o+"億"+(r?r.toLocaleString()+"万円":"円"); }
+  return Math.round(x).toLocaleString()+"万円";
+};
+const ymd = d => `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+const ym = d => `${d.getFullYear()}年${d.getMonth()+1}月`;
+const addM = (d,m) => { const x=new Date(d); x.setMonth(x.getMonth()+m); return x; };
+const toast = t => { const e=$("#toast"); e.textContent=t; e.classList.add("on"); setTimeout(()=>e.classList.remove("on"),1800); };
+const daysTo = d => Math.ceil((d - CONFIG.today)/86400000);
+
+/* ===== init ===== */
+(function init(){
+  const sel=$("#pref");
+  sel.innerHTML = `<option value="">選択してください</option>` + PREFS.map(p=>`<option>${p}</option>`).join("");
+  sel.value="滋賀県";
+  $("#catalogNote1").innerHTML = CONFIG.catalogRegistered
+    ? `<span class="st b-ok">いま申請できる（随時）</span>`
+    : `<span class="st b-warn">⏳ UNIFILLER製品の登録待ち</span>`;
+  renderLocalTable("");
+  renderSetTable();
+  $("#copyUrl").onclick = ()=>copy(CONFIG.pageUrl,"リンクをコピーしました");
+})();
+
+function copy(text,msg){
+  if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(()=>toast(msg),()=>fallback()); }
+  else fallback();
+  function fallback(){ const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand("copy"); toast(msg);}catch(e){toast("コピーできませんでした");} t.remove(); }
+}
+
+function renderLocalTable(pref){
+  const tb=$("#localTbl tbody");
+  const rows=[...LOCAL].sort((a,b)=> (b.pref===pref)-(a.pref===pref) || (a.status==="open"?-1:1)-(b.status==="open"?-1:1));
+  tb.innerHTML = rows.map(r=>`<tr class="${r.pref===pref?'hit':''}"><td><b>${r.pref}</b><br><span class="note">${r.type}</span></td><td><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></td><td>${r.detail}</td><td><span class="st ${r.status==='open'?'b-ok':'b-ng'}">${r.status==='open'?'受付中':'受付終了'}</span><br><span class="note">${r.until}</span></td></tr>`).join("");
+}
+$("#pref").addEventListener("change",e=>renderLocalTable(e.target.value));
+
+/* ===== 判定ロジック ===== */
+function classify(ind, emp, cap){
+  // 中小企業者の範囲（中小企業基本法）
+  const lim = { mfg:[30000,300], mfgretail:[30000,300], food:[5000,100], trade:[5000,50] }[ind];
+  const capMax = {0:Infinity,1:5000,2:10000,3:30000,4:Infinity}[cap];
+  const sme = capMax<=lim[0] || emp<=lim[1];
+  // 小規模事業者：製造業その他20人以下、商業・サービス業5人以下
+  const smallLim = (ind==="mfg"||ind==="mfgretail") ? 20 : 5;
+  return { sme, small: emp<=smallLim, smallLim };
+}
+
+function capIppan(emp,big){
+  const t = emp<=5?[750,1000]: emp<=20?[1500,2000]: emp<=50?[3000,4000]: emp<=100?[5000,6500]:[8000,10000];
+  return big?t[1]:t[0];
+}
+function capCatalog(emp,big){
+  const t = emp<=5?[500,750]: emp<=20?[750,1000]:[1000,1500];
+  return big?t[1]:t[0];
+}
+function capMono(emp){ return emp<=5?750: emp<=20?1000: emp<=50?1500:2500; }
+
+function calcIppan(price, small, cap){
+  // 中小企業：補助金額1,500万円までは1/2、超える部分は1/3。小規模・再生：2/3
+  let s;
+  if (small){ s = price*2/3; }
+  else { s = price<=3000 ? price/2 : 1500 + (price-3000)/3; }
+  return Math.min(s, cap);
+}
+
+function run(){
+  const listed = val("scale")==="listed", coname=($("#coname").value||"").trim(), midAns=val("mid");
+  const pref=$("#pref").value, ind=val("ind");
+  const emp = listed ? (midAns==="no"?3000:2000) : Math.max(0,parseInt($("#emp").value||"0",10));
+  const cap = listed ? "4" : $("#cap").value;
+  const price=Math.max(0,parseFloat($("#price").value||"0")), when=parseInt(val("when"),10);
+  const ptype=$("#product").selectedOptions[0].dataset.type, pname=$("#product").selectedOptions[0].text.replace(/（.*?）$/,""), pkey=$("#product").value;
+  const mtype=val("mtype"), lead=parseInt($("#lead").value,10), custom=mtype==="custom", age=ptype==="custom"?"custom":$("#age").value;
+  const wage=val("wage"), purpose=val("purpose"), ordered=val("ordered"), cash=val("cash"), gbiz=val("gbiz"), r8=val("r8"), big=val("big")==="yes";
+  let {sme, small, smallLim} = classify(ind, emp, cap);
+  if (listed){ sme=false; small=false; }
+  const priceTax = price*1.1;
+  const T = CONFIG.today;
+  const needBy = when===99 ? null : addM(T, when);
+
+  const results=[];
+
+  /* --- 一般型 第9回 --- */
+  (function(){
+    const dl=new Date("2026-12-24T17:00:00+09:00");
+    const capv=capIppan(emp,big), sub=calcIppan(price,small,capv);
+    const r={key:"ippan", name:"省力化投資補助金（一般型）第9回", sub:"オーダーメイド・ライン化に対応。公募回ごとの審査", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"2026年12月24日(木)17:00", reasons:[], status:"ok",
+      timeline:[["申請締切","2026年12月24日"],["採択発表","2027年3月下旬"],["交付決定","目安 2027年5月頃"],["発注・納品・支払い","交付決定後〜最長14か月以内",'pay'],["実績報告","導入・支払い後すぐ"],["補助金の入金","目安 報告の2〜4か月後",'money']],
+      src:'<a href="https://mirasapo-plus.go.jp/hint/33912/" target="_blank" rel="noopener">ミラサポplus</a>・<a href="https://shoryokuka.smrj.go.jp/" target="_blank" rel="noopener">事務局</a>'};
+    if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲（資本金・従業員数）を超えるため対象外です。"]); }
+    if (emp===0){ r.status="ng"; r.reasons.push(["ng","給与の引上げが必須要件のため、従業員がいない場合は申請できません。"]); }
+    if (wage==="no"){ r.status="ng"; r.reasons.push(["ng","1人あたり給与 年平均3.5%以上の引上げ計画が必須です。未達だと返還の対象になり得るため、無理な申請はおすすめしません。"]); }
+    else if (wage==="unsure"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","賃上げ計画（給与 年3.5%以上・事業場内最低賃金 地域別最低賃金＋30円以上）が立てられるか、先に確認が必要です。"]); }
+    else r.reasons.push(["ok","賃上げ要件を満たす前提で計画を立てられます。"]);
+    if (r8==="yes"){ r.status="ng"; r.reasons.push(["ng","第8回に申請中の場合、第9回には申請できません。"]); }
+    if (gbiz==="no"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`締切まで${daysTo(dl)}日。GビズIDプライムの取得に時間がかかる場合があるため、今日中に申請手続きを始める必要があります。`]); }
+    if (needBy && needBy < new Date("2027-05-01")){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`導入希望（${ym(needBy)}頃）には間に合いません。交付決定は早くて2027年5月頃の見込みで、それまで発注できません。`]); }
+    if (cash==="no"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`補助金は後払いです。いったん税込${man(priceTax)}の支払いが必要です。金融機関のつなぎ融資を先に相談しましょう。`]); }
+    if (price<300 && r.status!=="ng"){ r.reasons.push(["warn","金額が小さい場合、事業計画書づくりの手間に見合わないことがあります。カタログ注文型や持続化補助金と比べて判断しましょう。"]); }
+    if (!small && price>3000) r.reasons.push(["ok","中小企業は補助金額1,500万円を超える部分の補助率が1/3になるため、その前提で計算しています。"]);
+    if (small) r.reasons.push(["ok",`小規模事業者（従業員${smallLim}人以下）として補助率2/3で計算しています。`]);
+    if (big) r.reasons.push(["warn","大幅賃上げの特例で上限を引き上げています。未達の場合、上乗せ分は返還になります。"]);
+    if (pkey==="bakerbot") r.reasons.unshift(["ok","Baker-Botは人の隣で働く協働ロボットです。カタログの能力値（例：ピック＆プレース最大25回/分、充填最大40回/分、トレー積上げ最大15回/分）を使うと、「どの作業が何人分・何時間減るか」を計画書で数字にしやすくなります。"]);
+    if (pkey==="hopper") r.reasons.push(["warn","移送ポンプ単体より、デポジッターと組み合わせた工程全体の省力化として計画するほうが、効果を示しやすくなります。"]);
+    if (custom){
+      r.reasons.unshift(["ok","ロボットやオーダーメイドの自動化設備に使う中心の制度です。カタログにない設備やオーダーメイドの設備・システムが対象で、機械装置・システム構築費のほか、技術導入費・専門家経費・運搬費なども対象経費になります。"]);
+      if (lead>=15){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","納期が12か月を超える場合、交付決定から14か月以内（かつ採択発表から16か月以内）に納品・支払いまで終えられるか、メーカーと工程を詰める必要があります。"]); }
+      else if (lead>=12) r.reasons.push(["warn","納期10〜12か月は期限内に収まる見込みですが、試運転や支払いまで含めて余裕を確認しましょう。"]);
+      else r.reasons.push(["ok",`納期（${lead===3?"3か月以内":lead===6?"4〜6か月":"7〜9か月"}）は事業期間（交付決定から14か月以内）に収まる見込みです。`]);
+      r.reasons.push(["warn","オーダー品は、申請前に仕様と見積を固め、「どの作業が何時間減るか」を数字で示すことが審査の要です。申請後に仕様を大きく変えると、計画変更の手続きが必要になることがあります。"]);
+      if (price>capv*2) r.reasons.push(["warn",`価格が大きいため上限（${man(capv)}）に達します。上限を超える部分は全額自己負担です。`]);
+    }
+    results.push(r);
+  })();
+
+  /* --- カタログ注文型 --- */
+  (function(){
+    const capv=capCatalog(emp,big), sub=Math.min(price/2,capv);
+    const r={key:"catalog", name:"省力化投資補助金（カタログ注文型）", sub:"登録製品を販売店と共同で申請。随時受付", rate:"1/2", cap:capv, amount:sub, deadline:"随時（2027年3月末頃まで）", reasons:[], status:"ok",
+      timeline:[["申請","販売店からの招待で随時"],["交付決定","採択と同時（目安 申請から1〜2か月）"],["発注・納品・支払い","交付決定後",'pay'],["実績報告","導入・支払い後"],["補助金の入金","目安 報告の1〜3か月後",'money'],["効果報告","導入後 毎年"]],
+      src:'<a href="https://mirasapo-plus.go.jp/hint/24088/" target="_blank" rel="noopener">ミラサポplus</a>'};
+    if (!CONFIG.catalogRegistered && !custom){ r.status="info"; r.reasons.push(["warn","UNIFILLER製品が「製品カタログ」に登録されると利用できます（現在、登録の可否を確認中）。下の金額は登録された場合の参考値です。"]); }
+    if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲を超えるため対象外です。"]); }
+    if (custom){ r.status="ng"; r.reasons.unshift(["ng","カタログに登録された既製品（汎用製品）だけが対象です。完全オーダーのロボット・ラインは一般型で申請します。"]); }
+    r.reasons.push(["ok","労働生産性を年3%向上させる計画が条件。賃上げは上限を引き上げる場合のみ必要です。"]);
+    if (needBy && when<=3) r.reasons.push(["warn","随時受付で一般型より早く決まりますが、交付決定までは発注できません。3か月以内の導入は余裕がありません。"]);
+    if (cash==="no" && r.status!=="ng"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`後払いのため、いったん税込${man(priceTax)}の支払いが必要です。`]); }
+    results.push(r);
+  })();
+
+  /* --- 新事業進出・ものづくり 第2回 --- */
+  (function(){
+    const capv=capMono(emp), rate = small? 2/3 : 1/2, sub=Math.min(price*rate,capv);
+    const r={key:"mono", name:"新事業進出・ものづくり商業サービス補助金 第2回（革新的新製品・サービス枠）", sub:"新しい商品・サービスを生むための設備投資", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"2026年12月25日(金)15:00", reasons:[], status:"ok",
+      timeline:[["申請締切","2026年12月25日"],["採択発表","目安 2027年3〜4月"],["交付決定","目安 2027年5〜6月"],["発注・納品・支払い","交付決定後〜10か月以内",'pay'],["実績報告","事業完了後"],["補助金の入金","目安 報告の2〜4か月後",'money']],
+      src:'<a href="https://j-net21.smrj.go.jp/news/bt5puv00000113tx.html" target="_blank" rel="noopener">J-Net21</a>・<a href="https://shinjigyou-monodukuri.smrj.go.jp/" target="_blank" rel="noopener">事務局</a>'};
+    if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲を超えるため対象外です。"]); }
+    if (purpose!=="new"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","今の商品の省人化・増産が目的なら、この補助金より省力化投資補助金のほうが目的に合います。"]); }
+    else r.reasons.push(["ok","新商品・新サービスの開発のための導入なら、目的に合います。"]);
+    if (wage==="no"){ r.status="ng"; r.reasons.push(["ng","付加価値額・給与・最低賃金の基本要件があり、賃上げが難しい場合はおすすめしません。"]); }
+    else if (wage==="unsure"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","賃上げを含む基本要件を満たせるか、先に確認が必要です。"]); }
+    if (gbiz==="no" && r.status!=="ng"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`締切まで${daysTo(new Date("2026-12-25T15:00:00+09:00"))}日。GビズIDプライムと事業計画書の準備が間に合うか要確認です。`]); }
+    if (needBy && needBy < new Date("2027-06-01")){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","交付決定は早くて2027年5〜6月頃の見込みで、導入希望時期には間に合いません。"]); }
+    if (custom && r.status!=="ng"){
+      if (lead>=12){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","この枠の事業期間は交付決定から10か月以内です。納期が10か月を超えるオーダー品は期限に間に合わない恐れがあります。"]); }
+      else r.reasons.push(["ok","新商品を生むためのオーダーメイド設備なら、この枠で申請する選択肢があります（事業期間は交付決定から10か月以内）。"]);
+    }
+    r.reasons.push(["ok","従業員規模別の上限（5人以下750万／6〜20人1,000万／21〜50人1,500万／51人以上2,500万円）で試算しています。"]);
+    results.push(r);
+  })();
+
+  /* --- 持続化 第20回 --- */
+  (function(){
+    const capv = big ? 200 : 50, sub=Math.min(price*2/3,capv);
+    const r={key:"jizoku", name:"小規模事業者持続化補助金 第20回", sub:"小規模事業者の販路開拓＋業務効率化", rate:"2/3", cap:capv, amount:sub, deadline:"申請 12月15日(火)17:00／様式4 12月4日(金)", reasons:[], status:"warn",
+      timeline:[["様式4の発行締切","2026年12月4日"],["申請締切","2026年12月15日"],["採択発表","目安 2027年3月頃"],["発注・納品・支払い","交付決定後",'pay'],["実績報告","事業完了後"],["補助金の入金","目安 報告の1〜3か月後",'money']],
+      src:'<a href="https://j-net21.smrj.go.jp/snavi/articles/183798" target="_blank" rel="noopener">J-Net21</a>'};
+    if (!small){ r.status="ng"; r.reasons.push(["ng",`小規模事業者（${ind==="mfg"||ind==="mfgretail"?"製造業は従業員20人以下":"商業・サービス業は5人以下"}）だけが対象です。`]); }
+    else {
+      r.reasons.push(["warn","商工会・商工会議所が発行する「事業支援計画書（様式4）」の締切が12月4日です。今回は時間的にかなり厳しく、次回公募での準備をおすすめします。"]);
+      r.reasons.push(["ok","販路開拓の取組とあわせた小型機の導入に向いています。上限が小さいため、高額な機械では効果が限られます。"]);
+      if (big) r.reasons.push(["warn","賃上げ特例（上限200万円）は、事業場内最低賃金を地域別最低賃金＋50円以上にする必要があります。"]);
+      if (custom) r.reasons.push(["warn","オーダーメイドのロボット・ラインは金額が大きく、上限50万〜200万円のこの制度では効果が小さくなります。"]);
+    }
+    results.push(r);
+  })();
+
+  /* --- 業務改善助成金 --- */
+  (function(){
+    const r={key:"gyomu", name:"業務改善助成金（厚生労働省）", sub:"事業場内最低賃金の引上げ＋設備投資", rate:"3/4〜4/5", cap:null, amount:null, deadline:"令和8年度は受付終了", reasons:[], status:"ng",
+      timeline:null, src:'<a href="https://www.mhlw.go.jp/content/11200000/001693381.pdf" target="_blank" rel="noopener">厚生労働省</a>'};
+    r.reasons.push(["ng","令和8年度の申請期限は都道府県ごとに9/30〜11/30で、すべて終了しました。"]);
+    if (emp>0) r.reasons.push(["ok","パート中心の小さな工房・店舗には使いやすい制度です。導入を急がない場合は、次年度の公募（例年は秋ごろ）を待つ選択肢があります。"]);
+    results.push(r);
+  })();
+
+  /* --- 3つの軸（規模／時期／セットで必要なもの） --- */
+  const C={sme,small,smallLim,emp,midUnknown: listed && midAns==="unknown"};
+  const AX={
+    ippan:{size:"sme", time:"now", timeText:"12/24(木)17:00まで（採択発表は2027年3月下旬）", needs:["賃上げ計画（給与 年3.5%以上・最低賃金＋30円以上）","GビズIDプライム","仕様と見積・省力化の効果の数字","代金を立て替える資金"].concat(emp>=21?["一般事業主行動計画の公表（従業員21人以上）"]:[])},
+    catalog:{size:"sme", time: CONFIG.catalogRegistered?"rolling":"wait", timeText: CONFIG.catalogRegistered?"2027年3月末頃まで随時":"UNIFILLER製品がカタログに登録されたら申請できる", needs:["カタログに登録された既製品（オーダーメイドは不可）","販売店（UNIFILLER）と共同で申請","労働生産性 年3%向上の計画"]},
+    mono:{size:"sme", time:"now", timeText:"12/25(金)15:00まで", needs:["新商品・新サービスの開発計画","付加価値額・賃上げなどの基本要件","GビズIDプライム","交付決定から10か月以内に完了できる納期"]},
+    jizoku:{size:"small", time:"soon", timeText:"様式4の発行締切が12/4。間に合わなければ次回", needs:["販路開拓の取組（機械とあわせて）","商工会・商工会議所の事業支援計画書（様式4）","経営計画"]},
+    gyomu:{size:"sme", time:"closed", timeText:"令和8年度は終了。次年度の公募（例年秋）を待つ", needs:["事業場内最低賃金を50円以上引き上げ","雇用保険に入っている従業員"]}
+  };
+  results.forEach(r=>{ const a=AX[r.key]; r.ax=a; r.sz=evalSize(a.size,C); if(r.key!=="gyomu"&&a.size==="sme"&&emp===0&&(r.key==="ippan")) r.sz={cls:"ng",head:"✕ そもそも対象外",text:"従業員がいないと賃上げ要件を満たせません"}; });
+
+  /* --- 発注済みなら全制度NG --- */
+  if (ordered==="yes"){
+    results.forEach(r=>{ r.status="ng"; r.reasons.unshift(["ng","すでに発注・契約した機械は、交付決定前の発注にあたるため補助の対象外です。"]); });
+  }
+
+  /* --- まとめ --- */
+  const order={ok:0,warn:1,info:2,ng:3};
+  const avail = results.filter(r=>r.status==="ok"||r.status==="warn");
+  const best = [...avail].sort((a,b)=> order[a.status]-order[b.status] || (b.amount||0)-(a.amount||0))[0];
+  const bestAmt = best ? best.amount : 0;
+
+  // 使わない判断
+  const noUse=[];
+  if (ordered==="yes") noUse.push("すでに発注済みのため、補助金は使えません。リースや金融機関の設備資金融資を検討しましょう。");
+  if (when===3) noUse.push("3か月以内の導入が必要なら、補助金を待つと導入が遅れ、その間の人手不足の損失のほうが大きくなりがちです。補助金なしで導入し、リース・融資で資金を分散するのが現実的です。");
+  if (wage==="no") noUse.push("賃上げの約束が難しい場合、一般型・ものづくり系の補助金は返還リスクがあります。カタログ注文型（登録後）か、補助金を使わない導入を比べましょう。");
+  if (price<150) noUse.push("機械の価格が小さい場合、申請・報告の手間と期間に見合わないことがあります。");
+  if (cash==="no" && ordered!=="yes") noUse.push("代金の立替が難しい場合は、補助金より先に融資の目途を立てることが必要です。");
+
+  // render summary
+  const selfPay = best ? priceTax - bestAmt : priceTax;
+  $("#resLead").textContent = `${pref||"都道府県未選択"}・${{mfg:"食品製造",mfgretail:"製造小売",food:"飲食",trade:"小売・卸"}[ind]}・${listed?(coname||"上場企業")+"（上場企業）":"従業員"+({0:"0人",5:"1〜5人",20:"6〜20人",50:"21〜50人",100:"51〜100人",300:"101〜300人",2000:"301〜2,000人",3000:"2,001人以上"}[emp]||emp+"人")}・${pname} ${man(price)}（税抜）の場合（${CONFIG.asOf}時点）`;
+  $("#summary").innerHTML = `
+    <div class="stat"><div class="k">いちばん合いそうな制度</div><div class="v" style="font-size:16px">${best?best.name.replace(/第\d+回|（革新的新製品・サービス枠）/g,"").trim():"現時点ではなし"}</div><div class="s">${best?best.deadline:"下の解説をご覧ください"}</div></div>
+    <div class="stat"><div class="k">補助額の目安</div><div class="v">${best?man(bestAmt):"—"}</div><div class="s">${best?"補助率 "+best.rate+"・上限 "+man(best.cap):""}</div></div>
+    <div class="stat"><div class="k">いったん支払う額（税込）</div><div class="v">${man(priceTax)}</div><div class="s">補助金は後払いです</div></div>
+    <div class="stat"><div class="k">最終的な自己負担（税込）</div><div class="v">${man(selfPay)}</div><div class="s">${best?"補助金の入金後":"補助金なしの場合"}</div></div>`;
+  const scale = sme ? (small?`小規模事業者（従業員${smallLim}人以下）`:"中小企業") : "中小企業の範囲外";
+  let vtxt;
+  if (!best && !sme) vtxt = "御社の規模で申請できるのは、省エネ・輸出・工場新設・人材育成などと組み合わせる制度です。下の一覧で、②いま申請できるかと③セットで必要なものをご確認ください。";
+  else if (!best) vtxt = "いまの条件では、すぐに申請できる補助金は見当たりません。下の「補助金を使わない選択」と、次の公募に向けた準備をご覧ください。";
+  else if (best.status==="ok") vtxt = `「${best.name}」が条件に合っています。締切は${best.deadline}です。交付決定の前に発注しないよう、日程を先に決めましょう。`;
+  else vtxt = `「${best.name}」が候補ですが、確認が必要な点があります（下の黄色の項目）。そこが解決できるかで、申請するかどうかを判断しましょう。`;
+  $("#verdict").innerHTML = `<h3>判定：${scale}として確認しました</h3><p>${vtxt}</p>`;
+
+  /* ===== 直感的な答え：申請できる？いつ？いくら？ ===== */
+  const sorted=[...results].filter(r=>r.sz.cls!=="ng").sort((a,b)=>order[a.status]-order[b.status]);
+  const FEEKEY = {ippan:"big", mono:"big", jizoku:"jizoku"};
+  const feeOf = r => {
+    const k=FEEKEY[r.key];
+    if (k && r.amount!=null){ const F=CONFIG.fees[k]; const ex=F.start + r.amount*F.rate; return {num:true, start:F.start, success:r.amount*F.rate, total:ex*(1+CONFIG.taxRate), startTax:F.start*(1+CONFIG.taxRate), label:F.label}; }
+    if (r.key==="catalog") return {num:false, text:"製品のカタログ登録後にご案内"};
+    if (r.key==="gyomu") return {num:false, text:"社会保険労務士をご紹介（助成金の申請代行は社労士の業務です）"};
+    return {num:false, text:"個別にお見積り"};
+  };
+  const canOf = r => {
+    if (r.status==="ng") return ["no","難しい"];
+    if (r.status==="info") return ["later","製品の登録後"];
+    if (r.ax.time==="wait"||r.ax.time==="closed") return ["later","次の募集で"];
+    if (r.ax.time==="soon") return ["yes","はい（締切間近）"];
+    return ["yes", r.status==="ok"?"はい":"はい（要確認あり）"];
+  };
+  const whenOf = r => (r.ax.time==="now"||r.ax.time==="soon") ? r.deadline : r.ax.timeText;
+  const natRows = sorted.map(r=>{ const c=canOf(r), fe=feeOf(r); const amt=(r.status==="ng"||r.amount==null)?null:r.amount; return {name:r.name.replace(/（革新的新製品・サービス枠）/,""), can:c, when:whenOf(r), amt, fee:fe, self: (amt!=null&&fe.num)? priceTax-amt+fe.total : (amt!=null? priceTax-amt : null), r}; });
+  const setRows = SETS.filter(s=>evalSize(s.size,C).cls!=="ng" && s.name!=="小規模事業者持続化補助金").map(s=>{ const tm=s.time; const c = (tm==="now"||tm==="rolling")?["yes","はい"]:tm==="soon"?["yes","はい（締切間近）"]:tm==="check"?["later","公募状況を確認"]:["later","次の募集で"]; let cc=c; if (s.calc==="maff"){ if(age==="old") cc=["no","この機種では難しい"]; else if(age==="unknown") cc=[c[0], c[1]+"（機種の確認が必要）"]; } if (s.size==="mid" && C.midUnknown && cc[0]!=="no") cc=[cc[0], cc[1]+"（社員2,000人以下なら）"]; const k=setCalc(s,C,price); const isJosei=/人材開発/.test(s.name); let fee; if (isJosei) fee={num:false,text:"社会保険労務士をご紹介"}; else if (k.amt!=null){ const F=CONFIG.fees.big; fee={num:true,start:F.start,total:(F.start+k.amt*F.rate)*(1+CONFIG.taxRate),startTax:F.start*(1+CONFIG.taxRate),label:F.label}; } else fee={num:false,text:"個別にお見積り"}; if (cc[0]==="no") fee={num:false,text:"新型機・特注機ならご案内"}; return {name:s.name, can:cc, when:s.timeText, amt:(cc[0]==="no"?null:k.amt), capText: k.amt==null?(k.note||s.cap):null, calcNote:k.note, fee, self: (k.amt!=null&&cc[0]!=="no")? priceTax-k.amt+fee.total : null}; });
+
+  const top = natRows.find(x=>x.can[0]==="yes") || null;
+  const topSet = setRows.find(x=>x.can[0]==="yes") || null;
+  let A1, A1cls, A1s, A2, A2s;
+  if (top){ A1="はい"; A1cls="yes"; A1s=`「${top.name}」に申請できます`; A2=top.r.ax.time==="rolling"?"いつでも":top.r.deadline.replace(/^申請 /,""); A2s=top.r.ax.time==="rolling"?"随時受付":`締切まであと${Math.max(0,daysTo(new Date(top.r.key==="ippan"?"2026-12-24T17:00:00+09:00":top.r.key==="mono"?"2026-12-25T15:00:00+09:00":"2026-12-15T17:00:00+09:00")))}日`; }
+  else if (topSet){ A1="はい（組み合わせで）"; A1cls="yes"; A1s=`「${topSet.name}」なら申請できます（③の取組とセット）`; A2="随時"; A2s=topSet.when; }
+  else { const nx = natRows.find(x=>x.can[0]==="later") || setRows.find(x=>x.can[0]==="later"); A1="いまはできません"; A1cls="later"; A1s= nx?`次の募集で申請できます：「${nx.name}」`:"条件を見直すと申請できる場合があります（下の解説）"; A2= nx?"次の募集":"—"; A2s= nx?nx.when:""; }
+  if (ordered==="yes"){ A1="できません"; A1cls="no"; A1s="すでに発注・契約した機械は補助の対象外です"; A2="—"; A2s=""; }
+
+  let moneyHTML="";
+  const moneyRow = (top && top.amt!=null) ? top : (setRows.find(x=>x.can[0]==="yes"&&x.amt!=null) || null);
+  if (moneyRow){
+    const fe=moneyRow.fee;
+    moneyHTML = `<div class="money">
+      <div><div class="l">① 機械代（税込）</div><div class="v">${man(priceTax)}</div><div class="s">いったん全額を支払います</div></div>
+      <div><div class="l">② 補助金</div><div class="v minus">−${man(moneyRow.amt)}</div><div class="s">${moneyRow===top?"":"「"+moneyRow.name+"」で試算。"}実績報告のあとに入金</div></div>
+      <div><div class="l">③ サポート費用（税込）</div><div class="v plus">${fe.num?"+"+man(fe.total):"—"}</div><div class="s">${fe.num?fe.label:fe.text}</div></div>
+      <div><div class="l">実質の自己負担（①−②＋③）</div><div class="v">${man(moneyRow.self)}</div><div class="s">${fe.num&&fe.start>0?`不採択なら：機械代${man(priceTax)}＋着手金${man(fe.startTax)}（税込）`:"不採択なら：機械代のみ（サポート費用はかかりません）"}</div></div>
+    </div>`;
+  } else {
+    moneyHTML = `<div class="money"><div><div class="l">① 機械代（税込）</div><div class="v">${man(priceTax)}</div><div class="s">いったん全額を支払います</div></div><div><div class="l">② 補助金</div><div class="v">—</div><div class="s">制度と計画しだい</div></div><div><div class="l">③ サポート費用</div><div class="v">—</div><div class="s">個別にお見積り</div></div><div><div class="l">実質の自己負担</div><div class="v">${man(priceTax)}</div><div class="s">補助金を使わない場合</div></div></div>`;
+  }
+  $("#answer").innerHTML = `<div class="answer">
+    <div class="qa">
+      <div class="q"><div class="l">御社は申請できますか？</div><div class="a ${A1cls}">${A1}</div><div class="s">${A1s}</div></div>
+      <div class="q"><div class="l">いつまでに申請しますか？</div><div class="a">${A2}</div><div class="s">${A2s}</div></div>
+    </div>
+    ${moneyHTML}
+    <p class="note" style="margin:8px 0 0">サポート費用はBRIDGE CYCLE（認定経営革新等支援機関）の料金で、税別料金に消費税10%を加えて表示しています。補助金は課税対象外の経費（消費税）には出ません。</p>
+  </div>`;
+
+  const cmpRow = x => `<tr><td><b>${x.name}</b></td><td class="${x.can[0]}">${x.can[1]}</td><td>${x.when}</td><td class="n">${x.amt!=null?man(x.amt)+(x.calcNote?`<br><span class="note">${x.calcNote}</span>`:""):(x.capText?`<span class="note">${x.capText}</span>`:"—")}</td><td>${x.fee.num?`<b>${man(x.fee.total)}</b><br><span class="note">${x.fee.label}</span>`:`<span class="note">${x.fee.text}</span>`}</td><td class="n"><b>${x.self!=null?man(x.self):"—"}</b>${x.self!=null&&!x.fee.num?`<br><span class="note">＋サポート費用</span>`:""}</td></tr>`;
+  $("#compare").innerHTML = `<h3 style="color:var(--navy);margin:0 0 8px">御社が使える補助金の一覧</h3><div class="scroll"><table class="tbl cmp"><thead><tr><th>制度</th><th>申請できる？</th><th>いつ</th><th class="n">補助額の目安</th><th>サポート費用（税込）</th><th class="n">実質の自己負担（税込）</th></tr></thead><tbody>${natRows.filter(x=>x.can[0]!=="no").map(cmpRow).join("")}${setRows.length?`<tr><td colspan="6" style="background:var(--cream);font-weight:800;color:var(--navy)">機械に「何か」を組み合わせて使える制度（補助額は目安。計画で変わります）</td></tr>`:""}${[...setRows].sort((a,b)=>({yes:0,later:1}[a.can[0]])-({yes:0,later:1}[b.can[0]])).map(cmpRow).join("")}</tbody></table></div><p class="note" style="margin-top:6px">実質の自己負担＝機械代（税込）−補助金＋サポート費用（税込）。組み合わせる制度は計画で補助額が決まるため、個別に試算します。</p>`;
+
+  const badge = s => ({ok:'<span class="badge b-ok">◎ 申請を検討できます</span>',warn:'<span class="badge b-warn">△ 下の「！」を要確認</span>',info:'<span class="badge b-info">○ 製品登録後に利用可</span>',ng:'<span class="badge b-ng">× 今回は対象外</span>'}[s]);
+  $("#subs").innerHTML = sorted.map(r=>{
+    const self = r.amount!=null ? priceTax - r.amount : null;
+    const nums = r.amount!=null ? `
+      <div class="nums">
+        <div><div class="k">補助率</div><div class="v">${r.rate}</div></div>
+        <div><div class="k">補助上限</div><div class="v">${man(r.cap)}</div></div>
+        <div><div class="k">補助額の目安</div><div class="v" style="color:var(--ok)">${r.status==="ng"?"—":man(r.amount)}</div></div>
+        <div><div class="k">自己負担（税込）</div><div class="v">${r.status==="ng"?"—":man(self)}</div></div>
+        <div><div class="k">締切</div><div class="v" style="font-size:13px">${r.deadline}</div></div>
+      </div>` : `<div class="nums"><div><div class="k">助成率</div><div class="v">${r.rate}</div></div><div><div class="k">助成上限</div><div class="v" style="font-size:13px">30万〜600万円</div></div><div><div class="k">状況</div><div class="v" style="font-size:13px">${r.deadline}</div></div><div></div><div></div></div>`;
+    const tl = (r.timeline && r.status!=="ng") ? `<div class="tl"><b style="font-size:13px;color:var(--navy)">申請・購入・入金の日程</b><ol>${r.timeline.map(t=>`<li class="${t[2]||''}"><b>${t[0]}</b><span class="d">${t[1]}</span></li>`).join("")}</ol></div>` : "";
+    return `<div class="sub ${r.status==="ng"?"dim":""}">
+      <div class="head"><div class="name">${r.name}<small>${r.sub}</small></div>${badge(r.status)}</div>
+      ${kindHTML(r.sz, r.ax.time)}
+      ${axesHTML(r.sz, r.ax.time, r.ax.timeText, r.ax.needs)}
+      <div style="height:12px"></div>
+      ${nums}
+      <div class="body"><ul>${r.reasons.map(x=>`<li class="why-${x[0]}">${x[0]==="ok"?"✓":x[0]==="ng"?"✕":"！"} ${x[1]}</li>`).join("")}</ul>${tl}<div class="src">出典：${r.src}（「目安」は過去の運用からの推定です）</div></div>
+    </div>`;
+  }).join("");
+
+  $("#nouse").innerHTML = noUse.length ? `<div class="nouse"><h3>補助金を使わない選択も検討してください</h3><ul style="margin:0;padding-left:1.2em">${noUse.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : "";
+
+  const loc = LOCAL.filter(l=>l.pref===pref);
+  $("#localRes").innerHTML = `<h3 style="color:var(--navy);margin:0 0 8px">${pref||"選択した地域"}の自治体の補助金</h3>` + (loc.length
+    ? loc.map(l=>`<div class="card" style="margin-bottom:10px"><span class="st ${l.status==='open'?'b-ok':'b-ng'}">${l.status==='open'?'受付中':'受付終了'}</span> <b><a href="${l.url}" target="_blank" rel="noopener">${l.name}</a></b><div style="font-size:14px;margin-top:4px">${l.detail}</div><div class="note">${l.until}</div></div>`).join("")
+    : `<div class="card" style="font-size:14px">今回の調査では、${pref||"この地域"}で受付中の上乗せ補助・設備補助は確認できませんでした。市区町村の制度はご相談時にお調べします（<a href="https://j-net21.smrj.go.jp/snavi/" target="_blank" rel="noopener">J-Net21で探す</a>）。</div>`);
+
+  // copy text
+  const lines = [
+    `【UNIFILLER導入 補助金チェック結果】${CONFIG.asOf}時点`,
+    $("#resLead").textContent,
+    `中小企業区分：${scale}`,
+    `導入希望：${when===99?"急がない":when+"か月以内"}／賃上げ計画：${{yes:"立てられる",unsure:"わからない",no:"難しい"}[wage]}／目的：${purpose==="new"?"新商品・新事業":"省人化・増産"}`,
+    `機種の新しさ：${{new:"新型（4年以内）",old:"定番機（4年超）",unknown:"未確認",custom:"特注機"}[age]}`,
+    `製品：${pname}`,
+    `種類：${ptype==="std"?"標準機（既製品）":(ptype==="robot"?"ロボット":"完全オーダー・ライン")+"（納期 "+$("#lead").selectedOptions[0].text+"）"}`,
+    `発注：${ordered==="yes"?"済み":"まだ"}／立替資金：${{yes:"用意できる",loan:"融資を相談したい",no:"難しい"}[cash]}／GビズID：${gbiz==="yes"?"あり":"なし・不明"}`,
+    "",
+    ...sorted.map(r=>`・${r.name}：${{ok:"◎",warn:"△",info:"○(登録後)",ng:"×"}[r.status]}［規模:${r.sz.head}／時期:${TIME[r.ax.time][1]}］${r.amount!=null&&r.status!=="ng"?` 補助額目安${man(r.amount)}／サポート費用${(()=>{const n=natRows.find(x=>x.r===r);return n&&n.fee.num?man(n.fee.total):"別途"})()}／実質の自己負担${(()=>{const n=natRows.find(x=>x.r===r);return n&&n.self!=null?man(n.self):man(priceTax-r.amount)})()}（税込）`:""}`),
+    "",
+    "【組み合わせで使える制度（規模が対象のもの）】",
+    ...SETS.filter(s=>evalSize(s.size,C).cls!=="ng").map(s=>`・${s.name}：${TIME[s.time][1]}／補助上限 ${s.cap}／必要：${s.needs.join("・")}`),
+    "",
+    `いったん支払う額（税込）：${man(priceTax)}`,
+    `ページ：${CONFIG.pageUrl}`
+  ];
+  const txt = lines.join("\n");
+  const buildMsg = ()=>{
+    const g=id=>($(id).value||"").trim();
+    const head=[`会社名：${g("#s_co")||coname||""}`,`ご担当者名：${g("#s_nm")}`,`電話番号：${g("#s_tel")}`,`メールアドレス：${g("#s_mail")}`,`UNIFILLER営業担当者名：${g("#s_rep")}`,`ご相談したいこと：${g("#s_msg")}`].join("\n");
+    return head+"\n\n"+txt;
+  };
+  const updMail = ()=>{
+    const subj=`【補助金診断】${($("#s_co").value||coname||"").trim()||"UNIFILLER導入"}／${pname}`;
+    $("#mailRes").href = `mailto:${CONFIG.contactMail}?cc=${CONFIG.makerMail}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMsg())}`;
+  };
+  ["#s_co","#s_nm","#s_tel","#s_mail","#s_rep","#s_msg"].forEach(id=>$(id).oninput=updMail);
+  if (coname && !$("#s_co").value) $("#s_co").value=coname;
+  updMail();
+  $("#copyRes").onclick = ()=>copy(`宛先：${CONFIG.contactMail}, ${CONFIG.makerMail}\n\n`+buildMsg(),"診断結果をコピーしました");
+
+  const ev = SETS.map(s=>({s, sz:evalSize(s.size,C)}));
+  const rank = x => (x.sz.cls==="ng"?3:0) + ({now:0,rolling:0,soon:1,check:1,wait:2,closed:2}[x.s.time]);
+  const okSets = ev.filter(x=>x.sz.cls!=="ng").sort((p,q)=>rank(p)-rank(q));
+  const ngSets = ev.filter(x=>x.sz.cls==="ng");
+  $("#setRes").innerHTML = `<h3 style="color:var(--navy);margin:0 0 4px">${sme?"機械に「何か」を組み合わせると使える制度":"大企業・中堅企業でも使える制度（組み合わせが条件）"}</h3><p class="note" style="margin:0 0 10px">${sme?"投資の中身によっては、こちらも候補になります。③の条件をそろえられるかで判断してください。":"御社の規模で申請できる制度です。③の取組とセットにすることが条件です。"}</p>` +
+    okSets.map(({s,sz})=>`<div class="sub" style="margin-bottom:10px">${s.calc==="maff"&&age!=="custom"?`<div class="kind ${age==="new"?"k-ok":age==="old"?"k-wait":"k-q"}" style="margin-top:14px">${age==="new"?"✓ 購入予定の機種は新型（4年以内）なので対象になり得ます":age==="old"?"△ 定番機（4年超）はこの事業の対象外。新型機か特注機なら対象になり得ます":"？ 購入予定の機種が4年以内の新型か、営業担当に確認してください"}</div>`:(s.calc==="maff"?`<div class="kind k-ok" style="margin-top:14px">✓ 特注機は「共同開発の特注設備」として対象になり得ます</div>`:"")}<div class="head"><div class="name">${s.name}<small>${s.org}｜補助率：${s.rate}</small></div><span class="badge b-info">＋${s.set}</span></div>${kindHTML(sz,s.time)}<div class="capline"><span class="k">補助上限</span><span class="cap">${s.cap}</span></div>${(()=>{const row=setRows.find(x=>x.name===s.name); if(!row||row.amt==null) return row&&row.calcNote?`<div class="capline"><span class="k">御社の試算</span><span class="note">${row.calcNote}</span></div>`:""; return `<div class="capline"><span class="k">御社の試算（機械代${man(priceTax)}・税込）</span><span class="cap" style="color:var(--ok)">補助 −${man(row.amt)}</span><span class="cap" style="color:var(--warn)">サポート費用 +${man(row.fee.total)}</span><span class="cap">→ 自己負担 ${man(row.self)}</span></div>`;})()}${s.plain?`<div class="docs" style="background:var(--infobg);border-style:solid;border-color:#c9dbf0"><b>わかりやすく言うと</b><div style="margin-top:2px">${s.plain}</div></div>`:""}${axesHTML(sz,s.time,s.timeText,s.needs)}<div class="docs"><b>④ 申請に必要な書類（主なもの）</b><ol>${s.docs.map(d=>`<li>${d}</li>`).join("")}</ol></div><div class="body"><a href="${s.url}" target="_blank" rel="noopener">公式の案内を見る</a></div></div>`).join("") +
+    "";
+
+  renderLocalTable(pref);
+  $("#result").classList.remove("hide");
+  $("#result").scrollIntoView({behavior:"smooth"});
+}
+
+$("#run").onclick = run;
+function syncScale(){ const l=val("scale")==="listed"; $("#listedField").classList.toggle("hide",!l); document.querySelectorAll(".manualField").forEach(e=>e.classList.toggle("hide",l)); }
+document.querySelectorAll('input[name="scale"]').forEach(e=>e.addEventListener("change",syncScale)); syncScale();
+function syncLead(){ const ty=$("#product").selectedOptions[0].dataset.type; document.getElementById(ty==="std"?"mt1":"mt2").checked=true; $("#leadField").classList.toggle("hide", ty==="std"); $("#ageField").classList.toggle("hide", ty==="custom"); }
+$("#product").addEventListener("change",syncLead);
+document.querySelectorAll('input[name="mtype"]').forEach(e=>e.addEventListener("change",syncLead)); syncLead();
+try{ if (window.self!==window.top) $("#printBtn").classList.add("hide"); }catch(e){ $("#printBtn").classList.add("hide"); }
+$("#reset").onclick = ()=>{ HTMLFormElement.prototype.reset.call($("#f")); $("#pref").value="滋賀県"; syncLead(); syncScale(); $("#result").classList.add("hide"); };
+</script>
+</body>
+</html>
