@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-28",
-  "source_checked": "中小機構「補助金活用ナビ」（2026年11月20日更新）、省力化投資補助金事務局（一般型スケジュール・第9回公募要領）、SII（設備単位型 5次公募）、ミラサポplus、J-Net21、厚生労働省・各労働局、農林水産省、滋賀県、大津市、京都市の公式資料",
+  "updated": "2026-12-04",
+  "source_checked": "中小機構「補助金活用ナビ」（2026年12月1日更新）、デジタル化・AI導入補助金事務局、省力化投資補助金事務局（一般型スケジュール・第9回公募要領）、SII（設備単位型 5次公募）、ミラサポplus、J-Net21、厚生労働省・各労働局、農林水産省、滋賀県、大津市、京都市の公式資料",
   "note": "当社が公式資料を読んで要点を整理した主要制度です（3日ごとに確認・更新）。全国の自治体の補助金は data/jgrants.json（jGrantsから自動取得）にあります。締切日（end）を過ぎた回は自動で消えます。日付は YYYY-MM-DD。決まっていない回は start/end を空にして when に書きます。level=国/都道府県/市区町村。pref は対象の都道府県（全国なら空）。sector=business（事業者の補助金）/employment（雇用・賃上げの助成金）/agri（農業）。purposes は診断のタグ（sales=集客・販路, labor=省力化, newbiz=新事業, it=IT・AI, succession=承継, hire=雇用・人材育成・賃上げ, energy=省エネ・光熱費, agri=農業）。review=batch（締切後に一斉審査）/rolling（随時受付・随時審査）/first_come（受付順・予算に達し次第終了）/local（市町村の要望調査を経て採択）。wage=required（賃上げが要件）/optional（任意・特例で上乗せ）/core（賃上げそのものが助成の条件）/none。fee=jizokuka/ogata/consult。",
   "programs": [
     {
@@ -67,7 +67,7 @@
       "wage": "required", "wage_text": "第7次から、1人当たり給与支給総額の向上が申請要件に加わりました。",
       "fee": "consult", "link": "https://it-shien.smrj.go.jp/",
       "rounds": [
-        {"label": "通常枠ほか 第7次", "start": "2026-03-30", "end": "2026-12-01", "end_time": "", "memo": "締切間近です。IT導入支援事業者（販売会社）への相談が先です。"}
+        {"label": "通常枠ほか 第8次", "start": "2026-03-30", "end": "2027-01-07", "end_time": "17:00", "memo": "交付決定は2027年2月17日の予定。ITツールの登録締切が12月9日のため、IT導入支援事業者（販売会社）への相談はお早めに。"}
       ]
     },
     {
