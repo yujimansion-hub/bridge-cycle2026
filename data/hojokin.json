@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04",
-  "source_checked": "中小機構「補助金活用ナビ」（2026年12月1日更新）、デジタル化・AI導入補助金事務局、省力化投資補助金事務局（一般型スケジュール・第9回公募要領）、SII（設備単位型 5次公募）、ミラサポplus、J-Net21、厚生労働省・各労働局、農林水産省、滋賀県、大津市、京都市の公式資料",
+  "updated": "2026-12-07",
+  "source_checked": "中小機構「補助金活用ナビ」（2026年12月1日更新）、デジタル化・AI導入補助金事務局、省力化投資補助金事務局（一般型スケジュール・第9回公募要領）、SII（設備単位型 5次公募）、ミラサポplus、J-Net21、厚生労働省・各労働局、農林水産省、滋賀県、大津市、京都府、京都市の公式資料",
   "note": "当社が公式資料を読んで要点を整理した主要制度です（3日ごとに確認・更新）。全国の自治体の補助金は data/jgrants.json（jGrantsから自動取得）にあります。締切日（end）を過ぎた回は自動で消えます。日付は YYYY-MM-DD。決まっていない回は start/end を空にして when に書きます。level=国/都道府県/市区町村。pref は対象の都道府県（全国なら空）。sector=business（事業者の補助金）/employment（雇用・賃上げの助成金）/agri（農業）。purposes は診断のタグ（sales=集客・販路, labor=省力化, newbiz=新事業, it=IT・AI, succession=承継, hire=雇用・人材育成・賃上げ, energy=省エネ・光熱費, agri=農業）。review=batch（締切後に一斉審査）/rolling（随時受付・随時審査）/first_come（受付順・予算に達し次第終了）/local（市町村の要望調査を経て採択）。wage=required（賃上げが要件）/optional（任意・特例で上乗せ）/core（賃上げそのものが助成の条件）/none。fee=jizokuka/ogata/consult。",
   "programs": [
     {
@@ -271,6 +271,20 @@
       "wage": "none", "wage_text": "賃上げは要件ではありません。",
       "fee": "consult", "link": "https://j-lppf2.jp/kyoto-chusho-eco/",
       "rounds": [{"label": "令和8年度", "start": "2026-08-28", "end": "2027-03-31", "end_time": "", "memo": "予算に達し次第終了します。"}]
+    },
+    {
+      "id": "kyoto-tayouna",
+      "name": "京都府 多様な働き方推進事業費補助金",
+      "level": "都道府県", "pref": "京都府", "area": "京都府", "sector": "employment",
+      "summary": "京都府内の中小企業が、働きやすい職場づくり・病児保育・育児休業の取得促進・テレワーク導入などに取り組むときに。",
+      "purposes": ["hire"],
+      "small_only": false,
+      "requirements": ["京都府内に事業所があること", "「子育て環境日本一に向けた職場づくり行動宣言」を行うこと", "中小企業者等（みなし大企業などを除く）", "申請前に「子育て企業サポートチーム」（テレワークコースは京都企業人材確保センター）へ相談すること"],
+      "rate": "原則1/2（育休期間を昇給等の算定に含める制度を整備する場合などは2/3）", "max": "原則50万円（共同実施・制度整備・北部地域コースは100万円）",
+      "review": "batch", "review_text": "受付タームごとに採点し、点数の高い順に交付決定（先着順ではありません）",
+      "wage": "none", "wage_text": "賃上げは要件ではありません。",
+      "fee": "consult", "link": "https://www.pref.kyoto.jp/rosei/tayounahatarakikata.html",
+      "rounds": [{"label": "令和8年度（最終受付ターム）", "start": "2026-09-01", "end": "2026-12-25", "end_time": "17:00", "memo": "書類は12月25日17時必着。事前相談・訪問が必要なので早めに。予算に達すると早期終了の場合あり。"}]
     }
   ]
 }
