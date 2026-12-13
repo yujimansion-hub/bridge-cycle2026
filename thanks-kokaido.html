@@ -182,7 +182,11 @@ window.FB_PIXEL_ID = "1370343645272166";
       /* 紹介パートナー経由の申込は、紹介コードをStripeの「client_reference_id」に載せます。
          Stripeの支払い一覧で、どの紹介から決済まで進んだかを確認できます（報酬の確認用）。 */
       var r = (window.bcRefActive || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
-      if(r) qs.push("client_reference_id=" + encodeURIComponent(r));
+      /* 申込の受付番号（K261215-AB12 の形）を先頭に付け、決済と申込・出店者台帳を結びつけます。
+         紹介コードがあるときは「受付番号_紹介コード」の形で並べます。 */
+      var no = ""; try{ no = (sessionStorage.getItem("kokaidoNo") || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 20); }catch(e){}
+      var ref = [no, r].filter(Boolean).join("_");
+      if(ref) qs.push("client_reference_id=" + encodeURIComponent(ref));
       if(!qs.length) return u;
       return u + (u.indexOf("?") >= 0 ? "&" : "?") + qs.join("&");
     }catch(e){ return u; }

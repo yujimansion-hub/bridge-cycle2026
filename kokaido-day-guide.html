@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143d3a">
+<meta name="robots" content="noindex,follow">
+<title>出店当日のスマホガイド｜旧大津公会堂 前庭・BRIDGE CYCLE</title>
+<meta name="description" content="旧大津公会堂 前庭に出店する方のための当日ガイド。2階事務所へのお声がけ、設営、写真の報告、撤収、売上報告までをスマホで1つずつ案内します。">
+<link rel="canonical" href="https://www.bridgecycleco.com/kokaido-day-guide.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15302e;--paper:#e9edeb;--surface:#fff;--line:#cdd6d1;--brand:#2f6f6a;--brand-dark:#143d3a;--tint:#e3eeec;--accent:#bf4429;--accent-soft:#fbeee9;--muted:#5f6f69;--ok:#2f8a5b;--sans:"Noto Sans JP",system-ui,sans-serif;--serif:"Shippori Mincho",serif;--shadow:0 10px 30px rgba(20,61,58,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #d98a4f;outline-offset:2px}
+.wrap{width:min(720px,calc(100% - 32px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(20,61,58,.97);color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.brand{color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.3}
+.brand small{display:block;font-family:var(--sans);font-size:10px;font-weight:500;color:#bcd3cf;letter-spacing:.06em}
+.topbar a.back{color:#cfe0dd;font-size:12px;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#143d3a 0%,#2f6f6a 100%);color:#fff;padding:26px 0 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:url(kokaido-hero.jpg) center/cover;opacity:.16;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;color:#c9e2dd}
+h1{font-family:var(--serif);font-size:clamp(26px,6vw,36px);line-height:1.35;margin:6px 0 10px}
+.hero p{margin:0;font-size:13px;color:#dbe9e6;max-width:600px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+h2{font-family:var(--serif);font-size:20px;line-height:1.45;margin:0 0 6px}
+.sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;border:1px solid #b8c9c3;border-radius:10px;background:#fbfdfc;padding:9px 12px}
+.field textarea{min-height:84px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);margin:8px 0 0}
+/* いまやること */
+.now{border-radius:16px;padding:18px;margin:16px 0;background:var(--brand-dark);color:#fff;box-shadow:var(--shadow)}
+.now small{display:block;font-size:11px;letter-spacing:.12em;color:#a9cbc5;font-weight:700}
+.now b{display:block;font-size:21px;line-height:1.45;margin:4px 0 6px;font-family:var(--serif)}
+.now p{margin:0;font-size:13px;color:#dbe9e6}
+.now .cd{display:inline-block;margin-top:10px;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700}
+.now.hot{background:var(--accent)}
+.now.idle{background:#5f6f69}
+.now .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:11px;border:0;font-weight:700;font-size:14px;text-decoration:none;background:var(--brand);color:#fff}
+.btn.line{background:#06c755}
+.btn.white{background:#fff;color:var(--brand-dark)}
+.btn.ghost{background:var(--tint);color:var(--brand-dark)}
+.btn.sos{background:var(--accent-soft);color:var(--accent)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e3e9e6}
+.tl li:first-child{border-top:0}
+.tl time{font-weight:900;font-size:14px;color:var(--brand)}
+.tl b{display:block;font-size:14px}
+.tl span{font-size:12px;color:var(--muted)}
+.tl li.done{opacity:.45}
+.tl li.cur time,.tl li.cur b{color:var(--accent)}
+.tl .must{display:inline-block;font-size:10px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+/* progress + steps */
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prog-top b{font-size:14px;color:var(--brand)}
+.track{height:9px;background:#d9e3e0;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2f6f6a,#6fb19e);transition:width .2s}
+details.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+details.step>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer}
+details.step>summary::-webkit-details-marker{display:none}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--brand-dark);font-weight:900;font-size:14px}
+details.step.complete .num{background:var(--ok);color:#fff}
+.st{flex:1}
+.st b{display:block;font-family:var(--serif);font-size:17px;line-height:1.4}
+.st small{font-size:11px;color:var(--muted)}
+.cnt{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+details.step[open]>summary{border-bottom:1px solid #e3e9e6}
+.body{padding:14px 16px 18px}
+.checks{display:grid;gap:8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #dbe4e1;border-radius:12px;background:#fbfdfc;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ok)}
+.chk:has(input:checked){background:#edf7f1;border-color:#9fcfb3}
+.chk b{display:block;font-size:14px}
+.chk span{font-size:12px;color:var(--muted)}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0 0}
+.note b{color:var(--accent)}
+.info{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0 0}
+.report{border:2px dashed #9fc3bb;border-radius:14px;padding:14px;margin-top:14px;background:#f7fbfa}
+.report b.t{display:block;font-size:15px;margin-bottom:4px}
+.report p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.report ul{margin:0 0 10px;padding-left:20px;font-size:13px}
+.copied{font-size:12px;color:var(--ok);font-weight:700;margin-top:8px;min-height:1em}
+/* venue */
+.venue img{width:100%;border-radius:12px;display:block;aspect-ratio:16/10;object-fit:cover}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.shots img{aspect-ratio:1/1}
+.trap{margin:12px 0 0}
+.trap svg{width:100%;height:auto;display:block}
+.dl{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:13px;margin:10px 0 0}
+.dl dt{font-weight:700;color:var(--brand-dark)}.dl dd{margin:0}
+/* form */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid #b8c9c3;border-radius:999px;padding:7px 13px;font-size:13px;background:#fff;cursor:pointer}
+.chips input:checked+span{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chips input:focus-visible+span{outline:3px solid #d98a4f}
+.q{margin:12px 0}
+.q>span,.q>label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.q em{font-style:normal;font-size:10px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px;margin-left:5px}
+.msg{font-size:13px;margin-top:10px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.ng{color:var(--accent)}
+.sos-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+footer{background:var(--brand-dark);color:#bcd3cf;font-size:12px;padding:22px 0;margin-top:24px}
+footer a{color:#fff}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bottom .wrap{display:flex;gap:8px}
+.bottom .btn{flex:1;font-size:13px;min-height:44px;padding:8px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}.dl{grid-template-columns:80px 1fr}}
+@media print{.topbar,.bottom,.now .act,.report button,#reportCard{display:none}body{padding:0;background:#fff}.card,details.step{box-shadow:none}details.step .body{display:block}}
+</style>
+<script src="bc-analytics.js" defer></script>
+<script id="kokaido-ledger-config">
+/* 出店者台帳（gas/kokaido-vendor）のウェブアプリURL。入れると、写真と売上報告が台帳に届き、施設（旧大津公会堂）への連絡も自動になる。
+   空のあいだは、写真はLINE、売上報告はメール（info@）で受け取る。 */
+window.KOKAIDO_API='';
+(function(){var q=new URLSearchParams(location.search).get("t");try{if(q&&/^[a-f0-9]{16,40}$/.test(q))localStorage.setItem("kokaido-vendor-token",q);}catch(e){}
+window.KOKAIDO_TOKEN=(function(){try{return localStorage.getItem("kokaido-vendor-token")||q||"";}catch(e){return q||"";}})();
+window.KOKAIDO_LEDGER=!!(window.KOKAIDO_API&&window.KOKAIDO_TOKEN);})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="uriba-kokaido.html">旧大津公会堂 前庭・出店当日ガイド<small>BRIDGE CYCLE</small></a><a class="back" href="kanryo-kokaido.html">予約確定ページ ↗</a></div></header>
+
+<section class="hero"><div class="wrap">
+<span class="eyebrow">VENDOR / MOBILE GUIDE</span>
+<h1>当日の流れを、<br>スマホで1つずつ。</h1>
+<p>旧大津公会堂 前庭に出店する方のための案内です。当日はスタッフが常駐しないセルフ出店なので、時刻に合わせて「いまやること」を表示します。2階事務所へのお声がけ、写真の報告、撤収、売上の報告まで、このページで確認できます。</p>
+</div></section>
+
+<main class="wrap">
+
+<section class="card" id="me" aria-labelledby="meTitle">
+<h2 id="meTitle">あなたの出店</h2>
+<p class="sub">予約確定のメール・LINEに書かれた内容を選んでください。この端末にだけ保存されます。</p>
+<div class="grid2">
+<div class="field"><label for="date">出店日</label><input type="date" id="date"></div>
+<div class="field"><label for="slot">時間帯</label><select id="slot"><option value="">選んでください</option><option value="hiru">昼の部 9:00〜15:00</option><option value="yoru">夜の部 15:00〜21:00</option><option value="all">終日 9:00〜21:00</option></select></div>
+<div class="field"><label for="shop">屋号・店名</label><input id="shop" maxlength="60" autocomplete="organization" placeholder="例：〇〇カフェ"></div>
+<div class="field"><label for="style">出店のしかた</label><select id="style"><option value="tent">テント等を持ち込む</option><option value="car">キッチンカー</option></select></div>
+</div>
+<p class="hint">選ぶと、下の「いまやること」と時間割があなたの予約に合わせて変わります。</p>
+</section>
+
+<section class="now idle" id="now" aria-live="polite">
+<small>いまやること</small>
+<b id="nowTitle">出店日と時間帯を選んでください</b>
+<p id="nowText">選ぶと、当日の時刻に合わせて次にやることを表示します。</p>
+<span class="cd" id="nowCd" hidden></span>
+<div class="act" id="nowAct"></div>
+</section>
+
+<section class="card" aria-labelledby="tlTitle">
+<h2 id="tlTitle">当日の時間割</h2>
+<div class="note" style="margin:0 0 12px"><b>ご予約の時間帯 ＝ 準備から片付けまで</b><br>準備（設営）と片付け（撤収・清掃・原状回復）も、ご予約の時間帯の中で完了してください。<br>昼の部なら 9:00〜15:00、夜の部なら 15:00〜21:00、終日なら 9:00〜21:00 の中です。<br>昼の部と夜の部は連続しており、次の時間帯には別の出店者が入ります。時間外に什器・荷物を会場へ残しておくことはできません。</div>
+<ol class="tl" id="tl"><li><time>—</time><div><b>出店日と時間帯を選ぶと表示します</b></div></li></ol>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+<button type="button" class="btn ghost" id="icsBtn" disabled>📅 予定をカレンダーに入れる</button>
+<a class="btn line" href="https://line.me/R/ti/p/@907kxssd" target="_blank" rel="noopener noreferrer">💬 運営にLINE</a>
+</div>
+</section>
+
+<section class="card" aria-labelledby="progTitle" style="padding-bottom:12px">
+<div class="prog-top"><h2 id="progTitle" style="margin:0">当日の6ステップ</h2><b><span id="doneN">0</span> / <span id="allN">0</span></b></div>
+<div class="track" role="progressbar" aria-label="チェックの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div></div>
+<p class="sub" style="margin:4px 0 0">できたものにチェック。チェックはこの端末に日付ごとに保存され、運営には送られません。</p>
+</section>
+
+<div id="steps">
+
+<details class="step" data-step="0" open>
+<summary><span class="num">1</span><span class="st"><b>前日までの準備</b><small>持ち物と連絡の確認</small></span><span class="cnt"></span></summary>
+<div class="body"><div class="checks">
+<label class="chk"><input type="checkbox" data-k="p1"><div><b>予約が確定している</b><span>Stripeの領収書メール（件名「bridge cycleからの領収書」）が届いている。お支払いが済むまで会場は確保されません。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="p2"><div><b>営業許可証・食品衛生責任者・保険</b><span>許可証を持参。当日は食品衛生責任者を会場に置く。保険の書面は提示をお願いすることがあります。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="p3"><div><b>電気を使う機器を運営に伝えた</b><span>フライヤー・ポット・照明など、使う機器と消費電力（W数）を事前にLINEで。延長コードは各自でご用意ください。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="p4"><div><b>重石・養生シートを用意した</b><span>テントは重石で固定（ペグ打ちは不可）。調理する場所には油はね防止のオイルマット・防汚シートを敷きます（御影石の汚れ防止）。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="p5"><div><b>ゴミ袋・手洗い用品・釣銭</b><span>ゴミ・残渣・廃油はすべて持ち帰り。会場や周辺のゴミ箱には捨てられません。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="p6"><div><b>牛肉を使う商品がない</b><span>同じ建物に近江牛のお店があるため、牛肉を使った商品は販売できません。</span></div></label>
+</div>
+<div class="note"><b>雨・荒天のとき</b>　当日朝6時の時点で大津市に暴風・大雨・洪水などの警報が出ていれば中止です。中止の連絡は<b>当日7時まで</b>にLINEかメールでお送りします（全額返金または振替）。連絡がなければ実施です。</div>
+</div></details>
+
+<details class="step" data-step="1">
+<summary><span class="num">2</span><span class="st"><b>到着・2階の事務所へ</b><small>設営を始める前に</small></span><span class="cnt"></span></summary>
+<div class="body"><div class="checks">
+<label class="chk"><input type="checkbox" data-k="a1"><div><b>ご予約の開始時刻から準備を始めた</b><span>開始時刻より前に前庭で荷物を広げたり設営したりはできません。夜の部の方は、15:00までは昼の部の出店者が使っています。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="a2"><div><b>車は指定の場所に</b><span>前面道路から段差なく入れます。路上駐停車・指定外の駐車はできません。搬入は手早く。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="a3"><div><b>2階の施設事務所に声をかけた</b><span>「BRIDGE CYCLEの売り場レンタルで出店する〇〇です。これから設営します」と伝えてください。</span></div></label>
+</div>
+<div class="info">📍 <b>場所</b>　大津市浜大津・旧大津公会堂（京阪「びわ湖浜大津駅」すぐ）。正面の前庭が会場です。<br><a class="btn ghost" style="margin-top:8px" href="https://maps.app.goo.gl/CD87fr81Xs6JD4ow6" target="_blank" rel="noopener noreferrer">Googleマップで開く ↗</a></div>
+</div></details>
+
+<details class="step" data-step="2">
+<summary><span class="num">3</span><span class="st"><b>設営して、写真で報告</b><small>区画の中に収める</small></span><span class="cnt"></span></summary>
+<div class="body">
+<div class="venue trap" aria-label="前庭の使える範囲の図">
+<svg viewBox="0 0 360 200" role="img" aria-labelledby="trapT"><title id="trapT">前庭は台形。店頭側の間口約7.2m、奥側約3.6m、奥行約3.6m</title>
+<rect x="0" y="0" width="360" height="200" fill="#f3f6f5" rx="12"/>
+<text x="180" y="22" text-anchor="middle" font-size="11" fill="#5f6f69">建物側（奥）</text>
+<polygon points="120,34 240,34 330,160 30,160" fill="#dcebe8" stroke="#2f6f6a" stroke-width="2"/>
+<line x1="180" y1="34" x2="180" y2="160" stroke="#2f6f6a" stroke-dasharray="5 4"/>
+<text x="180" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#143d3a">奥側の間口 約3.6m</text>
+<text x="105" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#143d3a">区画1</text>
+<text x="255" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#143d3a">区画2</text>
+<text x="180" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#143d3a">店頭側の間口 約7.2m（道路側）</text>
+<text x="345" y="100" text-anchor="end" font-size="10" fill="#5f6f69" transform="rotate(0)">奥行 約3.6m</text>
+<text x="180" y="194" text-anchor="middle" font-size="10" fill="#bf4429">シェアサイクルのポート・他テナントの看板・建物の入口はふさがない</text>
+</svg>
+</div>
+<p class="sub" style="margin-top:8px">テント等は1時間帯に2店まで（1店1区画）。キッチンカーは1台で2区画すべてを使います。左右どちらの区画を使うかは、予約確定時の案内に従ってください。</p>
+<div class="checks">
+<label class="chk"><input type="checkbox" data-k="s1"><div><b>区画の中に収まっている</b><span>テント・机・看板・車両が利用範囲の内側にある。建物の入口への通り道が空いている。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="s2"><div><b>テントを重石で固定した</b><span>ペグ・釘・テープの貼り付けは不可（登録有形文化財のため）。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="s3"><div><b>養生シートを敷いた</b><span>調理・提供する場所の下に。油や水で御影石を汚さないため。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="s4"><div><b>電源は指定の場所・容量で</b><span>タコ足配線・容量オーバーは不可。フライヤーなど消費電力の大きい機器を同時に使うときは注意。発電機は事前承認制です。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="s5"><div><b>手洗い・消毒・温度管理を整えた</b><span>水道は指定の場所で。油・残渣・洗剤は排水に流さない。</span></div></label>
+</div>
+<div class="report" data-report="setup">
+<b class="t">📷 設営できたら、写真をLINEで送る（必須）</b>
+<p>出店の記録と配置の確認に使います。</p>
+<ul><li>区画全体が写る写真を1枚</li></ul>
+<div class="up" data-up="setup" hidden><label class="btn block" style="background:var(--brand-dark)"><input type="file" accept="image/*" capture="environment" multiple data-pick hidden>📷 写真を撮って送る（3枚まで）</label><div class="msg" data-upmsg role="status" aria-live="polite"></div><p class="hint" style="margin:6px 0 10px">送れないときは、下のボタンからLINEで送ってください。</p></div>
+<button type="button" class="btn line block" data-line="setup">報告文をコピーしてLINEを開く</button>
+<div class="copied" data-copied="setup"></div>
+<label class="chk" style="margin-top:8px"><input type="checkbox" data-k="s6"><div><b>設営の写真をLINEで送った</b></div></label>
+</div>
+</div></details>
+
+<details class="step" data-step="3">
+<summary><span class="num">4</span><span class="st"><b>営業中</b><small>周りに気を配りながら</small></span><span class="cnt"></span></summary>
+<div class="body"><div class="checks">
+<label class="chk"><input type="checkbox" data-k="b1"><div><b>テイクアウトの飲食だけを販売</b><span>許可の範囲内の商品だけ。雑貨などの物販はできません。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="b2"><div><b>煙・匂い・音に気をつける</b><span>1階の飲食店や近所への配慮を。過度な呼び込みは控えてください。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="b3"><div><b>列が歩道や入口をふさいでいない</b><span>建物の入口・シェアサイクルのポートの前には並ばないよう声かけを。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="b4"><div><b>売れた数をメモしている</b><span>終了後の売上報告がかんたんになります。売れた時間帯もメモできると、次の出店に役立ちます。</span></div></label>
+</div>
+<div class="note"><b>困ったとき</b>　運営への相談は公式LINEへ（順に返信します）。事故・火災・けがなどの緊急時は、まず119番などに通報し、建物2階の事務所に知らせてから、LINEで運営に報告してください。</div>
+<div class="sos-row"><a class="btn sos" href="tel:119">🚑 火事・急病 119</a><a class="btn sos" href="tel:110">🚓 事故・トラブル 110</a></div>
+</div></details>
+
+<details class="step" data-step="4">
+<summary><span class="num">5</span><span class="st"><b>片付けて、写真で報告</b><small>終了時刻までに元どおりに</small></span><span class="cnt"></span></summary>
+<div class="body"><div class="checks">
+<label class="chk"><input type="checkbox" data-k="c1"><div><b>販売を終え、電源を抜いた</b><span>撤収・清掃・原状回復まで、ご予約の終了時刻までに完了してください。片付けにかかる時間を見込んで、余裕をもって販売を終えましょう。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="c2"><div><b>ゴミ・残渣・廃油をすべて積んだ</b><span>会場や周辺のゴミ箱に捨てない。排水にも流さない。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="c3"><div><b>区画を掃除して元どおりにした</b><span>油・水のこぼれ、汚れが残っていない。重石・養生シート・延長コードも回収。</span></div></label>
+<label class="chk"><input type="checkbox" data-k="c4"><div><b>荷物を何も残していない</b><span>時間外に什器・荷物を会場へ残しておくことはできません。次の時間帯には別の出店者が入ります。</span></div></label>
+</div>
+<div class="report" data-report="cleanup">
+<b class="t">📷 片付けたら、写真をLINEで送る（必須）</b>
+<p>元どおりになったことの確認に使います。</p>
+<ul><li>片付け後の区画全体の写真を1枚</li></ul>
+<div class="up" data-up="cleanup" hidden><label class="btn block" style="background:var(--brand-dark)"><input type="file" accept="image/*" capture="environment" multiple data-pick hidden>📷 写真を撮って送る（3枚まで）</label><div class="msg" data-upmsg role="status" aria-live="polite"></div><p class="hint" style="margin:6px 0 10px">送れないときは、下のボタンからLINEで送ってください。</p></div>
+<button type="button" class="btn line block" data-line="cleanup">報告文をコピーしてLINEを開く</button>
+<div class="copied" data-copied="cleanup"></div>
+<label class="chk" style="margin-top:8px"><input type="checkbox" data-k="c5"><div><b>撤収の写真をLINEで送った</b></div></label>
+</div>
+<div class="checks" style="margin-top:10px">
+<label class="chk"><input type="checkbox" data-k="c6"><div><b>2階の事務所にもう一度声をかけた</b><span>「片付けが終わりました。ありがとうございました」と伝えて終了です。</span></div></label>
+</div>
+</div></details>
+
+<details class="step" data-step="5">
+<summary><span class="num">6</span><span class="st"><b>今日の売上を報告</b><small>約2分・これで完了</small></span><span class="cnt"></span></summary>
+<div class="body">
+<p class="sub">数字はおおよそで大丈夫です。いただいた数字は、会場の実績として、お店が特定されない形でまとめます。販売データパック・販売実証パックの方は、出店終了後24時間以内の報告がレポート作成の前提です。</p>
+<form id="rep" novalidate>
+<div class="grid2">
+<div class="field q"><label for="rSales">売上（円）<em>必須</em></label><input id="rSales" type="number" inputmode="numeric" min="0" step="1" placeholder="例：25000"></div>
+<div class="field q"><label for="rPeople">お客さんの人数<em>必須</em></label><input id="rPeople" type="number" inputmode="numeric" min="0" step="1" placeholder="会計した人数"></div>
+<div class="field q"><label for="rQty">販売数（個）</label><input id="rQty" type="number" inputmode="numeric" min="0" step="1"></div>
+<div class="field q"><label for="rPeak">いちばん売れた時間</label><select id="rPeak"><option value="">選ぶ</option><option>9〜11時</option><option>11〜13時</option><option>13〜15時</option><option>15〜17時</option><option>17〜19時</option><option>19〜21時</option></select></div>
+</div>
+<div class="q"><span>天気</span><div class="chips"><label><input type="radio" name="rWeather" value="晴れ"><span>☀️ 晴れ</span></label><label><input type="radio" name="rWeather" value="くもり"><span>☁️ くもり</span></label><label><input type="radio" name="rWeather" value="雨"><span>☔ 雨</span></label></div></div>
+<div class="q"><span>多かったお客さん（いくつでも）</span><div class="chips"><label><input type="checkbox" name="rWho" value="観光客"><span>観光客</span></label><label><input type="checkbox" name="rWho" value="会社員"><span>会社員</span></label><label><input type="checkbox" name="rWho" value="学生"><span>学生</span></label><label><input type="checkbox" name="rWho" value="家族連れ"><span>家族連れ</span></label><label><input type="checkbox" name="rWho" value="近所の大人"><span>近所の大人</span></label><label><input type="checkbox" name="rWho" value="シニア"><span>シニア</span></label><label><input type="checkbox" name="rWho" value="常連さん"><span>常連さん</span></label></div></div>
+<div class="q"><span>今回の出店の満足度<em>必須</em></span><div class="chips"><label><input type="radio" name="rSat" value="1"><span>1</span></label><label><input type="radio" name="rSat" value="2"><span>2</span></label><label><input type="radio" name="rSat" value="3"><span>3</span></label><label><input type="radio" name="rSat" value="4"><span>4</span></label><label><input type="radio" name="rSat" value="5"><span>5</span></label></div></div>
+<div class="q"><span>また出店したいですか<em>必須</em></span><div class="chips"><label><input type="radio" name="rAgain" value="ぜひ出たい"><span>ぜひ出たい</span></label><label><input type="radio" name="rAgain" value="条件しだい"><span>条件しだい</span></label><label><input type="radio" name="rAgain" value="今回だけ"><span>今回だけ</span></label></div></div>
+<div class="field q"><label for="rGood">よかったこと</label><textarea id="rGood" maxlength="500"></textarea></div>
+<div class="field q"><label for="rBad">困ったこと・運営への要望</label><textarea id="rBad" maxlength="500"></textarea></div>
+<label class="chk" style="margin:12px 0"><input type="checkbox" id="rShare"><div><b>売上・人数を施設（旧大津公会堂）に伝えてよい</b><span>チェックしない場合、施設には「出店が終わったこと」だけをお知らせし、数字は伝えません。</span></div></label>
+<div class="field q" id="rEmailBox"><label for="rEmail">メールアドレス（お礼と次回のご案内用・任意）</label><input id="rEmail" type="email" maxlength="160" autocomplete="email"></div>
+<button type="submit" class="btn block" id="rSend">報告を送って完了する</button>
+<div class="msg" id="rMsg" role="status" aria-live="polite"></div>
+</form>
+</div></details>
+
+</div>
+
+<section class="card venue" aria-labelledby="vTitle">
+<h2 id="vTitle">会場のようす</h2>
+<img src="kokaido-hero.jpg" alt="旧大津公会堂の前庭" loading="lazy">
+<div class="shots"><img src="kokaido-01.jpg" alt="前庭の出店スペース" loading="lazy"><img src="kokaido-04.jpg" alt="前面道路からの様子" loading="lazy"><img src="kokaido-06.jpg" alt="建物側から見た台形の区画" loading="lazy"></div>
+<dl class="dl">
+<dt>場所</dt><dd>大津市浜大津・旧大津公会堂の正面の前庭（京阪「びわ湖浜大津駅」すぐ）</dd>
+<dt>広さ</dt><dd>台形。店頭側の間口 約7.2m／奥側 約3.6m／奥行 約3.6m</dd>
+<dt>電源・水道</dt><dd>あり（指定の場所・容量で。延長コードは各自）</dd>
+<dt>火気</dt><dd>電気調理・完成品はOK。裸火・ガスは事前の承認が必要</dd>
+<dt>事務所</dt><dd>建物2階の施設事務所（設営前と撤収後にお声がけ）</dd>
+<dt>当日の窓口</dt><dd>公式LINE（@907kxssd）</dd>
+</dl>
+</section>
+
+<section class="card" aria-labelledby="ruleTitle">
+<h2 id="ruleTitle">このページについて</h2>
+<p class="sub" style="margin:0">出店規約のうち、当日の運営に関わる部分をまとめたものです。規約と現場（大津市・施設事務所）の指示が違うときは、より厳しい定めか現場の指示を優先してください。くわしくは<a href="bridge-cycle-kokaido-kiyaku.html">出店規約</a>・<a href="kanryo-kokaido.html">予約確定ページ</a>をご覧ください。</p>
+<button type="button" class="btn ghost" id="reset" style="margin-top:12px">この日のチェックをリセット</button>
+</section>
+
+</main>
+
+<footer><div class="wrap"><b style="color:#fff">BRIDGE CYCLE株式会社</b>（認定経営革新等支援機関）<br>旧大津公会堂 前庭 売り場レンタル・出店者向け当日ガイド<br><a href="uriba-kokaido.html">会場ページ</a>　｜　<a href="bridge-cycle-kokaido-kiyaku.html">出店規約</a>　｜　<a href="privacy.html">個人情報保護方針</a></div></footer>
+
+<div class="bottom"><div class="wrap">
+<a class="btn line" href="https://line.me/R/ti/p/@907kxssd" target="_blank" rel="noopener noreferrer">💬 LINE</a>
+<a class="btn sos" href="tel:119">🚑 119</a>
+<button type="button" class="btn" id="goNext">次にやること ↓</button>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+var LINE="https://line.me/R/ti/p/@907kxssd";
+var FORM="https://formsubmit.co/ajax/info@bridgecycleco.com";
+var SLOTS={hiru:{label:"昼の部",s:"09:00",e:"15:00"},yoru:{label:"夜の部",s:"15:00",e:"21:00"},all:{label:"終日",s:"09:00",e:"21:00"}};
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var P="kokaidoGuide:";
+
+/* ---------- 予約内容（URL → 保存値の順で反映） ---------- */
+var q=new URLSearchParams(location.search);
+function init(id,param){var v=q.get(param)||store.get(P+id);if(v){var el=$(id);if(el.tagName==="SELECT"){for(var i=0;i<el.options.length;i++){if(el.options[i].value===v){el.value=v}}}else{el.value=v}}}
+init("date","d");init("slot","s");init("shop","n");init("style","f");
+if(window.KOKAIDO_LEDGER){fetch(window.KOKAIDO_API+"?action=status&t="+encodeURIComponent(window.KOKAIDO_TOKEN)).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;
+ if(j.date){$("date").value=j.date;store.set(P+"date",j.date)}if(j.slot){$("slot").value=j.slot;store.set(P+"slot",j.slot)}if(j.shop){$("shop").value=j.shop;store.set(P+"shop",j.shop)}if(j.style){$("style").value=j.style;store.set(P+"style",j.style)}
+ if(j.photo&&j.photo.setup){var a=document.querySelector('input[data-k="s6"]');if(a)a.checked=true}if(j.photo&&j.photo.cleanup){var b=document.querySelector('input[data-k="c5"]');if(b)b.checked=true}
+ if(j.reported&&$("date").value)store.set(P+"sent:"+$("date").value,"1");saveChecks();render()}).catch(function(){})}
+["date","slot","shop","style"].forEach(function(id){$(id).addEventListener("change",function(){store.set(P+id,$(id).value);render()});$(id).addEventListener("input",function(){store.set(P+id,$(id).value)})});
+
+function pad(n){return(n<10?"0":"")+n}
+function at(dateStr,hm,addMin){var p=dateStr.split("-"),t=hm.split(":");var d=new Date(+p[0],+p[1]-1,+p[2],+t[0],+t[1],0);if(addMin)d=new Date(d.getTime()+addMin*60000);return d}
+function hm(d){return pad(d.getHours())+":"+pad(d.getMinutes())}
+function md(d){return(d.getMonth()+1)+"/"+d.getDate()}
+function ctx(){var d=$("date").value,s=$("slot").value;if(!d||!SLOTS[s])return null;var sl=SLOTS[s];var S=at(d,sl.s),E=at(d,sl.e);var prev=new Date(S);prev.setDate(prev.getDate()-1);prev.setHours(18,0,0,0);
+return{date:d,slot:s,label:sl.label,S:S,E:E,eve:prev,warn:at(d,"06:00"),call:at(d,"07:00"),last:at(d,sl.e,-30),report:new Date(E.getTime()+24*3600000)}}
+function setupDone(){var el=document.querySelector('input[data-k="s6"]');return !!(el&&el.checked)}
+function shop(){return $("shop").value.trim()||"（屋号）"}
+
+/* ---------- 時間割 ---------- */
+function timeline(c){
+var a=[
+{t:c.eve,day:true,b:"前日の確認",x:"持ち物・電気を使う機器の連絡。前日にLINEでリマインドが届きます。"},
+{t:c.call,b:"中止の連絡はこの時刻まで",x:"6時に警報が出ていれば中止。7時までに連絡がなければ実施です。"},
+{t:c.S,b:"ご予約の開始 → 2階の事務所へ声かけ → 設営",x:"準備（設営）はここから。開始時刻より前には始められません。",must:true},
+{t:null,lbl:"設営後",b:"区画の写真をLINEへ → 販売",x:"区画全体が写る写真を1枚。",must:true},
+{t:null,lbl:"販売後",b:"片付け（撤収・清掃・原状回復）",x:"終了時刻までに完了するよう、余裕をもって販売を終える。"},
+{t:c.E,b:"ご予約の終了：片付けまで完了",x:"この時刻には什器・荷物を残さず前庭を空ける。写真をLINEへ送り、2階の事務所へ声かけ。",must:true},
+{t:c.report,b:"売上の報告（このページの6番）",x:"できれば当日中に。データパックの方は24時間以内が必須です。"}];
+return a}
+function renderTL(c){var ol=$("tl");ol.innerHTML="";if(!c){ol.innerHTML='<li><time>—</time><div><b>出店日と時間帯を選ぶと表示します</b></div></li>';return}
+var now=Date.now(),items=timeline(c),cur=-1;items.forEach(function(it,i){if(it.t&&now>=it.t.getTime())cur=i});if(now>=c.S.getTime()&&now<c.E.getTime()){cur=!setupDone()?2:(now<c.last.getTime()?3:4)}
+items.forEach(function(it,i){var li=document.createElement("li");if(i<cur)li.className="done";if(i===cur)li.className="cur";
+var tm=it.t?((it.day||it.t.toDateString()!==c.S.toDateString()?md(it.t)+" ":"")+hm(it.t)):it.lbl;
+li.innerHTML='<time>'+tm+'</time><div><b></b><span></span></div>';li.querySelector("b").textContent=it.b;if(it.must){var m=document.createElement("em");m.className="must";m.textContent="必須";li.querySelector("b").appendChild(m)}li.querySelector("span").textContent=it.x;ol.appendChild(li)})}
+
+/* ---------- いまやること ---------- */
+function dur(ms){var m=Math.max(0,Math.round(ms/60000));if(m>=1440){return"あと"+Math.floor(m/1440)+"日"+(Math.floor(m%1440/60)?Math.floor(m%1440/60)+"時間":"")}if(m>=60)return"あと"+Math.floor(m/60)+"時間"+(m%60?m%60+"分":"");return"あと"+m+"分"}
+function btn(txt,cls,href,fn){var el=document.createElement(href?"a":"button");el.className="btn "+cls;el.textContent=txt;if(href){el.href=href;if(/^http/.test(href)){el.target="_blank";el.rel="noopener noreferrer"}}else{el.type="button";el.addEventListener("click",fn)}return el}
+function openStep(i){var d=document.querySelector('details.step[data-step="'+i+'"]');if(!d)return;document.querySelectorAll("details.step").forEach(function(x){x.open=(x===d)});d.scrollIntoView({behavior:"smooth",block:"start"})}
+var curStep=0;
+function renderNow(c){var box=$("now"),T=$("nowTitle"),X=$("nowText"),C=$("nowCd"),A=$("nowAct");A.innerHTML="";C.hidden=true;box.className="now";
+if(!c){box.className="now idle";T.textContent="出店日と時間帯を選んでください";X.textContent="選ぶと、当日の時刻に合わせて次にやることを表示します。";curStep=0;return}
+var n=Date.now(),cd=null,hot=false,st=0,t,x,acts=[];
+if(n<c.eve.getTime()){t="出店日に向けた準備";x=md(c.S)+"（"+c.label+" "+hm(c.S)+"〜"+hm(c.E)+"）の出店です。準備から片付けまで、この時間の中で行います。持ち物をそろえ、電気を使う機器があればLINEで運営に伝えてください。";cd=c.S;st=0}
+else if(n<c.call.getTime()){t="前日・当日朝の確認";x="当日7時までに中止の連絡がなければ実施です。持ち物を確認してください。準備（設営）は"+hm(c.S)+"から、片付けは"+hm(c.E)+"までに完了です。";cd=c.S;st=0}
+else if(n<c.S.getTime()-60*60000){t="出発の準備";x="準備（設営）は"+hm(c.S)+"から始められます。着いたら、まず2階の事務所へ声かけ。開始時刻より前に前庭で荷物を広げないでください。";cd=c.S;st=1}
+else if(n<c.S.getTime()){t="まもなく開始。会場へ向かう";x=hm(c.S)+"になったら、2階の事務所に声をかけてから設営を始めます。それまでは前庭で準備できません。";cd=c.S;st=1;hot=true;acts.push(btn("📍 地図を開く","white","https://maps.app.goo.gl/CD87fr81Xs6JD4ow6"))}
+else if(n<c.E.getTime()&&!setupDone()){t="2階に声かけ → 設営 → 写真をLINEへ";x="設営できたら区画全体の写真を1枚、LINEで送ってから販売を始めてください（送ったら3番のチェックを付けると、次の案内に進みます）。片付けまで"+hm(c.E)+"に終える時間配分で。";cd=c.E;st=2;hot=true;acts.push(btn("📷 設営の報告をLINEで","line",null,function(){sendLine("setup")}))}
+else if(n<c.last.getTime()){t="営業中";x="片付け（撤収・清掃・原状回復）も"+hm(c.E)+"までに完了します。片付けの時間を残して販売を終えてください。売れた数のメモも忘れずに。";cd=c.E;st=3}
+else if(n<c.E.getTime()){t="終了時刻が近づいています";x=hm(c.E)+"までに撤収・清掃・原状回復まで完了してください。終わったら写真をLINEへ、最後に2階の事務所へ声かけ。";cd=c.E;st=4;hot=true;acts.push(btn("📷 撤収の報告をLINEで","line",null,function(){sendLine("cleanup")}))}
+else if(n<c.report.getTime()&&!store.get(P+"sent:"+c.date)){t="おつかれさまでした。売上を報告してください";x="撤収の写真と2階への声かけが済んだら、最後に売上の報告で完了です（約2分）。";st=5;acts.push(btn("売上を報告する ↓","white",null,function(){openStep(5)}))}
+else{t=store.get(P+"sent:"+c.date)?"報告ありがとうございました":"出店日は終わりました";x=store.get(P+"sent:"+c.date)?"またのご出店をお待ちしています。次の日程はLINEか会場ページから。":"売上の報告がまだでしたら、このページの6番から送れます。";st=5;box.className="now idle";acts.push(btn("次の空き日を見る","white","uriba-kokaido.html#calendar"))}
+if(hot)box.className="now hot";T.textContent=t;X.textContent=x;if(cd){C.hidden=false;C.textContent=(cd===c.E?"ご予約の終了（片付け完了）まで ":"ご予約の開始まで ")+dur(cd-n)}
+acts.forEach(function(a){A.appendChild(a)});curStep=st}
+
+/* ---------- チェックリスト ---------- */
+function ckey(){return P+"checks:"+($("date").value||"nodate")}
+function loadChecks(){var s={};try{s=JSON.parse(store.get(ckey())||"{}")}catch(e){}document.querySelectorAll("input[data-k]").forEach(function(i){i.checked=!!s[i.dataset.k]});count()}
+function saveChecks(){var s={};document.querySelectorAll("input[data-k]").forEach(function(i){if(i.checked)s[i.dataset.k]=1});store.set(ckey(),JSON.stringify(s));count()}
+function count(){var all=document.querySelectorAll("input[data-k]"),done=0;all.forEach(function(i){if(i.checked)done++});
+var extra=store.get(P+"sent:"+($("date").value||""))?1:0;var total=all.length+1;done+=extra;
+$("doneN").textContent=done;$("allN").textContent=total;var pct=Math.round(done/total*100);$("fill").style.width=pct+"%";$("bar").setAttribute("aria-valuenow",pct);
+document.querySelectorAll("details.step").forEach(function(d){var ins=d.querySelectorAll("input[data-k]"),k=0;ins.forEach(function(i){if(i.checked)k++});var isRep=d.dataset.step==="5";var cnt=d.querySelector(".cnt");
+if(isRep){cnt.textContent=extra?"送信済み":"未送信";d.classList.toggle("complete",!!extra)}else{cnt.textContent=k+" / "+ins.length;d.classList.toggle("complete",ins.length>0&&k===ins.length)}})}
+document.querySelectorAll("input[data-k]").forEach(function(i){i.addEventListener("change",function(){saveChecks();var c=ctx();renderNow(c);renderTL(c)})});
+$("reset").addEventListener("click",function(){if(!$("date").value)return;store.del(ckey());store.del(P+"sent:"+$("date").value);loadChecks();render()});
+
+/* ---------- LINE報告（報告文をコピー → LINEを開く） ---------- */
+function lineText(kind){var c=ctx();var when=c?md(c.S)+" "+c.label:"（出店日）";return(kind==="setup"?"【設営完了】":"【撤収完了】")+"旧大津公会堂 "+when+" "+shop()+"\n"+(kind==="setup"?"2階の事務所に声をかけ、設営が終わりました。区画の写真を送ります。":"撤収・清掃が終わりました。片付け後の写真を送ります。2階の事務所にも声をかけます。")}
+function copy(text){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text)}return new Promise(function(res,rej){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")?res():rej()}catch(e){rej(e)}document.body.removeChild(ta)})}
+function sendLine(kind){var msg=document.querySelector('[data-copied="'+kind+'"]');var w=window.open(LINE,"_blank","noopener");copy(lineText(kind)).then(function(){if(msg)msg.textContent="報告文をコピーしました。LINEのトークに貼り付けて、写真と一緒に送ってください。"},function(){if(msg)msg.textContent="LINEを開きました。「"+(kind==="setup"?"設営完了":"撤収完了")+"」と屋号を書いて、写真と一緒に送ってください。"});if(!w)location.href=LINE}
+document.querySelectorAll("[data-line]").forEach(function(b){b.addEventListener("click",function(){sendLine(b.dataset.line)})});
+
+/* ---------- 写真を台帳へ送る（台帳とつながっているときだけ） ---------- */
+function shrink(file){return new Promise(function(res,rej){var img=new Image(),url=URL.createObjectURL(file);img.onload=function(){var m=1280,w=img.width,h=img.height,r=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.72).split(",")[1])};img.onerror=rej;img.src=url})}
+if(window.KOKAIDO_LEDGER){document.querySelectorAll("[data-up]").forEach(function(box){box.hidden=false;var kind=box.dataset.up,inp=box.querySelector("[data-pick]"),msg=box.querySelector("[data-upmsg]");
+ inp.addEventListener("change",function(){var fs=Array.prototype.slice.call(inp.files||[],0,3);if(!fs.length)return;msg.className="msg";msg.textContent="送信しています…";
+  Promise.all(fs.map(shrink)).then(function(data){return fetch(window.KOKAIDO_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"photo",t:window.KOKAIDO_TOKEN,kind:kind,files:data.map(function(d){return{data:d}})})})})
+  .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;msg.className="msg ok";msg.textContent="写真を送りました（"+fs.length+"枚）。ありがとうございます。";var k=document.querySelector('input[data-k="'+(kind==="setup"?"s6":"c5")+'"]');if(k){k.checked=true;saveChecks();var c=ctx();renderNow(c);renderTL(c)}})
+  .catch(function(){msg.className="msg ng";msg.textContent="送れませんでした。下のボタンからLINEで送ってください。"}).then(function(){inp.value=""})})})}
+
+/* ---------- カレンダー(.ics) ---------- */
+function icsDate(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"}
+$("icsBtn").addEventListener("click",function(){var c=ctx();if(!c)return;var url=location.origin+location.pathname+"?d="+c.date+"&s="+c.slot+"&n="+encodeURIComponent($("shop").value.trim());
+var body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BRIDGE CYCLE//kokaido//JA","BEGIN:VEVENT","UID:kokaido-"+c.date+"-"+c.slot+"@bridgecycleco.com","DTSTAMP:"+icsDate(new Date()),"DTSTART;TZID=Asia/Tokyo:"+icsDate(c.S),"DTEND;TZID=Asia/Tokyo:"+icsDate(c.E),"SUMMARY:旧大津公会堂 前庭 出店（"+c.label+"）","LOCATION:旧大津公会堂 前庭（大津市浜大津）","DESCRIPTION:到着したら2階の事務所へ声かけ→設営→写真をLINEへ。撤収まで予約時間内に。当日ガイド "+url,"BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:出店の1時間前です","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download="kokaido-"+c.date+".ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+
+/* ---------- 売上報告（メールで運営へ） ---------- */
+function val(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:""}
+function vals(name){return Array.prototype.map.call(document.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value}).join("、")}
+$("rep").addEventListener("submit",function(ev){ev.preventDefault();var m=$("rMsg");m.className="msg";
+var c=ctx(),sales=$("rSales").value,people=$("rPeople").value;
+if(!c){m.className="msg ng";m.textContent="ページ上部で出店日と時間帯を選んでください。";$("me").scrollIntoView({behavior:"smooth"});return}
+if(!$("shop").value.trim()){m.className="msg ng";m.textContent="ページ上部に屋号・店名を入れてください。";$("me").scrollIntoView({behavior:"smooth"});return}
+if(sales===""||people===""||!val("rSat")||!val("rAgain")){m.className="msg ng";m.textContent="「必須」の項目を入れてください。";return}
+var unit=(+people>0)?Math.round(+sales/+people):"";
+var data={_subject:"【旧大津公会堂 出店報告】"+md(c.S)+" "+c.label+" "+$("shop").value.trim(),_template:"table",_captcha:"false",
+"屋号":$("shop").value.trim(),"出店日":c.date,"時間帯":c.label,"出店のしかた":$("style").value==="car"?"キッチンカー":"テント等",
+"売上（円）":sales,"人数":people,"客単価（円）":String(unit),"販売数":$("rQty").value,"売れた時間":$("rPeak").value,"天気":val("rWeather"),"客層":vals("rWho"),
+"満足度":val("rSat"),"また出店したいか":val("rAgain"),"よかったこと":$("rGood").value,"困ったこと・要望":$("rBad").value,"メール":$("rEmail").value,"送信元":"kokaido-day-guide"};
+if($("rEmail").value)data._replyto=$("rEmail").value;
+data["施設への売上の共有"]=$("rShare").checked?"同意":"しない";
+var b=$("rSend");b.disabled=true;b.textContent="送信しています…";
+var send=window.KOKAIDO_LEDGER?fetch(window.KOKAIDO_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"report",t:window.KOKAIDO_TOKEN,sales:sales,people:people,qty:$("rQty").value,peak:$("rPeak").value,weather:val("rWeather"),who:vals("rWho"),sat:val("rSat"),again:val("rAgain"),good:$("rGood").value,bad:$("rBad").value,share:$("rShare").checked})}).then(function(r){return r.json().then(function(j){if(!j.success)throw new Error(j.error||"error");return j})}):null;
+(send||fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"error");return j})}))
+.then(function(){store.set(P+"sent:"+c.date,"1");m.className="msg ok";m.textContent="送信しました。おつかれさまでした！"+(unit!==""?"（客単価 約"+unit.toLocaleString()+"円）":"");b.textContent="送信済み";count();renderNow(ctx())})
+.catch(function(){b.disabled=false;b.textContent="報告を送って完了する";m.className="msg ng";m.textContent="送れませんでした。電波のよい場所でもう一度お試しいただくか、売上と人数をLINEで送ってください。"})});
+
+/* ---------- 下のボタン ---------- */
+$("goNext").addEventListener("click",function(){if(!ctx()){$("me").scrollIntoView({behavior:"smooth"});return}openStep(curStep)});
+
+function render(){var c=ctx();loadChecks();renderNow(c);renderTL(c);$("icsBtn").disabled=!c}
+render();setInterval(function(){var c=ctx();renderNow(c);renderTL(c)},30000);
+})();
+</script>
+</body>
+</html>

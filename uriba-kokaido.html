@@ -430,6 +430,7 @@ window.FB_PIXEL_ID = "1370343645272166";
       <div style="display:flex;gap:14px;background:var(--surface,#fff);border:1px solid var(--line,#cdd6d1);border-radius:12px;padding:14px 16px"><div style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--brand,#2f6f6a);color:#fff;font-family:var(--serif);font-weight:800;display:flex;align-items:center;justify-content:center">4</div><div><b>時間内に片付けて終了</b><span style="display:block;font-size:.9rem;color:var(--muted)">撤収・清掃・原状回復まで予約時間内に完了し、写真を送信。<b style="color:var(--accent-dark,#9e3722)">最後にもう一度2階の事務所へお声がけ</b>いただいて終了です。</span></div></div>
     </div>
     <p class="note" style="margin-top:14px">※荒天が見込まれる場合の中止連絡はLINEで行います（中止時は全額返金または振替）。写真の送信は、出店の記録と原状回復の確認のためです（<a href="bridge-cycle-kokaido-kiyaku.html#a9-2">出店規約 第9条の2</a>）。</p>
+    <p class="note" style="margin-top:8px">当日の流れは<a href="kokaido-day-guide.html">出店当日のスマホガイド</a>で、時刻に合わせて1つずつ確認できます。</p>
   </div>
 </section>
 
@@ -452,6 +453,7 @@ window.FB_PIXEL_ID = "1370343645272166";
       <div id="egProg" style="font-size:.78rem;color:#5f6f69;margin-bottom:10px"></div>
       <div id="egBody"></div>
     </div>
+    <script>/* 出店者台帳（gas/kokaido-vendor）のウェブアプリURL。空のあいだは台帳へは送らない */window.KOKAIDO_API='';</script>
     <form id="applyForm" class="formwrap" action="https://formsubmit.co/info@bridgecycleco.com" method="POST" enctype="multipart/form-data" style="display:none">
       <input type="hidden" name="_subject" value="旧大津公会堂 出店申込">
       <input type="hidden" name="_next" value="https://www.bridgecycleco.com/thanks-kokaido.html">
@@ -1226,6 +1228,32 @@ https://www.bridgecycleco.com/matching.html
       var reply = form.querySelector('input[name="_replyto"]');
       var mail  = form.querySelector('input[name="email"]');
       if(reply && mail) reply.value = mail.value;   // 返信先を申込者に
+
+      /* ---- 受付番号（申込・決済・台帳を結びつける番号）------------------------
+         申込メール（FormSubmit）に載せ、支払いページへはブラウザ内（sessionStorage）で引き継いで
+         Stripeの client_reference_id に入れます。出店者台帳（gas/kokaido-vendor）が設定されていれば、
+         同じ内容（許可証の画像を除く）を台帳にも送ります。決済が済むと、施設と出店者に自動で連絡が行きます。 */
+      if(form.dataset.sending !== "1"){
+        try{
+          var d0 = new Date(), cs = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = "";
+          for(var ri=0; ri<4; ri++){ rnd += cs.charAt(Math.floor(Math.random()*cs.length)); }
+          var no = "K" + String(d0.getFullYear()).slice(2) + ("0"+(d0.getMonth()+1)).slice(-2) + ("0"+d0.getDate()).slice(-2) + "-" + rnd;
+          var noIn = form.querySelector('input[name="受付番号"]');
+          if(!noIn){ noIn = document.createElement("input"); noIn.type = "hidden"; noIn.name = "受付番号"; form.appendChild(noIn); }
+          noIn.value = no;
+          if(subj && subj.value.indexOf(no) < 0) subj.value += "（" + no + "）";
+          try{ sessionStorage.setItem("kokaidoNo", no); }catch(e3){}
+          if(window.KOKAIDO_API && navigator.sendBeacon){
+            var payload = { action: "apply" };
+            Array.prototype.forEach.call(form.elements, function(el){
+              if(!el.name || el.type === "file" || el.name.charAt(0) === "_") return;
+              if((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+              payload[el.name] = String(el.value || "").slice(0, 2000);
+            });
+            navigator.sendBeacon(window.KOKAIDO_API, new Blob([JSON.stringify(payload)], { type: "text/plain;charset=utf-8" }));
+          }
+        }catch(e4){}
+      }
       if(form.dataset.sending === "1"){ e.preventDefault(); return; }  // 二重送信防止
       form.dataset.sending = "1";
       var btn = form.querySelector('button[type="submit"]');
