@@ -205,6 +205,9 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
   .cta h2{color:var(--navy)}
 }
 </style>
+<script src="bc-analytics.js"></script>
+<link rel="stylesheet" href="/assets/bc-clarity.css?v=20261107-paths">
+<script defer src="/assets/bc-clarity.js?v=20261107-paths"></script>
 </head>
 <body>
 
@@ -1107,7 +1110,7 @@ function run(){
   const txt = lines.join("\n");
   const buildMsg = ()=>{
     const g=id=>($(id).value||"").trim();
-    const head=[`会社名：${g("#s_co")||coname||""}`,`ご担当者名：${g("#s_nm")}`,`電話番号：${g("#s_tel")}`,`メールアドレス：${g("#s_mail")}`,`UNIFILLER営業担当者名：${g("#s_rep")}`,`ご相談したいこと：${g("#s_msg")}`].join("\n");
+    const head=[`会社名：${g("#s_co")||coname||""}`,`ご担当者名：${g("#s_nm")}`,`電話番号：${g("#s_tel")}`,`メールアドレス：${g("#s_mail")}`,`UNIFILLER営業担当者名：${g("#s_rep")}`,`紹介コード：${window.bcRefActive||"なし"}`,`ご相談したいこと：${g("#s_msg")}`].join("\n");
     return head+"\n\n"+txt;
   };
   const updMail = ()=>{
@@ -1117,7 +1120,8 @@ function run(){
   ["#s_co","#s_nm","#s_tel","#s_mail","#s_rep","#s_msg"].forEach(id=>$(id).oninput=updMail);
   if (coname && !$("#s_co").value) $("#s_co").value=coname;
   updMail();
-  $("#copyRes").onclick = ()=>copy(`宛先：${CONFIG.contactMail}, ${CONFIG.makerMail}\n\n`+buildMsg(),"診断結果をコピーしました");
+  $("#mailRes").onclick = ()=>{ try{ bcTrack("form_submit",{form_name:"unifiller_check",product:pname}); }catch(e){} };
+  $("#copyRes").onclick = ()=>{ try{ bcTrack("unifiller_copy",{product:pname}); }catch(e){} copy(`宛先：${CONFIG.contactMail}, ${CONFIG.makerMail}\n\n`+buildMsg(),"診断結果をコピーしました"); };
 
   const ev = SETS.map(s=>({s, sz:evalSize(s.size,C)}));
   const rank = x => (x.sz.cls==="ng"?3:0) + ({now:0,rolling:0,soon:1,check:1,wait:2,closed:2}[x.s.time]);
@@ -1129,6 +1133,7 @@ function run(){
 
   renderLocalTable(pref);
   $("#result").classList.remove("hide");
+  try{ bcTrack("unifiller_check",{pref:pref||"未選択",industry:ind,product:pname}); }catch(e){}
   $("#result").scrollIntoView({behavior:"smooth"});
 }
 
