@@ -916,7 +916,7 @@ function run(){
   (function(){
     const capv=capMono(emp), rate = small? 2/3 : 1/2, sub=Math.min(price*rate,capv);
     const r={key:"mono", name:"新事業進出・ものづくり商業サービス補助金 第2回（革新的新製品・サービス枠）", sub:"新しい商品・サービスを生むための設備投資", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"2026年12月25日(金)15:00", reasons:[], status:"ok",
-      timeline:[["申請締切","2026年12月25日"],["採択発表","目安 2027年3〜4月"],["交付決定","目安 2027年5〜6月"],["発注・納品・支払い","交付決定後〜10か月以内",'pay'],["実績報告","事業完了後"],["補助金の入金","目安 報告の2〜4か月後",'money']],
+      timeline:[["申請締切","2026年12月25日"],["採択発表","2027年3月下旬"],["交付決定","目安 2027年5〜6月"],["発注・納品・支払い","交付決定後〜10か月以内",'pay'],["実績報告","事業完了後"],["補助金の入金","目安 報告の2〜4か月後",'money']],
       src:'<a href="https://j-net21.smrj.go.jp/news/bt5puv00000113tx.html" target="_blank" rel="noopener">J-Net21</a>・<a href="https://shinjigyou-monodukuri.smrj.go.jp/" target="_blank" rel="noopener">事務局</a>'};
     if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲を超えるため対象外です。"]); }
     if (purpose!=="new"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","今の商品の省人化・増産が目的なら、この補助金より省力化投資補助金のほうが目的に合います。"]); }
