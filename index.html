@@ -1008,6 +1008,21 @@ html .hero-microtrust{font-size:13px}
 <link rel="stylesheet" href="/assets/bc-clarity.css?v=20261107-paths">
 <script defer src="/assets/bc-clarity.js?v=20261107-paths"></script>
 <style id="home-202612">
+.fold{margin-top:18px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px;padding:13px 16px;border:1px solid #d3ddd6;border-radius:10px;background:#fff;color:#142237}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"＋";font-size:16px;color:#4b7a2e}
+.fold[open]>summary::after{content:"－"}
+.fold[open]>summary{margin-bottom:16px}
+@media(max-width:620px){
+ html #person .person .photo{width:120px!important;max-width:120px!important;height:150px!important;aspect-ratio:auto!important}
+ .st-item{padding:14px 16px}.st-grid{gap:10px;margin-top:18px}
+ .st-item h3{font-size:17px}
+ .pathfinder-item{padding-top:16px!important;padding-bottom:16px!important}
+ .pathfinder-item .pf-icon{display:none!important}
+}
+.works .fold>summary,.works .fold>summary{max-width:720px}
+
 .top2 .home-cycle{background:linear-gradient(145deg,#213b51,#10253a);border:1px solid #6f988a77;border-radius:19px;padding:22px 22px 18px;color:#fff;box-shadow:0 24px 65px #0003;min-width:0}
 .home-cycle-k{margin:0 0 4px;color:#b5d6ac;font-size:12px;font-weight:800;letter-spacing:.12em}
 .home-cycle-h{margin:0 0 6px;font-size:clamp(18px,1.9vw,22px);font-weight:800;line-height:1.45}
@@ -1096,7 +1111,7 @@ html .hero-microtrust{font-size:13px}
   <div class="bq-grid">
    <div class="bq-card bq-price"><span class="bq-label">無料の一次確認でわかること</span><ul class="bq-know"><li>使える補助金の候補</li><li>補助額と自己負担の目安</li><li>資金繰り・投資回収の考え方</li><li>発注前に注意すること</li></ul><p class="bq-ex">入力は設備名・概算金額・導入時期など、約1分。担当者が確認し、原則翌営業日にメールでお返しします。</p></div>
    <div class="bq-card"><span class="bq-label">依頼する場合の流れ</span><ol class="bq-flow"><li><b>無料の一次確認</b>原則翌営業日にメールで、候補と確認事項をお伝えします。依頼するかはその後で</li><li><b>経営計画を一緒につくる</b>数字まで、代表が経営者と作成します</li><li><b>申請</b>申請書類の作成・提出は連携する行政書士が担当</li></ol></div>
-   <div class="bq-card"><span class="bq-label">補助金の対象になりやすい設備の例</span><ul class="bq-tags"><li>加工機・工作機械</li><li>包装機・充填機</li><li>食品機械・乾燥機</li><li>ロボット・自動化</li><li>冷凍冷蔵・空調</li><li>業務システム</li></ul><p class="bq-ex">制度ごとに要件が違います。対象になるかは一次確認でお伝えします。</p></div>
+   <div class="bq-card"><span class="bq-label">補助金の対象になりやすい設備の例</span><ul class="bq-tags"><li>加工機・工作機械</li><li>包装機・充填機</li><li>食品機械・乾燥機</li><li>ロボット・自動化</li><li>冷凍冷蔵・空調</li><li>業務システム</li></ul></div>
   </div>
   <p class="bq-fee">一次確認と結果のご説明までは無料です。申請支援をご依頼の場合の料金は<a href="hojokin-ogata.html" data-t="home_buyer_fee">大型補助金のページ</a>に掲載しています（成功報酬型・不採択なら着手金のみ）。</p>
   <div class="bq-cta"><a class="bq-btn" href="setsubi-kounyu.html#free-check" data-t="home_buyer_check">無料で一次確認する ↗</a><a class="bq-sub" href="hojokin-ogata.html" data-t="home_buyer_ogata">大型補助金の申請支援を見る →</a></div>
@@ -1107,7 +1122,8 @@ html .hero-microtrust{font-size:13px}
 <section class="works" id="works" aria-labelledby="works-h"><div class="w">
  <p class="eyebrow">成果物の見本</p>
  <h2 id="works-h">言葉より、<br>仕事の中身を<span style="white-space:nowrap">見てください。</span></h2>
- <p class="lead">無料で使えるA4作成ツールと、個別支援でお渡しする資料の見本を分けて公開しています。実際の案件・採択実績を示すものではありません。</p>
+ <p class="lead">無料のA4作成ツールと、個別支援でお渡しする資料の見本です。実際の案件・採択実績を示すものではありません。</p>
+ <details class="fold"><summary>3つの見本を開く（A4シート・仕様書・閉店の試算）</summary>
  <div class="works-grid">
   <a class="work home-work-a4" href="partner-setsubi.html" data-t="works_a4_free">
    <div class="work-pv"><span class="work-stamp">無料・その場で作成</span><img src="assets/hojokin-sheet-sample.webp" alt="無料の社名入り補助金一次確認A4シートのレイアウト見本" width="220" height="310" loading="lazy" decoding="async"></div>
@@ -1134,17 +1150,19 @@ html .hero-microtrust{font-size:13px}
  <p class="works-swipe" aria-hidden="true">← 横にスワイプして3つの見本を見る →</p>
  <p class="home-works-secondary"><strong>別の成果物（こちらも無料）：</strong>販売会社から相談いただいた商談に、当社が個別に作る「投資判断シート」です。自動で作る補助金A4とは別のものです。 <a href="setsubi-sheet-sample.html" data-t="works_investment_custom">投資判断シートの見本を見る ↗</a></p>
   <p class="works-note">※無料A4は補助金の一次確認です。補助金採択、設備の受注は保証しません。承継の試算の数字は仮の例で、実際の金額を約束するものではありません。</p>
+
+ </details>
 </div></section>
 
 <section class="pathfinder" id="entry-paths" aria-labelledby="first-h"><span id="main-business" aria-hidden="true"></span>
  <div class="w">
-  <div class="pathfinder-head"><div><p class="pathfinder-overline">補助金のほかの主な事業</p><h2 id="first-h">あなたの課題から、<br>次の一歩へ。</h2></div><p>補助金・設備投資の支援のほかに、次の3つを主な事業にしています。<br>いま解決したいことに近いものを選んでください。</p></div>
+  <div class="pathfinder-head"><div><p class="pathfinder-overline">補助金のほかの主な事業</p><h2 id="first-h">あなたの課題から、<br>次の一歩へ。</h2></div><p>補助金・設備投資の支援のほかに、次の3つを主な事業にしています。</p></div>
   <div class="pathfinder-grid">
    
    
-   <a class="pathfinder-item pf-shokei" href="zousaku.html" data-t="home_quick_succession"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12"/><path d="m12 8 4 4-4 4"/><path d="M20 5v14"/></svg></span><span class="pathfinder-audience">店を閉める方・店を継ぎたい方</span><strong>壊す前に、<br>次の店主へ渡す。</strong><span class="pf-what">閉める店の内装・設備を、同じ場所で開業する人へ引き継ぎます。着手金0円、成約したときだけの料金です。</span><span class="pf-proof">✓ 中小企業庁 M&amp;A支援機関登録制度に登録（仲介業務）</span><span class="pf-cta">閉めるときの持ち出しを試算する <span aria-hidden="true">→</span></span></a>
-   <a class="pathfinder-item pf-gov" href="shotengai.html" data-t="home_quick_shotengai"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></span><span class="pathfinder-audience">商店街・自治体・商工団体の方</span><strong>閉まる店を、<br>次の店につなぐ。</strong><span class="pf-what">商店街の外に退店の相談窓口を置き、空き店舗を次の担い手へ。自治体の調査・計画づくりもお受けします。</span><span class="pf-proof">✓ 大阪市「あきない伝道師」に登録／滋賀県の入札参加資格（物品・役務）</span><span class="pf-cta">商店街の支援を見る <span aria-hidden="true">→</span></span></a>
-   <a class="pathfinder-item pf-shop" href="uriba-kokaido.html" data-t="home_quick_uriba"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 5 4h14l2 5.5Z"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span class="pathfinder-audience">キッチンカー・飲食・物販の方</span><strong>店を持つ前に、<br>1日から売ってみる。</strong><span class="pf-what">旧大津公会堂の前庭を、半日1,500円から貸し出しています。南草津駅前の社会実験（UDCみなくさ）でも出店者を募集予定です。</span><span class="pf-proof">✓ 浜大津駅すぐ・空き枠カレンダーで日を選べる</span><span class="pf-cta">出店できる日を見る <span aria-hidden="true">→</span></span></a>
+   <a class="pathfinder-item pf-shokei" href="zousaku.html" data-t="home_quick_succession"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12"/><path d="m12 8 4 4-4 4"/><path d="M20 5v14"/></svg></span><span class="pathfinder-audience">店を閉める方・店を継ぎたい方</span><strong>壊す前に、<br>次の店主へ渡す。</strong><span class="pf-what">内装・設備を、同じ場所で開業する人へ。着手金0円・成約時のみの料金です。</span><span class="pf-proof">✓ 中小企業庁 M&amp;A支援機関登録制度に登録（仲介業務）</span><span class="pf-cta">閉めるときの持ち出しを試算する <span aria-hidden="true">→</span></span></a>
+   <a class="pathfinder-item pf-gov" href="shotengai.html" data-t="home_quick_shotengai"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></span><span class="pathfinder-audience">商店街・自治体・商工団体の方</span><strong>閉まる店を、<br>次の店につなぐ。</strong><span class="pf-what">退店の相談窓口を商店街の外に。自治体の調査・計画づくりも。</span><span class="pf-proof">✓ 大阪市「あきない伝道師」に登録／滋賀県の入札参加資格（物品・役務）</span><span class="pf-cta">商店街の支援を見る <span aria-hidden="true">→</span></span></a>
+   <a class="pathfinder-item pf-shop" href="uriba-kokaido.html" data-t="home_quick_uriba"><span class="pf-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 5 4h14l2 5.5Z"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span class="pathfinder-audience">キッチンカー・飲食・物販の方</span><strong>店を持つ前に、<br>1日から売ってみる。</strong><span class="pf-what">旧大津公会堂の前庭を、半日1,500円から貸し出しています。</span><span class="pf-proof">✓ 浜大津駅すぐ・空き枠カレンダーで日を選べる</span><span class="pf-cta">出店できる日を見る <span aria-hidden="true">→</span></span></a>
   </div>
   <div class="pathfinder-footer"><span>ほかの相談を探す</span><a href="hojokin.html" data-t="home_path_subsidy">持続化補助金・補助金の総合相談 ↗</a><a href="tsugite.html" data-t="home_path_tsugite">居抜きで開業したい方 ↗</a><a href="minakusa-ekimae.html" data-t="home_quick_minakusa">南草津駅前の出店 ↗</a><a href="gyosei.html" data-t="home_path_gyosei">自治体の調査・計画づくり ↗</a><a href="contact.html" data-t="home_path_contact">相談内容が決まっていない方 ↗</a></div>
   <p class="pathfinder-note">※一次診断・相談の範囲は各サービスページでご確認ください。補助金の採択、設備の受注、集客の成果を保証するものではありません。</p>
@@ -1184,12 +1202,12 @@ html .hero-microtrust{font-size:13px}
     <div class="w">
       <p class="st-k">BRIDGE CYCLEの強み</p>
       <h2 id="strengths-h">支援の仕組みをつくる側と、<br>支援を受ける現場の両方を知っています。</h2>
-      <p class="st-lead">代表は商工会の経営指導員として、事業者の伴走と、支援する組織・制度の見直しの両方に、成果の数字を持って関わってきました。その経験を、補助金・行政の業務・店舗の承継に使っています。</p>
+      
       <div class="st-grid">
-        <div class="st-item"><p class="no">01</p><h3>「何を成果として測るか」から設計します</h3><p>商工団体への補助を、相談件数ではなく支援先の生産性の伸びで決まる仕組みに見直すことを提案し、県・国の出先機関・市と実現しました。行政の業務では、報告書を納品して終わらず、次の施策に使える指標から組み立てます。</p><p class="ev">伴走支援のKPI：1人当たり付加価値額（営業利益＋人件費＋減価償却費÷従業員数）</p></div>
-        <div class="st-item"><p class="no">02</p><h3>採択のためでなく、事業が回る計画を</h3><p>経営計画は、数字まで代表が経営者と一緒につくります。採択はゴールではなく、設備を入れたあとに利益と人件費が増えることを目的にしています。</p><p class="ev">大型補助金 13／15件採択（採択率87%・代表個人の通算）・当社設立後の補助金 4／4件採択</p></div>
-        <div class="st-item"><p class="no">03</p><h3>支援する人を、成果に集中させる運営</h3><p>商工会の管理職として、受託事務や行事への動員を減らし、指導員を事業者の伴走に集中させました。複数の専門家で取り組む業務でも、全体の進め方と成果に責任を持ちます。</p><p class="ev">商工会の管理職（令和4〜7年度）として、職員会議の運営と職員の指導を担当</p></div>
-        <div class="st-item"><p class="no">04</p><h3>中立で、担当が変わりません</h3><p>設備メーカー・販売会社とは紹介料をやり取りしません。相談から計画づくりまで代表が自分で担当し、途中で担当者が替わることはありません。</p><p class="ev">認定経営革新等支援機関・M&amp;A支援機関登録・滋賀県 入札参加資格</p></div>
+        <div class="st-item"><p class="no">01</p><h3>「何を成果として測るか」から設計します</h3><p>報告書を納品して終わらず、次の施策に使える指標から組み立てます。</p><p class="ev">伴走支援のKPI：1人当たり付加価値額（営業利益＋人件費＋減価償却費÷従業員数）</p></div>
+        <div class="st-item"><p class="no">02</p><h3>採択のためでなく、事業が回る計画を</h3><p>計画は数字まで代表が経営者とつくります。目的は採択ではなく、導入後に利益と人件費が増えることです。</p></div>
+        <div class="st-item"><p class="no">03</p><h3>支援する人を、成果に集中させる運営</h3><p>複数の専門家で取り組む業務でも、全体の進め方と成果に責任を持ちます。</p></div>
+        <div class="st-item"><p class="no">04</p><h3>中立で、担当が変わりません</h3><p>メーカー・販売会社と紹介料をやり取りせず、相談から計画まで代表が担当します。</p></div>
       </div>
       <div class="st-voice"><q>伴走して、事業計画の作成から補助金の申請、社員会議の同席までしてもらった結果、業績も上がった。感謝している。</q><p>鮮魚仲卸業の社長（代表が商工会の経営指導員として伴走した事業者・令和6年度）</p></div>
     </div>
@@ -1205,12 +1223,13 @@ html .hero-microtrust{font-size:13px}
           <div class="person-lead">支援の現場も、制度も、<br>内側から知っています。</div>
           <h3>中村 裕二</h3>
           <div class="role">BRIDGE CYCLE株式会社 代表取締役<br>元 商工会経営指導員・管理職（東近江市・大津北・瀬田の各商工会）</div>
-          <p>商工会の経営指導員として約20年、500以上の事業者の開業・承継・閉店に立ち会ってきました。失敗を避けてきた経験より、失敗を乗り越えてきた経験のほうが役に立つ。だから「失敗しない方法」ではなく、「うまくいかなくても戻れる始め方」と「壊さずに渡せる閉め方」を扱っています。</p>
+          <p>失敗を避けてきた経験より、失敗を乗り越えてきた経験のほうが役に立つ。だから「失敗しない方法」ではなく、「うまくいかなくても戻れる始め方」と「壊さずに渡せる閉め方」を扱っています。</p>
           <div class="person-career person-layers"><p class="person-career-h">3つの立場で、内側から動かしてきたこと</p><ul>
             <li><b>現場</b>約20年・500社超。毎日の巡回訪問で、開業・設備投資・承継・閉店の相談を受けてきました。</li>
             <li><b>支援組織</b>管理職（令和4〜7年度）として職員会議を運営し、指導員が伴走支援に集中できるよう、運営の仕組みを改めました。</li>
             <li><b>行政</b>大津市の振興ビジョンの策定や推進会議に加わり、商工団体への補助を成果に連動する形へ見直すことを提案し、実現に中心的に関わりました。</li>
           </ul><p class="person-career-note">当社は、小規模事業者の転換点（始める・変える・渡す）の現場と、支援のお金と制度を生む行政を、両側からつなぎます。</p></div>
+          <details class="fold person-more"><summary>経歴と公的な登録・資格を見る</summary>
           <div class="person-career"><p class="person-career-h">代表個人の公的な仕事（当社設立前）</p><ul>
             <li><b>令和4年</b>大津市中小企業・小規模企業振興ビジョンの策定で、円卓会議の委員（<a href="https://www.city.otsu.lg.jp/material/files/group/8/bijonn0331.pdf" target="_blank" rel="noopener">ビジョン本文 33ページ</a>）</li>
             <li><b>令和5年</b>大津市の事業者訪問調査（市内120者）で、瀬田商工会の担当20者の割り振りととりまとめを統括</li>
@@ -1223,6 +1242,7 @@ html .hero-microtrust{font-size:13px}
             <li><b>11月</b>滋賀県の入札参加資格（物品・役務）を取得</li>
             <li><b>11月</b>中小企業庁「M&amp;A支援機関登録制度」に登録（仲介業務）</li>
           </ul><p class="person-career-note">※登録・資格であり、各機関からの受託・派遣の実績を示すものではありません。</p></div>
+          </details>
           <div class="follow">
             <p>まだ相談するほどではない方へ。小さな商いを始める・続ける・渡す人の話を、ここで書いています。</p>
             <ul>
