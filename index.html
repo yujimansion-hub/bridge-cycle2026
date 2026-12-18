@@ -1014,6 +1014,15 @@ html .hero-microtrust{font-size:13px}
 .fold>summary::after{content:"＋";font-size:16px;color:#4b7a2e}
 .fold[open]>summary::after{content:"－"}
 .fold[open]>summary{margin-bottom:16px}
+details.st-item>summary{list-style:none;cursor:pointer;position:relative;padding-right:28px}
+details.st-item>summary::-webkit-details-marker{display:none}
+details.st-item>summary::after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:#4b7a2e;font-size:16px}
+details.st-item[open]>summary::after{content:"－"}
+details.st-item>summary h3{margin-bottom:0}
+details.st-item[open]>summary h3{margin-bottom:6px}
+.st-grid{align-items:start}
+.bq-fold>summary,.layer-fold>summary{max-width:none}
+.layer-fold{margin-top:16px}
 @media(max-width:620px){
  html #person .person .photo{width:120px!important;max-width:120px!important;height:150px!important;aspect-ratio:auto!important}
  .st-item{padding:14px 16px}.st-grid{gap:10px;margin-top:18px}
@@ -1108,11 +1117,13 @@ html .hero-microtrust{font-size:13px}
 <section class="buyer-quick" id="buyer" aria-labelledby="buyer-h">
  <div class="w">
   <div class="bq-head"><p class="bq-k">設備を買う経営者の方へ</p><h2 id="buyer-h">まず無料で、<br class="sp">使えるかを確認。</h2></div>
+  <details class="fold bq-fold"><summary>無料の一次確認でわかること・依頼の流れを見る</summary>
   <div class="bq-grid">
    <div class="bq-card bq-price"><span class="bq-label">無料の一次確認でわかること</span><ul class="bq-know"><li>使える補助金の候補</li><li>補助額と自己負担の目安</li><li>資金繰り・投資回収の考え方</li><li>発注前に注意すること</li></ul><p class="bq-ex">入力は設備名・概算金額・導入時期など、約1分。担当者が確認し、原則翌営業日にメールでお返しします。</p></div>
    <div class="bq-card"><span class="bq-label">依頼する場合の流れ</span><ol class="bq-flow"><li><b>無料の一次確認</b>原則翌営業日にメールで、候補と確認事項をお伝えします。依頼するかはその後で</li><li><b>経営計画を一緒につくる</b>数字まで、代表が経営者と作成します</li><li><b>申請</b>申請書類の作成・提出は連携する行政書士が担当</li></ol></div>
    <div class="bq-card"><span class="bq-label">補助金の対象になりやすい設備の例</span><ul class="bq-tags"><li>加工機・工作機械</li><li>包装機・充填機</li><li>食品機械・乾燥機</li><li>ロボット・自動化</li><li>冷凍冷蔵・空調</li><li>業務システム</li></ul></div>
   </div>
+  </details>
   <p class="bq-fee">一次確認と結果のご説明までは無料です。申請支援をご依頼の場合の料金は<a href="hojokin-ogata.html" data-t="home_buyer_fee">大型補助金のページ</a>に掲載しています（成功報酬型・不採択なら着手金のみ）。</p>
   <div class="bq-cta"><a class="bq-btn" href="setsubi-kounyu.html#free-check" data-t="home_buyer_check">無料で一次確認する ↗</a><a class="bq-sub" href="hojokin-ogata.html" data-t="home_buyer_ogata">大型補助金の申請支援を見る →</a></div>
  </div>
@@ -1204,10 +1215,10 @@ html .hero-microtrust{font-size:13px}
       <h2 id="strengths-h">支援の仕組みをつくる側と、<br>支援を受ける現場の両方を知っています。</h2>
       
       <div class="st-grid">
-        <div class="st-item"><p class="no">01</p><h3>「何を成果として測るか」から設計します</h3><p>報告書を納品して終わらず、次の施策に使える指標から組み立てます。</p><p class="ev">伴走支援のKPI：1人当たり付加価値額（営業利益＋人件費＋減価償却費÷従業員数）</p></div>
-        <div class="st-item"><p class="no">02</p><h3>採択のためでなく、事業が回る計画を</h3><p>計画は数字まで代表が経営者とつくります。目的は採択ではなく、導入後に利益と人件費が増えることです。</p></div>
-        <div class="st-item"><p class="no">03</p><h3>支援する人を、成果に集中させる運営</h3><p>複数の専門家で取り組む業務でも、全体の進め方と成果に責任を持ちます。</p></div>
-        <div class="st-item"><p class="no">04</p><h3>中立で、担当が変わりません</h3><p>メーカー・販売会社と紹介料をやり取りせず、相談から計画まで代表が担当します。</p></div>
+        <details class="st-item"><summary><p class="no">01</p><h3>「何を成果として測るか」から設計します</h3></summary><p>報告書を納品して終わらず、次の施策に使える指標から組み立てます。</p><p class="ev">伴走支援のKPI：1人当たり付加価値額（営業利益＋人件費＋減価償却費÷従業員数）</p></details>
+        <details class="st-item"><summary><p class="no">02</p><h3>採択のためでなく、事業が回る計画を</h3></summary><p>計画は数字まで代表が経営者とつくります。目的は採択ではなく、導入後に利益と人件費が増えることです。</p></details>
+        <details class="st-item"><summary><p class="no">03</p><h3>支援する人を、成果に集中させる運営</h3></summary><p>複数の専門家で取り組む業務でも、全体の進め方と成果に責任を持ちます。</p></details>
+        <details class="st-item"><summary><p class="no">04</p><h3>中立で、担当が変わりません</h3></summary><p>メーカー・販売会社と紹介料をやり取りせず、相談から計画まで代表が担当します。</p></details>
       </div>
       <div class="st-voice"><q>伴走して、事業計画の作成から補助金の申請、社員会議の同席までしてもらった結果、業績も上がった。感謝している。</q><p>鮮魚仲卸業の社長（代表が商工会の経営指導員として伴走した事業者・令和6年度）</p></div>
     </div>
@@ -1224,11 +1235,11 @@ html .hero-microtrust{font-size:13px}
           <h3>中村 裕二</h3>
           <div class="role">BRIDGE CYCLE株式会社 代表取締役<br>元 商工会経営指導員・管理職（東近江市・大津北・瀬田の各商工会）</div>
           <p>失敗を避けてきた経験より、失敗を乗り越えてきた経験のほうが役に立つ。だから「失敗しない方法」ではなく、「うまくいかなくても戻れる始め方」と「壊さずに渡せる閉め方」を扱っています。</p>
-          <div class="person-career person-layers"><p class="person-career-h">3つの立場で、内側から動かしてきたこと</p><ul>
+          <details class="fold layer-fold"><summary>3つの立場（現場・支援組織・行政）で動かしてきたこと</summary><div class="person-career person-layers"><ul>
             <li><b>現場</b>約20年・500社超。毎日の巡回訪問で、開業・設備投資・承継・閉店の相談を受けてきました。</li>
             <li><b>支援組織</b>管理職（令和4〜7年度）として職員会議を運営し、指導員が伴走支援に集中できるよう、運営の仕組みを改めました。</li>
             <li><b>行政</b>大津市の振興ビジョンの策定や推進会議に加わり、商工団体への補助を成果に連動する形へ見直すことを提案し、実現に中心的に関わりました。</li>
-          </ul><p class="person-career-note">当社は、小規模事業者の転換点（始める・変える・渡す）の現場と、支援のお金と制度を生む行政を、両側からつなぎます。</p></div>
+          </ul><p class="person-career-note">当社は、小規模事業者の転換点（始める・変える・渡す）の現場と、支援のお金と制度を生む行政を、両側からつなぎます。</p></div></details>
           <details class="fold person-more"><summary>経歴と公的な登録・資格を見る</summary>
           <div class="person-career"><p class="person-career-h">代表個人の公的な仕事（当社設立前）</p><ul>
             <li><b>令和4年</b>大津市中小企業・小規模企業振興ビジョンの策定で、円卓会議の委員（<a href="https://www.city.otsu.lg.jp/material/files/group/8/bijonn0331.pdf" target="_blank" rel="noopener">ビジョン本文 33ページ</a>）</li>
