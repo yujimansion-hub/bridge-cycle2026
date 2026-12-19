@@ -438,10 +438,11 @@ footer .fcols a{font-size:13px;line-height:1.7}
 /* スマホの下の入口 */
 .mbar{display:none}
 @media (max-width:860px){
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .25s}
+  .mbar{display:grid;grid-template-columns:1.7fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .25s}
   .mbar.on{transform:none}
+  body{padding-bottom:76px}
   .mbar a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;line-height:1.35;padding:10px 6px;border-radius:10px;background:var(--ai);color:#fff}
-  .mbar a.l{background:var(--line)}
+  .mbar a.l{background:#fff;color:var(--ai);border:1.5px solid var(--ai)}
   .mbar small{display:block;font-weight:400;font-size:11.5px;opacity:.9}
 }
 
@@ -519,7 +520,6 @@ footer .fcols a{font-size:13px;line-height:1.7}
   #contact{padding:35px 0 40px!important}
   #contact .sec{font-size:22px!important;line-height:1.45!important}
   #contact p{font-size:13px!important;line-height:1.7!important}
-  .mbar{display:none!important}
 }
 
 
@@ -1014,6 +1014,18 @@ html .hero-microtrust{font-size:13px}
 .fold>summary::after{content:"＋";font-size:16px;color:#4b7a2e}
 .fold[open]>summary::after{content:"－"}
 .fold[open]>summary{margin-bottom:16px}
+.bq-quick{margin-top:22px;background:#fff;border:1px solid #d3ddd6;border-radius:14px;padding:18px 20px}
+.bq-quick-h{margin:0 0 10px;font-size:13px;font-weight:800;color:#4b7a2e;letter-spacing:.04em}
+.bq-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.bq-chips li{position:relative;padding-left:24px;font-weight:700;font-size:15px;line-height:1.5;color:#142237}
+.bq-chips li:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#e4f1d6;color:#3f6f22;font-size:12px;line-height:18px;text-align:center}
+.bq-meta{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.bq-meta span{font-size:12.5px;font-weight:700;color:#36506b;background:#eef3f8;border-radius:999px;padding:4px 10px}
+.bq-cta{margin-top:18px}
+.bq-fold{margin-top:18px}
+@media(min-width:1000px){.bq-chips{grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 28px}}
+@media(max-width:620px){.bq-chips{grid-template-columns:1fr}.bq-quick{padding:16px}}
+
 details.st-item>summary{list-style:none;cursor:pointer;position:relative;padding-right:28px}
 details.st-item>summary::-webkit-details-marker{display:none}
 details.st-item>summary::after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:#4b7a2e;font-size:16px}
@@ -1117,15 +1129,19 @@ details.st-item[open]>summary h3{margin-bottom:6px}
 <section class="buyer-quick" id="buyer" aria-labelledby="buyer-h">
  <div class="w">
   <div class="bq-head"><p class="bq-k">設備を買う経営者の方へ</p><h2 id="buyer-h">まず無料で、<br class="sp">使えるかを確認。</h2></div>
-  <details class="fold bq-fold"><summary>無料の一次確認でわかること・依頼の流れを見る</summary>
+  <div class="bq-quick">
+   <p class="bq-quick-h">1分の入力で、無料でわかること</p>
+   <ul class="bq-chips"><li>使える補助金の候補</li><li>補助額と自己負担の目安</li><li>資金繰り・投資回収の考え方</li><li>発注前に注意すること</li></ul>
+   <p class="bq-meta"><span>入力 約1分</span><span>原則翌営業日にメールで回答</span><span>依頼するかは結果を見てから</span></p>
+  </div>
+  <div class="bq-cta"><a class="bq-btn" href="setsubi-kounyu.html#free-check" data-t="home_buyer_check">無料で一次確認する ↗</a><a class="bq-sub" href="hojokin-ogata.html" data-t="home_buyer_ogata">大型補助金の申請支援を見る →</a></div>
+  <p class="bq-fee">一次確認と結果のご説明までは無料です。申請支援をご依頼の場合の料金は<a href="hojokin-ogata.html" data-t="home_buyer_fee">大型補助金のページ</a>に掲載しています（成功報酬型・不採択なら着手金のみ）。</p>
+  <details class="fold bq-fold"><summary>依頼の流れと、対象になりやすい設備を見る</summary>
   <div class="bq-grid">
-   <div class="bq-card bq-price"><span class="bq-label">無料の一次確認でわかること</span><ul class="bq-know"><li>使える補助金の候補</li><li>補助額と自己負担の目安</li><li>資金繰り・投資回収の考え方</li><li>発注前に注意すること</li></ul><p class="bq-ex">入力は設備名・概算金額・導入時期など、約1分。担当者が確認し、原則翌営業日にメールでお返しします。</p></div>
    <div class="bq-card"><span class="bq-label">依頼する場合の流れ</span><ol class="bq-flow"><li><b>無料の一次確認</b>原則翌営業日にメールで、候補と確認事項をお伝えします。依頼するかはその後で</li><li><b>経営計画を一緒につくる</b>数字まで、代表が経営者と作成します</li><li><b>申請</b>申請書類の作成・提出は連携する行政書士が担当</li></ol></div>
    <div class="bq-card"><span class="bq-label">補助金の対象になりやすい設備の例</span><ul class="bq-tags"><li>加工機・工作機械</li><li>包装機・充填機</li><li>食品機械・乾燥機</li><li>ロボット・自動化</li><li>冷凍冷蔵・空調</li><li>業務システム</li></ul></div>
   </div>
   </details>
-  <p class="bq-fee">一次確認と結果のご説明までは無料です。申請支援をご依頼の場合の料金は<a href="hojokin-ogata.html" data-t="home_buyer_fee">大型補助金のページ</a>に掲載しています（成功報酬型・不採択なら着手金のみ）。</p>
-  <div class="bq-cta"><a class="bq-btn" href="setsubi-kounyu.html#free-check" data-t="home_buyer_check">無料で一次確認する ↗</a><a class="bq-sub" href="hojokin-ogata.html" data-t="home_buyer_ogata">大型補助金の申請支援を見る →</a></div>
  </div>
 </section>
 
@@ -1410,9 +1426,9 @@ details.st-item[open]>summary h3{margin-bottom:6px}
 </footer>
 
 <!-- スマホ：最初の画面を過ぎたら出る、下の2つの入口（最後の相談欄では隠す） -->
-<div class="mbar" id="mbar" aria-label="設備投資のすぐ使う入口">
-  <a href="partner-setsubi.html" data-t="hub_bar_a4">設備を売る方<small>販売会社向けの一次診断</small></a>
-  <a class="l" href="setsubi-kounyu.html#free-check" data-t="hub_bar_buyer">設備を買う方<small>補助金・自己負担を確認</small></a>
+<div class="mbar sticky-cta" id="mbar" aria-label="すぐ使える相談の入口">
+  <a href="setsubi-kounyu.html#free-check" data-t="hub_bar_buyer">補助金が使えるか無料で確認<small>入力1分・原則翌営業日に回答</small></a>
+  <a class="l" href="#contact" data-t="hub_bar_contact">相談する<small>閉店・商店街なども</small></a>
 </div>
 <script>
   document.querySelectorAll('[data-t]').forEach(function(a){a.addEventListener('click',function(){try{window.bcTrack&&bcTrack(a.dataset.t,{place:'hub',sns:window.bcSns||''})}catch(e){}});});
