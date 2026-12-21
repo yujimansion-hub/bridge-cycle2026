@@ -672,7 +672,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 <footer>
   <div class="wrap">
     <div>BRIDGE CYCLE株式会社（認定経営革新等支援機関）　滋賀県大津市におの浜2-1-28　｜　<a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener">https://www.bridgecycleco.com/</a></div>
-    <div style="margin-top:6px">掲載情報は公的機関の公表資料をもとに整理し、毎週更新しています（最終更新：2026年12月14日）。制度は予告なく変わることがあります。本ページはBRIDGE CYCLE株式会社が作成・運営しています。機械の仕様・価格はユニフィラージャパン株式会社にお問い合わせください。UNIFILLERはUnifiller Systems Inc.の、Baker-BotはApex Motion Control, Inc.の製品です。</div>
+    <div style="margin-top:6px">掲載情報は公的機関の公表資料をもとに整理し、毎週更新しています（最終更新：2026年12月21日）。制度は予告なく変わることがあります。本ページはBRIDGE CYCLE株式会社が作成・運営しています。機械の仕様・価格はユニフィラージャパン株式会社にお問い合わせください。UNIFILLERはUnifiller Systems Inc.の、Baker-BotはApex Motion Control, Inc.の製品です。</div>
   </div>
 </footer>
 
@@ -682,7 +682,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 /* ===== 設定：運用に合わせてここだけ書き換え ===== */
 const CONFIG = {
   pageUrl: "https://www.bridgecycleco.com/unifiller.html",
-  asOf: "2026年12月14日",          // 最終更新日（毎週の更新で書き換える）
+  asOf: "2026年12月21日",          // 最終更新日（毎週の更新で書き換える）
   today: new Date(),               // 締切までの日数・締切済みの判定に使う
   // 締切（過ぎたら自動で「締切済み」に切り替わる）。毎週の更新で見直す
   deadlines: {
@@ -704,7 +704,7 @@ const CONFIG = {
 
 const PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
 
-/* 自治体の制度（2026-12-14確認） status: open / closed */
+/* 自治体の制度（2026-12-21確認） status: open / closed */
 const LOCAL = [
   {pref:"大分県", name:"大分県省力化・生産性向上支援補助金", type:"上乗せ", detail:"国の省力化投資補助金（カタログ注文型・一般型）の採択者に県が1/4を上乗せ（国と合わせて3/4）。県の上限750万円。", status:"open", until:"2027年1月29日まで（事前登録は1月22日まで）", url:"https://seisansei.smrj.go.jp/subsidy_info/laborsaving_subsidy.html"},
   {pref:"熊本県", name:"熊本県中小・小規模事業者生産性・売上げ向上後押し事業補助金", type:"上乗せ", detail:"国・県の補助事業の自己負担を最大1/10まで軽減。1件最大200万円。", status:"closed", until:"令和8年度分（第2弾）は予算到達により11/20(金)17:00で受付終了。次回募集は県の発表を確認", url:"https://www.pref.kumamoto.jp/soshiki/61/254984.html"},
@@ -717,7 +717,7 @@ const LOCAL = [
   {pref:"鹿児島県", name:"食品関連製造業生産工程自動化・省力化等支援事業", type:"県の設備補助（食品製造向け）", detail:"県内の食品関連製造業の自動化・省力化の機械装置。補助率2/3、上限1,000万円。", status:"closed", until:"令和8年度は5/29で受付終了。次年度に注目", url:"https://www.pref.kagoshima.jp/af03/r8syokuhinnkannrennseizougyoujidoukasyouryokukabosyuukaisi.html"}
 ];
 
-/* 大企業・中堅も使える制度／組み合わせで使える制度（2026-12-14確認）
+/* 大企業・中堅も使える制度／組み合わせで使える制度（2026-12-21確認）
    size: all=大企業も可 / mid=中堅まで（従業員2,000人以下） / sme=中小企業のみ
    st: open=受付中・随時 / wait=次回待ち / check=要確認 */
 const SETS = [
