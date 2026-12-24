@@ -42,13 +42,16 @@
   gtag('js',new Date());
   /* 自分のアクセスの印：一度 ?internal=1 付きで開いた端末・ブラウザは traffic_type=internal を送る（?internal=0 で解除） */
   try{if(/[?&]internal=1\b/.test(location.search))localStorage.setItem('bc_internal','1');if(/[?&]internal=0\b/.test(location.search))localStorage.removeItem('bc_internal');if(localStorage.getItem('bc_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}
-  gtag('config',BC_ANALYTICS_ID,{
+  /* 紹介コードは config より先に渡す（開いただけの閲覧 page_view にもコードを付けるため） */
+  if(ref) gtag('set','user_properties',{ref_code:ref});
+  var conf={
     page_location: location.href.replace(/\/index\.html(?=[?#]|$)/,'/'),
     content_group: group,
     allow_google_signals:false,
     allow_ad_personalization_signals:false
-  });
-  if(ref) gtag('set','user_properties',{ref_code:ref});
+  };
+  if(ref) conf.ref_code=ref;
+  gtag('config',BC_ANALYTICS_ID,conf);
 
 
   /* Metricool のサイト計測（閲覧数・訪問者数・流入元・ページ別。SNSの分析と同じ画面で見るため）。自分のアクセス（?internal=1 済みの端末）は数えない */
