@@ -868,7 +868,7 @@ function run(){
   (function(){
     const dl=new Date("2026-12-24T17:00:00+09:00");
     const capv=capIppan(emp,big), sub=calcIppan(price,small,capv);
-    const r={key:"ippan", name:"省力化投資補助金（一般型）第9回", sub:"オーダーメイド・ライン化に対応。公募回ごとの審査", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"2026年12月24日(木)17:00", reasons:[], status:"ok",
+    const r={key:"ippan", name:"省力化投資補助金（一般型）第9回", sub:"オーダーメイド・ライン化に対応。公募回ごとの審査", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"第9回は12月24日(木)17:00に締切済み", reasons:[], status:"warn",
       timeline:[["申請締切","2026年12月24日"],["採択発表","2027年3月下旬"],["交付決定","目安 2027年5月頃"],["発注・納品・支払い","交付決定後〜最長14か月以内",'pay'],["実績報告","導入・支払い後すぐ"],["補助金の入金","目安 報告の2〜4か月後",'money']],
       src:'<a href="https://mirasapo-plus.go.jp/hint/33912/" target="_blank" rel="noopener">ミラサポplus</a>・<a href="https://shoryokuka.smrj.go.jp/" target="_blank" rel="noopener">事務局</a>'};
     if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲（資本金・従業員数）を超えるため対象外です。"]); }
@@ -877,7 +877,8 @@ function run(){
     else if (wage==="unsure"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","賃上げ計画（給与 年3.5%以上・事業場内最低賃金 地域別最低賃金＋30円以上）が立てられるか、先に確認が必要です。"]); }
     else r.reasons.push(["ok","賃上げ要件を満たす前提で計画を立てられます。"]);
     if (r8==="yes"){ r.status="ng"; r.reasons.push(["ng","第8回に申請中の場合、第9回には申請できません。"]); }
-    if (gbiz==="no"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`締切まで${daysTo(dl)}日。GビズIDプライムの取得に時間がかかる場合があるため、今日中に申請手続きを始める必要があります。`]); }
+    if (r.status!=="ng") r.reasons.unshift(["warn","第9回は12月24日で締め切られました。次回（第10回）の公募に向けた準備をおすすめします（日程は未公表）。"]);
+    if (gbiz==="no"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","GビズIDプライムの取得に時間がかかる場合があるため、次回の公募に向けて早めに手続きを始めましょう。"]); }
     if (needBy && needBy < new Date("2027-05-01")){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`導入希望（${ym(needBy)}頃）には間に合いません。交付決定は早くて2027年5月頃の見込みで、それまで発注できません。`]); }
     if (cash==="no"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`補助金は後払いです。いったん税込${man(priceTax)}の支払いが必要です。金融機関のつなぎ融資を先に相談しましょう。`]); }
     if (price<300 && r.status!=="ng"){ r.reasons.push(["warn","金額が小さい場合、事業計画書づくりの手間に見合わないことがあります。カタログ注文型や持続化補助金と比べて判断しましょう。"]); }
@@ -915,7 +916,7 @@ function run(){
   /* --- 新事業進出・ものづくり 第2回 --- */
   (function(){
     const capv=capMono(emp), rate = small? 2/3 : 1/2, sub=Math.min(price*rate,capv);
-    const r={key:"mono", name:"新事業進出・ものづくり商業サービス補助金 第2回（革新的新製品・サービス枠）", sub:"新しい商品・サービスを生むための設備投資", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"2026年12月25日(金)15:00", reasons:[], status:"ok",
+    const r={key:"mono", name:"新事業進出・ものづくり商業サービス補助金 第2回（革新的新製品・サービス枠）", sub:"新しい商品・サービスを生むための設備投資", rate: small?"2/3":"1/2", cap:capv, amount:sub, deadline:"第2回は12月25日(金)15:00に締切済み", reasons:[], status:"warn",
       timeline:[["申請締切","2026年12月25日"],["採択発表","2027年3月下旬"],["交付決定","目安 2027年5〜6月"],["発注・納品・支払い","交付決定後〜10か月以内",'pay'],["実績報告","事業完了後"],["補助金の入金","目安 報告の2〜4か月後",'money']],
       src:'<a href="https://j-net21.smrj.go.jp/news/bt5puv00000113tx.html" target="_blank" rel="noopener">J-Net21</a>・<a href="https://shinjigyou-monodukuri.smrj.go.jp/" target="_blank" rel="noopener">事務局</a>'};
     if (!sme){ r.status="ng"; r.reasons.push(["ng","中小企業の範囲を超えるため対象外です。"]); }
@@ -923,7 +924,8 @@ function run(){
     else r.reasons.push(["ok","新商品・新サービスの開発のための導入なら、目的に合います。"]);
     if (wage==="no"){ r.status="ng"; r.reasons.push(["ng","付加価値額・給与・最低賃金の基本要件があり、賃上げが難しい場合はおすすめしません。"]); }
     else if (wage==="unsure"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","賃上げを含む基本要件を満たせるか、先に確認が必要です。"]); }
-    if (gbiz==="no" && r.status!=="ng"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn",`締切まで${daysTo(new Date("2026-12-25T15:00:00+09:00"))}日。GビズIDプライムと事業計画書の準備が間に合うか要確認です。`]); }
+    if (r.status!=="ng") r.reasons.unshift(["warn","第2回は12月25日で締め切られました。次回（第3回）の公募に向けた準備をおすすめします（日程は未公表）。"]);
+    if (gbiz==="no" && r.status!=="ng"){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","GビズIDプライムと事業計画書の準備には時間がかかります。次回の公募に向けて早めに始めましょう。"]); }
     if (needBy && needBy < new Date("2027-06-01")){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","交付決定は早くて2027年5〜6月頃の見込みで、導入希望時期には間に合いません。"]); }
     if (custom && r.status!=="ng"){
       if (lead>=12){ if(r.status==="ok") r.status="warn"; r.reasons.push(["warn","この枠の事業期間は交付決定から10か月以内です。納期が10か月を超えるオーダー品は期限に間に合わない恐れがあります。"]); }
