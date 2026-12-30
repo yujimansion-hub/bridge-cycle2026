@@ -140,7 +140,7 @@ footer a{color:inherit}
 <label class="field"><span>導入予定時期 <small>任意</small></span><select id="timing"><option value="">未定・これから検討</option><option>3か月以内</option><option>半年以内</option><option>1年以内</option><option>1年以上先</option></select></label>
 </div>
 <label class="field"><span>③ 導入目的 <b class="req">必須</b></span><select id="purpose" required><option value="">選択してください</option><option>省力化・人手不足対策</option><option>生産能力・売上の拡大</option><option>新商品・新サービス開発</option><option>品質・歩留まりの改善</option><option>その他・まだ整理中</option></select></label>
-<button class="primary" type="button" id="next">次へ：無料確認の申込みへ　→</button>
+<button class="primary" type="button" id="next">次へ：無料で確かめる　→</button>
 <p id="err1" class="form-error" role="alert" aria-live="polite"></p>
 <p class="form-footer">初回確認は0円。ここで契約が成立することはありません。入力内容はこの画面ではまだ送信されません。</p>
 </div>
@@ -153,7 +153,7 @@ footer a{color:inherit}
 <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label class="check"><input type="checkbox" id="explain"><span>無料一次確認の後、必要なら15分のオンライン説明も希望する</span></label>
 <label class="check"><input type="checkbox" id="agree" required><span><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、相談に必要な範囲での情報利用に同意します。<b class="req">必須</b></span></label>
-<button class="primary" type="submit" id="send">無料一次確認を申し込む　→</button>
+<button class="primary" type="submit" id="send">補助金が使えるか、無料で確かめる　→</button>
 <button class="back" type="button" id="back">← 3項目の入力に戻る</button>
 <p id="err2" class="form-error" role="alert" aria-live="polite"></p>
 <p class="form-footer">料金はこの段階では発生しません。必要情報がそろえば、担当者から原則翌営業日を目安にメールで一次回答します。</p>
@@ -266,7 +266,7 @@ if(!r.ok||String(j.success)!=="true")throw new Error("delivery failed");
 if(!auto){document.getElementById("success-note").textContent="担当者が内容を確認し、原則翌営業日を目安にメールでご連絡します。今回は受付確認メールをお送りできていない場合があります。見積書がある方は、担当者からのメールに添付してご返信ください（任意）。";}
 tr("form_submit",{form:"setsubi_kounyu",ref_present:!!ref,autoreply:auto});
 s1.style.display="none";s2.style.display="none";ok.style.display="block";document.getElementById("step-label").textContent="送信完了";document.getElementById("progress2").classList.add("active");
-}catch(err){out.textContent="送信できませんでした。時間をおいてお試しいただくか、info@bridgecycleco.comへご連絡ください。";send.disabled=false;send.textContent="無料一次確認を申し込む　→";}
+}catch(err){out.textContent="送信できませんでした。時間をおいてお試しいただくか、info@bridgecycleco.comへご連絡ください。";send.disabled=false;send.textContent="補助金が使えるか、無料で確かめる　→";}
 });
 })();
 </script>
