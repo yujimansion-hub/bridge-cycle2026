@@ -1014,6 +1014,16 @@ html .hero-microtrust{font-size:13px}
 .fold>summary::after{content:"＋";font-size:16px;color:#4b7a2e}
 .fold[open]>summary::after{content:"－"}
 .fold[open]>summary{margin-bottom:16px}
+.sit-list{display:grid;gap:8px;margin-top:18px;max-width:560px}
+.sit{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#142237!important;border-radius:12px;padding:13px 16px;text-decoration:none;transition:transform .15s}
+.sit:hover{transform:translateX(3px)}
+.sit .sit-ar{flex:none;font-style:normal;color:#4b7a2e!important;opacity:1!important;font-weight:800}.sit::after,.sit::before{content:none!important;display:none!important}
+.sit b{display:block;font-size:15.5px;line-height:1.45}
+.sit small{display:block;font-size:12.5px;line-height:1.5;color:#4a5562;margin-top:2px}
+.sit-sub{background:rgba(255,255,255,.86);padding-top:10px;padding-bottom:10px}
+.sit-sub b{font-size:14.5px}
+#contact p.sit-else{margin-top:14px;font-size:13px;line-height:2}
+.sit-else a{color:#fff;font-weight:700;margin-left:10px;text-underline-offset:3px;white-space:nowrap}
 .bq-quick{margin-top:22px;background:#fff;border:1px solid #d3ddd6;border-radius:14px;padding:18px 20px}
 .bq-quick-h{margin:0 0 10px;font-size:13px;font-weight:800;color:#4b7a2e;letter-spacing:.04em}
 .bq-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
@@ -1386,12 +1396,19 @@ details.st-item[open]>summary h3{margin-bottom:6px}
     <div class="w last-grid">
       <div>
       <h2 class="sec"><span class="nb">どこから相談すればいいか、</span><br><span class="nb">分からなくても</span><span class="nb">大丈夫です。</span></h2>
-      <p>補助金・行政の業務・売り場レンタル・店舗の承継のいずれも、まずは課題をお聞かせください。ご相談内容に応じて、適切な窓口をご案内します。</p>
-      <div class="btns">
-        <a class="btn btn-line" href="https://line.me/R/ti/p/@907kxssd" target="_blank" rel="noopener" data-t="hub_line">LINEで相談する</a>
-        <a class="btn btn-tape" href="contact.html" data-t="hub_contact_bottom">相談内容を選ぶ</a>
-        <a class="btn btn-ghost" href="mailto:info@bridgecycleco.com">メールで問い合わせる</a>
-      </div>
+      <p>あなたの状況に近いものを選んでください。どれも、最初の一歩は無料で確かめるところから始まります。</p>
+      <nav class="sit-list" aria-label="状況から選ぶ相談の入口">
+        <a class="sit" href="setsubi-kounyu.html#free-check" data-t="hub_sit_equipment"><span><b>設備を買う前に、補助金を確かめたい</b><small>使える補助金と自己負担を無料で確認（入力1分）</small></span><i class="sit-ar" aria-hidden="true">→</i></a>
+        <a class="sit" href="yameru.html" data-t="hub_sit_closing"><span><b>店を閉めるか迷っている</b><small>閉店費用と店の値打ちを匿名で試算（30秒）</small></span><i class="sit-ar" aria-hidden="true">→</i></a>
+        <a class="sit" href="shotengai.html" data-t="hub_sit_community"><span><b>商店街・地域の施策を考えている</b><small>退店の相談窓口。予算化前の相談は無料</small></span><i class="sit-ar" aria-hidden="true">→</i></a>
+        <a class="sit sit-sub" href="partner-setsubi.html" data-t="hub_sit_seller"><span><b>設備を販売している</b><small>お客様向けの補助金A4を社名入りで無料作成</small></span><i class="sit-ar" aria-hidden="true">→</i></a>
+        <a class="sit sit-sub" href="uriba-kokaido.html" data-t="hub_sit_vendor"><span><b>店を持つ前に、小さく売ってみたい</b><small>旧大津公会堂の前庭を半日1,500円から</small></span><i class="sit-ar" aria-hidden="true">→</i></a>
+      </nav>
+      <p class="sit-else">どれにも当てはまらない方・まず話したい方は
+        <a href="https://line.me/R/ti/p/@907kxssd" target="_blank" rel="noopener" data-t="hub_sit_line">LINEで相談</a>
+        <a href="mailto:info@bridgecycleco.com" data-t="hub_sit_mail">メール</a>
+        <a href="tsugite.html" data-t="hub_sit_tsugite">店を継いで始めたい方</a>
+      </p>
       </div>
       <figure class="last-rep"><img src="assets/profile-yuji-340.webp" alt="代表取締役 中村裕二" width="340" height="420" loading="lazy" decoding="async"><figcaption><b>代表 中村裕二</b>相談には、代表が自分でお返事します。</figcaption></figure>
     </div>
