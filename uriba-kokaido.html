@@ -1243,6 +1243,14 @@ https://www.bridgecycleco.com/matching.html
           noIn.value = no;
           if(subj && subj.value.indexOf(no) < 0) subj.value += "（" + no + "）";
           try{ sessionStorage.setItem("kokaidoNo", no); }catch(e3){}
+          /* 台帳につないだら、申込の自動返信は台帳から送る（受付番号と支払いリンク入り・失敗時は再送）。
+             申込メールにも印を残し、台帳に届かなかったときは台帳がこのメールから拾い直す */
+          if(window.KOKAIDO_API){
+            var arIn = form.querySelector('input[name="_autoresponse"]'); if(arIn) arIn.value = "";
+            var mk = form.querySelector('input[name="自動返信"]');
+            if(!mk){ mk = document.createElement("input"); mk.type = "hidden"; mk.name = "自動返信"; form.appendChild(mk); }
+            mk.value = "台帳";
+          }
           if(window.KOKAIDO_API && navigator.sendBeacon){
             var payload = { action: "apply" };
             Array.prototype.forEach.call(form.elements, function(el){

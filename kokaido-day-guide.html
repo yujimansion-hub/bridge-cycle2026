@@ -280,7 +280,7 @@ window.KOKAIDO_LEDGER=!!(window.KOKAIDO_API&&window.KOKAIDO_TOKEN);})();
 <details class="step" data-step="5">
 <summary><span class="num">6</span><span class="st"><b>今日の売上を報告</b><small>約2分・これで完了</small></span><span class="cnt"></span></summary>
 <div class="body">
-<p class="sub">数字はおおよそで大丈夫です。いただいた数字は、会場の実績として、お店が特定されない形でまとめます。販売データパック・販売実証パックの方は、出店終了後24時間以内の報告がレポート作成の前提です。</p>
+<p class="sub">数字はおおよそで大丈夫です。いただいた数字は、会場の実績として、お店が特定されない形でまとめます。施設へお店ごとの数字を伝えるのは、下で「はい」を選んだときだけです。販売データパック・販売実証パックの方は、出店終了後24時間以内の報告がレポート作成の前提です。</p>
 <form id="rep" novalidate>
 <div class="grid2">
 <div class="field q"><label for="rSales">売上（円）<em>必須</em></label><input id="rSales" type="number" inputmode="numeric" min="0" step="1" placeholder="例：25000"></div>
@@ -294,7 +294,7 @@ window.KOKAIDO_LEDGER=!!(window.KOKAIDO_API&&window.KOKAIDO_TOKEN);})();
 <div class="q"><span>また出店したいですか<em>必須</em></span><div class="chips"><label><input type="radio" name="rAgain" value="ぜひ出たい"><span>ぜひ出たい</span></label><label><input type="radio" name="rAgain" value="条件しだい"><span>条件しだい</span></label><label><input type="radio" name="rAgain" value="今回だけ"><span>今回だけ</span></label></div></div>
 <div class="field q"><label for="rGood">よかったこと</label><textarea id="rGood" maxlength="500"></textarea></div>
 <div class="field q"><label for="rBad">困ったこと・運営への要望</label><textarea id="rBad" maxlength="500"></textarea></div>
-<label class="chk" style="margin:12px 0"><input type="checkbox" id="rShare"><div><b>売上・人数を施設（旧大津公会堂）に伝えてよい</b><span>チェックしない場合、施設には「出店が終わったこと」だけをお知らせし、数字は伝えません。</span></div></label>
+<fieldset id="rShareBox" style="border:1px solid #d5dedc;border-radius:12px;padding:12px;margin:12px 0"><legend style="font-weight:700;padding:0 6px">売上・人数を施設（旧大津公会堂）に伝えてよいですか？（必須）</legend><p class="hint" style="margin:0 0 6px">施設が作る報告書に使います。「いいえ」の場合は、出店が終わったことだけを伝えます。どちらを選んでも、次の出店に影響はありません。</p><label class="chk"><input type="radio" name="rShare" value="yes"><div><b>はい、伝えてよい</b></div></label><label class="chk"><input type="radio" name="rShare" value="no"><div><b>いいえ、数字は伝えない</b></div></label></fieldset>
 <div class="field q" id="rEmailBox"><label for="rEmail">メールアドレス（お礼と次回のご案内用・任意）</label><input id="rEmail" type="email" maxlength="160" autocomplete="email"></div>
 <button type="submit" class="btn block" id="rSend">報告を送って完了する</button>
 <div class="msg" id="rMsg" role="status" aria-live="polite"></div>
@@ -438,16 +438,16 @@ $("rep").addEventListener("submit",function(ev){ev.preventDefault();var m=$("rMs
 var c=ctx(),sales=$("rSales").value,people=$("rPeople").value;
 if(!c){m.className="msg ng";m.textContent="ページ上部で出店日と時間帯を選んでください。";$("me").scrollIntoView({behavior:"smooth"});return}
 if(!$("shop").value.trim()){m.className="msg ng";m.textContent="ページ上部に屋号・店名を入れてください。";$("me").scrollIntoView({behavior:"smooth"});return}
-if(sales===""||people===""||!val("rSat")||!val("rAgain")){m.className="msg ng";m.textContent="「必須」の項目を入れてください。";return}
+if(sales===""||people===""||!val("rSat")||!val("rAgain")||!val("rShare")){m.className="msg ng";m.textContent="「必須」の項目を入れてください。";return}
 var unit=(+people>0)?Math.round(+sales/+people):"";
 var data={_subject:"【旧大津公会堂 出店報告】"+md(c.S)+" "+c.label+" "+$("shop").value.trim(),_template:"table",_captcha:"false",
 "屋号":$("shop").value.trim(),"出店日":c.date,"時間帯":c.label,"出店のしかた":$("style").value==="car"?"キッチンカー":"テント等",
 "売上（円）":sales,"人数":people,"客単価（円）":String(unit),"販売数":$("rQty").value,"売れた時間":$("rPeak").value,"天気":val("rWeather"),"客層":vals("rWho"),
 "満足度":val("rSat"),"また出店したいか":val("rAgain"),"よかったこと":$("rGood").value,"困ったこと・要望":$("rBad").value,"メール":$("rEmail").value,"送信元":"kokaido-day-guide"};
 if($("rEmail").value)data._replyto=$("rEmail").value;
-data["施設への売上の共有"]=$("rShare").checked?"同意":"しない";
+data["施設への売上の共有"]=(val("rShare")==="yes")?"同意":"しない";
 var b=$("rSend");b.disabled=true;b.textContent="送信しています…";
-var send=window.KOKAIDO_LEDGER?fetch(window.KOKAIDO_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"report",t:window.KOKAIDO_TOKEN,sales:sales,people:people,qty:$("rQty").value,peak:$("rPeak").value,weather:val("rWeather"),who:vals("rWho"),sat:val("rSat"),again:val("rAgain"),good:$("rGood").value,bad:$("rBad").value,share:$("rShare").checked})}).then(function(r){return r.json().then(function(j){if(!j.success)throw new Error(j.error||"error");return j})}):null;
+var send=window.KOKAIDO_LEDGER?fetch(window.KOKAIDO_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"report",t:window.KOKAIDO_TOKEN,sales:sales,people:people,qty:$("rQty").value,peak:$("rPeak").value,weather:val("rWeather"),who:vals("rWho"),sat:val("rSat"),again:val("rAgain"),good:$("rGood").value,bad:$("rBad").value,share:(val("rShare")==="yes")})}).then(function(r){return r.json().then(function(j){if(!j.success)throw new Error(j.error||"error");return j})}):null;
 (send||fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"error");return j})}))
 .then(function(){store.set(P+"sent:"+c.date,"1");m.className="msg ok";m.textContent="送信しました。おつかれさまでした！"+(unit!==""?"（客単価 約"+unit.toLocaleString()+"円）":"");b.textContent="送信済み";count();renderNow(ctx())})
 .catch(function(){b.disabled=false;b.textContent="報告を送って完了する";m.className="msg ng";m.textContent="送れませんでした。電波のよい場所でもう一度お試しいただくか、売上と人数をLINEで送ってください。"})});
